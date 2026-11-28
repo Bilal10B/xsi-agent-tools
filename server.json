@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Bilal10B/xsi-agent-tools",
+  "title": "xsi Agent Tools: web, papers, filings, ads & SEO data",
+  "description": "Pay-per-use agent tools: web/PDF to Markdown, screenshots, arXiv, DOI, SEC, ads, tech stack, SEO.",
+  "version": "1.0.0",
+  "websiteUrl": "https://github.com/Bilal10B/xsi-agent-tools",
+  "repository": {
+    "url": "https://github.com/Bilal10B/xsi-agent-tools",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?tools=xsi/pdf-to-markdown,xsi/website-screenshot-api,xsi/sitemap-url-extractor,xsi/google-ads-transparency,xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit,xsi/tech-stack-detector",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "'Bearer ' + your Apify API token (https://console.apify.com/settings/integrations). Free plan includes monthly credit; agents can buy a capped prepaid token at https://agi.apify.com.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

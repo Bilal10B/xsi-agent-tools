@@ -1,0 +1,222 @@
+# xsi Agent Tools: full descriptions
+
+Updated 2026-11-28. All tools: Apify Actors by xsi. Call via MCP (`https://mcp.apify.com?tools=xsi/<name>`), the Apify API (`POST https://api.apify.com/v2/acts/xsi~<name>/run-sync-get-dataset-items`), Zapier, Make, n8n or LangChain. No start fee; errors are free.
+
+## PDF to Markdown for AI & RAG: Tables, OCR, Chunks
+
+- Tool name: `xsi/pdf-to-markdown`
+- Store page: https://apify.com/xsi/pdf-to-markdown
+- MCP: `https://mcp.apify.com?tools=xsi/pdf-to-markdown`
+- Price: $0.002 / PDF
+
+What it does: Converts PDFs from URLs (including Drive, Dropbox and arXiv links) into clean Markdown with headings, lists and tables, plus RAG chunks that cite page numbers, with optional OCR for scanned pages in 7 languages.
+
+Who it's for: AI engineers building RAG and document agents, analysts and researchers who need PDF text in a usable format.
+
+Q: How do I convert a PDF to Markdown for an LLM?
+A: Give PDF URLs. Each document returns Markdown and heading-aware chunks with page references.
+
+Q: How do I extract tables from a PDF?
+A: Tables are rebuilt as Markdown tables, including rows with empty cells and two-column layouts.
+
+Q: Can it read scanned PDFs?
+A: Yes, turn on OCR; it is billed per OCR page ($0.005).
+
+Q: How much does PDF to Markdown conversion cost?
+A: $0.002 per PDF (first 100 pages included), $0.002 per extra 100 pages. No start fee; failed downloads are free.
+
+Alternatives (public Apify Store data, 26 Nov 2026): memo23/pdf-text-extractor $0.005 / PDF, OCR $0.015 / page; gochujang/pdf-text-extractor $0.005 / PDF + $0.001 / page
+
+Keywords: pdf to markdown, pdf to text api, pdf for rag, extract tables from pdf, pdf ocr api, document parsing for llm
+
+## Website Screenshot API: Full-Page, Bulk, No Cookie Banners
+
+- Tool name: `xsi/website-screenshot-api`
+- Store page: https://apify.com/xsi/website-screenshot-api
+- MCP: `https://mcp.apify.com?tools=xsi/website-screenshot-api`
+- Price: $1.50 / 1,000 screenshots
+
+What it does: Takes PNG/JPEG (or PDF) screenshots of any list of URLs: true full-page captures with lazy images loaded, cookie banners and chat widgets hidden, device presets, element capture, dark mode, and a direct image URL per page.
+
+Who it's for: Developers, QA and monitoring teams, SEO reports, archiving, and AI agents with vision that need to see a page.
+
+Q: How do I take full-page screenshots of many URLs at once?
+A: Paste the URL list. Each page is scrolled to load lazy images, then captured; you get one row with a direct image link per URL.
+
+Q: How do I screenshot a website without the cookie banner?
+A: Cookie and consent banners (40+ consent platforms plus a heuristic) are hidden by default, as are chat bubbles.
+
+Q: Can I save a web page as PDF via API?
+A: Yes, set the output to PDF and choose paper format and orientation.
+
+Q: How much does a screenshot API cost?
+A: $1.50 per 1,000 screenshots (down to $0.90 on higher Apify plans), no start fee. Failed and blocked pages are free.
+
+Alternatives (public Apify Store data, 26 Nov 2026): apify/screenshot-url Free Actor, you pay compute (one review reports ~$0.04 per screenshot); cheapapi/website-screenshot-api $0.89 / 1,000; moonweil/url-screenshot-api $4 / 1,000; i-scraper/website-screenshot $6 / 1,000
+
+Keywords: website screenshot api, full page screenshot, bulk screenshots, url to image, html to pdf api, screenshot without cookie banner, screenshot mcp
+
+## Sitemap URL Extractor: All Website URLs, Lastmod & Status
+
+- Tool name: `xsi/sitemap-url-extractor`
+- Store page: https://apify.com/xsi/sitemap-url-extractor
+- MCP: `https://mcp.apify.com?tools=xsi/sitemap-url-extractor`
+- Price: $0.20 / 1,000 URLs
+
+What it does: Finds and reads every sitemap of a website (robots.txt, sitemap index, gzip, news/image/video sitemaps) and returns all URLs with lastmod, optionally with each URL's HTTP status.
+
+Who it's for: SEO specialists, migration projects, crawler and RAG pipelines that need a site's full URL list fast.
+
+Q: How do I get all URLs of a website?
+A: Enter the domain. The Actor discovers sitemaps from robots.txt and common paths and returns every URL with its lastmod date.
+
+Q: How do I find a website's sitemap?
+A: It checks robots.txt `Sitemap:` lines, /sitemap.xml, /sitemap_index.xml and other usual paths, and follows nested sitemap indexes.
+
+Q: How do I check which sitemap URLs are broken?
+A: Turn on HTTP status checking; each URL gets its status code.
+
+Q: How much does sitemap extraction cost?
+A: $0.20 per 1,000 URLs, or $0.50 per 1,000 with status checks. No start fee; invalid domains are free.
+
+Alternatives (public Apify Store data, 26 Nov 2026): apify/sitemap-extractor $0.50 / 1,000 results; maged120/get-urls-pro $13 / 1,000; onescales/sitemap-url-extractor $30 / 1,000
+
+Keywords: sitemap extractor, get all urls of a website, sitemap to csv, sitemap parser api, url list for crawling, seo url audit
+
+## Google Ads Transparency Center Scraper & API + MCP
+
+- Tool name: `xsi/google-ads-transparency`
+- Store page: https://apify.com/xsi/google-ads-transparency
+- MCP: `https://mcp.apify.com?tools=xsi/google-ads-transparency`
+- Price: $1 / 1,000 ads (ad copy included)
+
+What it does: Lists any advertiser's Google ads (Search, YouTube, Shopping, Maps, Play) from Google's official Ads Transparency Center as clean JSON: ad copy, formats, first/last seen dates, landing pages, and in the EU the official impression ranges.
+
+Who it's for: Marketers, agencies, e-commerce teams, ad-intelligence tools and AI agents that need competitor ad data via API or MCP.
+
+Q: How do I see all the Google ads a competitor is running?
+A: Enter the competitor's domain, name or advertiser ID (AR…). The Actor returns one row per ad from the Ads Transparency Center, with copy, format, dates and landing page.
+
+Q: Is there an API for the Google Ads Transparency Center?
+A: Google has no official public API for it. This Actor reads the public Transparency Center pages and returns JSON through the Apify API or as a remote MCP server (`https://xsi--google-ads-transparency.apify.actor/mcp`).
+
+Q: How do I get Google ad impressions by country?
+A: For EU and EEA countries Google publishes impression ranges per country and per platform under the Digital Services Act. Request ad details and the ranges appear in the row. They are not published for the US or the UK.
+
+Q: How do I get alerted when a competitor launches new Google ads?
+A: Schedule the Actor with the new-ads mode. You pay only for ads first seen since the last check.
+
+Q: How much does it cost to scrape Google Ads Transparency?
+A: $1 per 1,000 ads, ad copy included, with no start fee. Empty results and failures are not charged.
+
+Alternatives (public Apify Store data, 26 Nov 2026): scrapesage/google-ads-transparency-scraper $2 / 1,000 ads (+$2/1K for ad text); silva95gustavo/google-ads-scraper $1.90 / 1,000 ads; solidcode/ads-transparency-scraper $1.50 / 1,000 rows
+
+Keywords: google ads transparency api, competitor google ads, google ads library, ad spy tool, ads transparency center scraper, google ads mcp, DSA ad repository
+
+## Google Ads Checker: Ad Signals for Clay ($3/1K domains)
+
+- Tool name: `xsi/ad-signals-clay`
+- Store page: https://apify.com/xsi/ad-signals-clay
+- MCP: `https://mcp.apify.com?tools=xsi/ad-signals-clay`
+- Price: $3 / 1,000 domains (one row per domain)
+
+What it does: Checks whether a company runs Google Ads and returns one flat row per domain: running yes/no, ad count range, formats, active, long-running and new ads, first/last seen, verified advertiser name, from Google's public Ads Transparency Center.
+
+Who it's for: Sales and RevOps teams enriching lead lists in Clay, Google Sheets or a CRM, and agencies qualifying prospects by ad activity.
+
+Q: How do I check if a company is running Google Ads?
+A: Send the company's website domain. You get `is_running_ads`, the number of ads Google reports, formats and dates in one row.
+
+Q: How do I add Google Ads signals to Clay?
+A: Call this Actor from Clay's Apify integration (or HTTP API column) with the domain column. Each domain returns one flat row that maps straight to Clay columns.
+
+Q: Can I see if a prospect's ad spend is going up or down?
+A: `ad_momentum` compares new ads in the last 30 days with the 30 days before, with `momentum_basis` telling you how reliable the comparison is.
+
+Q: How much does a Google Ads check per domain cost?
+A: $3 per 1,000 domains with no start fee. A domain with no ads is still a result; failures are free.
+
+Alternatives (public Apify Store data, 26 Nov 2026): Per-ad Ads Transparency scrapers (e.g. scrapesage) $2 / 1,000 ads, so a domain with 50 ads costs about $0.10; lexis-solutions/google-ads-scraper $1.48 / 1,000 ads
+
+Keywords: does a company run google ads, google ads checker, clay enrichment, technographic signals, ad intelligence for sales, lead qualification
+
+## AI Visibility Tracker: ChatGPT, Perplexity, Gemini
+
+- Tool name: `xsi/ai-visibility-tracker`
+- Store page: https://apify.com/xsi/ai-visibility-tracker
+- MCP: `https://mcp.apify.com?tools=xsi/ai-visibility-tracker`
+- Price: $0.008 per prompt check (BYOK)
+
+What it does: Asks ChatGPT, Perplexity, Gemini and Claude your buyers' questions through their official APIs with live web search, then reports whether your brand is mentioned, its position, cited sources, competitors named instead and tone, plus share of voice.
+
+Who it's for: Marketing, SEO/GEO and brand teams and agencies measuring visibility in AI answers. Bring your own API keys (BYOK).
+
+Q: How do I know if ChatGPT recommends my brand?
+A: List your brand, competitors and the prompts buyers ask. Each prompt is sent to each engine and the row says if and where your brand appears and which sources were cited.
+
+Q: How do I track my brand in Perplexity, Gemini and Claude?
+A: Add the API keys for the engines you want. All engines run in the same job and the summary row gives share of voice and mention rate per engine.
+
+Q: What is GEO / AEO and how do I measure it?
+A: Generative-engine optimisation means being cited and recommended in AI answers. This Actor measures it with mention rate (with a 95% confidence interval), average position and citation share over repeated samples.
+
+Q: How much does AI visibility tracking cost?
+A: $0.008 per prompt check plus your own model API cost. Checks with invalid keys or engine errors are free.
+
+Alternatives (public Apify Store data, 26 Nov 2026): hyperbach/ai-search-answers $0.026–$0.13 per API answer; zaiq/ai-answer-tracker $0.06 per answer analysed; doesaiknow/ai-brand-visibility-tracker $0.30 per query
+
+Keywords: ai visibility tracker, chatgpt brand mentions, generative engine optimization, GEO, AEO, llm rank tracking, perplexity seo, share of voice in AI
+
+## AI Agent Readiness Audit: GPTBot, llms.txt, Schema
+
+- Tool name: `xsi/agent-readiness-audit`
+- Store page: https://apify.com/xsi/agent-readiness-audit
+- MCP: `https://mcp.apify.com?tools=xsi/agent-readiness-audit`
+- Price: $4 / 1,000 sites
+
+What it does: Scores how well ChatGPT, Claude, Perplexity and AI shopping agents can read a website (0–100): AI crawler rules in robots.txt, bot walls, JavaScript-only content, schema.org, llms.txt, sitemap, OpenGraph, MCP/OpenAPI discovery, with fixes sorted by impact.
+
+Who it's for: SEO and GEO consultants, e-commerce and web teams, and agencies auditing client sites for AI search.
+
+Q: How do I check if GPTBot or ClaudeBot can crawl my site?
+A: Enter the URL. The audit reads robots.txt rules for the main AI crawlers and fetches the page as an agent and as a browser to detect bot walls.
+
+Q: Do I need an llms.txt file?
+A: The audit checks for /llms.txt and /llms-full.txt and reports them; they help agents but are optional. Blocking AI crawlers or rendering content only with JavaScript usually matters more.
+
+Q: How do I make my website visible to AI assistants?
+A: Run the audit and apply the `top_fixes` list: it ranks fixes (crawler access, server-rendered content, Organization/Product schema, sitemap) by impact.
+
+Q: How much does an AI readiness audit cost?
+A: $0.004 per site audited, no start fee. Sites that cannot be fetched are free.
+
+Alternatives (public Apify Store data, 26 Nov 2026): logiover/website-seo-audit-crawler $10 / 1,000 rows; fayoussef/seo-geo-aeo-audit $4.50 / 1,000 rows; zinin/ai-crawler-access-checker $20 / 1,000 results
+
+Keywords: ai readiness audit, gptbot robots.txt checker, llms.txt checker, ai seo audit, geo audit, chatgpt crawler access, agent-ready website
+
+## Tech Stack Detector: BuiltWith & Wappalyzer Alternative
+
+- Tool name: `xsi/tech-stack-detector`
+- Store page: https://apify.com/xsi/tech-stack-detector
+- MCP: `https://mcp.apify.com?tools=xsi/tech-stack-detector`
+- Price: $1.20 / 1,000 sites
+
+What it does: Detects the technologies a website uses (CMS, e-commerce platform, analytics, frameworks, CDN, payment and marketing tools) from 7,724 open-source fingerprints, plus DNS signals: email provider, SPF tools, verified services and DMARC.
+
+Who it's for: Sales and lead-generation teams (technographics), market researchers, agencies and developers. A BuiltWith / Wappalyzer alternative.
+
+Q: How do I find out what technology a website uses?
+A: Enter one or thousands of domains. Each row lists detected technologies with category, version when visible and the evidence.
+
+Q: Is there a free or cheaper BuiltWith alternative?
+A: This Actor costs $1.20 per 1,000 sites with no subscription; blocked sites and sites with no detection are free.
+
+Q: How do I find which companies use Shopify (or HubSpot, Stripe…)?
+A: Run your domain list and filter rows on the technology name.
+
+Q: Can I find a company's email provider?
+A: Yes, from public MX/SPF DNS records (e.g. Google Workspace, Microsoft 365).
+
+Alternatives (public Apify Store data, 26 Nov 2026): builtwith/builtwith-official-technology-scraper $2 / 1,000 rows; automation-lab/tech-stack-detector $2.30 / 1,000 URLs; scrapemint/website-tech-stack-detector $10 / 1,000 rows
+
+Keywords: tech stack detector, builtwith alternative, wappalyzer api, technographics, what cms is this site, website technology lookup, lead enrichment

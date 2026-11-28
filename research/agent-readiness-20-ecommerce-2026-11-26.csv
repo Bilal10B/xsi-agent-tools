@@ -1,0 +1,21 @@
+domain,score,grade,http_status_agent,http_status_browser,blocks_ai_agents,bot_protection,llms_txt,llms_txt_detail,schema_types,ai_search_bots_blocked,text_chars_without_js,audited_url
+decathlon.com,95,A,200,200,False,,True,"5776 chars, 8 link(s)",Organization,,8891,https://decathlon.com/
+ikea.com,88,A,200,200,False,,False,Not found (HTTP 404),Organization,,4813,https://ikea.com/
+samsung.com,88,A,200,200,False,,True,"4597 chars, 31 link(s)","WebSite,WebPage,Corporation",,13537,https://samsung.com/
+walmart.com,88,A,200,200,False,,False,Not found (HTTP 404),"Organization,WebSite",,3496,https://walmart.com/
+apple.com,85,A,200,200,False,,False,Not found (HTTP 404),"Organization,WebSite,WebPage",,6585,https://apple.com/
+coolblue.be,84,B,200,200,False,,False,Not available (HTTP 403),"AggregateRating,WebSite",,13152,https://coolblue.be/
+nike.com,81,B,200,200,False,,False,Not found (HTTP 404),WebPage,,7463,https://nike.com/
+target.com,78,B,200,200,False,,True,"6158 chars, 54 link(s)",WebPage,,3729,https://target.com/
+aboutyou.com,73,B,200,200,False,,False,"Soft 404 (HTTP 200: an HTML page, not a text file)",,,4916,https://aboutyou.com/
+zalando.be,70,B,200,200,False,,False,Not found (HTTP 404),,,2912,https://zalando.be/
+asos.com,59,C,,200,True,,,Not available (HTTP no answer),"Organization,WebSite",,10028,https://asos.com/
+sephora.com,54,D,403,200,True,akamai_or_access_denied,False,Not available (HTTP 403),"WebSite,ItemList,Organization",,473,https://sephora.com/
+hm.com,49,D,403,200,True,akamai_or_access_denied,False,Not available (HTTP 403),,,1461,https://hm.com/
+amazon.com,37,F,202,202,False,,False,Not found (HTTP 404),,"OAI-SearchBot,ChatGPT-User,Claude-SearchBot,Claude-User,PerplexityBot,Perplexity-User",0,https://amazon.com/
+mediamarkt.de,34,F,403,403,True,cloudflare_challenge,True,"18177 chars, 111 link(s)",,,,https://mediamarkt.de/
+zara.com,33,F,403,200,True,akamai_or_access_denied,False,Not available (HTTP 403),,,0,https://zara.com/
+bol.com,31,F,403,403,True,,False,Not found (HTTP 404),,,,https://bol.com/
+etsy.com,29,F,403,403,True,datadome,True,"26705 chars, 76 link(s)",,,,https://etsy.com/
+adidas.com,20,F,403,403,True,,False,Not available (HTTP 403),,,,https://adidas.com/
+fnac.com,20,F,403,200,True,datadome,False,Not available (HTTP 403),,,,https://fnac.com/
