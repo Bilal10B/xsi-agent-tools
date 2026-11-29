@@ -62,7 +62,7 @@
  {
   "name": "website-screenshot-api",
   "title": "Website Screenshot API: Full-Page, WebP, No Cookie Banners",
-  "what": "Takes screenshots of web pages in bulk: true full-page captures with lazy images loaded, cookie banners, ads and chat widgets hidden, desktop/laptop/tablet/mobile, element capture, PNG/JPEG/WebP/AVIF or PDF, dark mode, your own cookies and headers, returned as direct image URLs",
+  "what": "Takes screenshots of web pages in bulk: true full-page captures with lazy images loaded, cookie banners, ads and chat widgets hidden by default, desktop/laptop/tablet/mobile, element capture, PNG/JPEG/WebP/AVIF or PDF, dark mode, your own cookies and headers, returned as direct image URLs",
   "price": "$0.0015 per `screenshot` (FREE plan)"
  }
 ]

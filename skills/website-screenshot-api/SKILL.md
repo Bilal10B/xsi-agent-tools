@@ -1,13 +1,13 @@
 ---
 name: website-screenshot-api
-description: "Takes screenshots of web pages in bulk: true full-page captures with lazy images loaded, cookie banners, ads and chat widgets hidden, desktop/laptop/tablet/mobile, element capture, PNG/JPEG/WebP/AVIF or PDF, dark mode, your own cookies and headers, returned as direct image URLs. Use when an agent or vision model needs to see a page, archive it, or compare pages visually."
+description: "Takes screenshots of web pages in bulk: true full-page captures with lazy images loaded, cookie banners, ads and chat widgets hidden by default, desktop/laptop/tablet/mobile, element capture, PNG/JPEG/WebP/AVIF or PDF, dark mode, your own cookies and headers, returned as direct image URLs. Use when an agent or vision model needs to see a page, archive it, or compare pages visually."
 license: MIT
 compatibility: Needs the Apify MCP server (https://mcp.apify.com) or the Apify API, and an Apify account (runs are paid per event).
 metadata:
   publisher: xsi
   actor: xsi/website-screenshot-api
   store-url: https://apify.com/xsi/website-screenshot-api
-  pricing-checked: "2026-11-29 16:58 Europe/Brussels"
+  pricing-checked: "2026-11-29 17:31 Europe/Brussels"
 ---
 
 # Website Screenshot API: Full-Page, WebP, No Cookie Banners
@@ -23,7 +23,7 @@ Bulk full-page screenshots of any URL as PNG, JPEG, WebP, AVIF or PDF. Cookie ba
 
 ## When not to use it
 
-- CAPTCHAs or bot walls: they are reported as `blocked` (free) and never bypassed. For a login page of a site you may access, pass your own `cookies`/`headers` (sent to the page's own site only).
+- CAPTCHAs or bot walls: they are reported as `blocked` (free) and never bypassed. For a login page of a site you may access, pass your own `cookies`/`headers`.
 - Capturing from a chosen country or through proxies: not offered.
 - Consent gates on a separate page (`consent_gate`): the Actor won't accept cookies on the user's behalf.
 
@@ -64,7 +64,7 @@ Plain HTTP alternative: `POST https://api.apify.com/v2/acts/xsi~website-screensh
 
 ## Price (pay per event)
 
-Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~website-screenshot-api`, `pricingInfos`) on 2026-11-29 16:58 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
+Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~website-screenshot-api`, `pricingInfos`) on 2026-11-29 17:31 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
 
 | Event | Title | Price per event | What is charged / free |
 |---|---|---|---|

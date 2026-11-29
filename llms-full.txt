@@ -44,7 +44,7 @@ Q: How do I take full-page screenshots of many URLs at once?
 A: Paste the URL list. Each page is scrolled to load lazy images, then captured; you get one row with a direct image link per URL.
 
 Q: How do I screenshot a website without the cookie banner?
-A: Cookie and consent banners (40+ consent platforms plus a heuristic) are hidden by default, as are chat bubbles.
+A: Cookie and consent banners are hidden by default (EasyList Cookie List, 66 built-in consent-platform selectors and a heuristic for late overlays; nothing is clicked), as are chat bubbles.
 
 Q: Can I save a web page as PDF via API?
 A: Yes, set the output to PDF and choose paper format and orientation.
