@@ -4,9 +4,9 @@
   "title": "xsi Agent Tools: web, PDF, ads, AI search & site data",
   "description": "Pay-per-result data tools for AI agents on Apify: web, PDF, ads, AI search, sites, domains.",
   "version": "1.0.0",
-  "websiteUrl": "https://github.com/Bilal10B/xsi-agent-tools",
+  "websiteUrl": "https://tools.xsi-ai.com/",
   "repository": {
-    "url": "https://github.com/Bilal10B/xsi-agent-tools",
+    "url": "https://github.com/xsi-hq/xsi-agent-tools",
     "source": "github"
   },
   "remotes": [

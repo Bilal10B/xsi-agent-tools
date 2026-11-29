@@ -80,4 +80,4 @@ On the FREE plan, 1,000 `brand-extracted` events cost $1. Prices can change with
 ## Facts about this tool
 
 - Public on the Apify Store; users in the last 30 days: 0 (API, 2026-11-29). It is a new tool without reviews yet.
-- Source of every fact in this file: the Actor's Store page and README, and the public Apify API. Report errors at https://github.com/Bilal10B/xsi-agent-tools/issues
+- Source of every fact in this file: the Actor's Store page and README, and the public Apify API. Report errors at https://github.com/xsi-hq/xsi-agent-tools/issues

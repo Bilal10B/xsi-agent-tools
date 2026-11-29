@@ -4,7 +4,7 @@ One [Agent Skill](https://agentskills.io/specification) per public xsi Actor on 
 
 ## Install
 
-- With the open-source `skills` CLI (github.com/vercel-labs/skills, which discovers `skills/<name>/SKILL.md`): `npx skills add Bilal10B/xsi-agent-tools --skill <name>`.
+- With the open-source `skills` CLI (github.com/vercel-labs/skills, which discovers `skills/<name>/SKILL.md`): `npx skills add xsi-hq/xsi-agent-tools --skill <name>`.
 - Claude Code: copy a folder into `~/.claude/skills/` (personal) or `.claude/skills/` (project).
 - Any Agent Skills client: use the folder as is (`SKILL.md` with `name` and `description` frontmatter).
 - The tools themselves run on Apify: connect `https://mcp.apify.com` (OAuth) or pin tools with `?tools=xsi/<actor>`.
@@ -25,4 +25,4 @@ One [Agent Skill](https://agentskills.io/specification) per public xsi Actor on 
 | [website-brand-kit](website-brand-kit/SKILL.md) | [Website Brand Kit: Logo, Colors, Fonts & Socials](https://apify.com/xsi/website-brand-kit) | Extracts a company's brand kit from its public homepage: logo, favicon, apple-touch and manifest icons, og:image, primary and secondary colours, fonts, company name, tagline and company social profiles | $0.001 per `brand-extracted` (FREE plan) |
 | [website-screenshot-api](website-screenshot-api/SKILL.md) | [Website Screenshot API: Full-Page, WebP, No Cookie Banners](https://apify.com/xsi/website-screenshot-api) | Takes screenshots of web pages in bulk: true full-page captures with lazy images loaded, cookie banners, ads and chat widgets hidden by default, desktop/laptop/tablet/mobile, element capture, PNG/JPEG/WebP/AVIF or PDF, dark mode, your own cookies and headers, returned as direct image URLs | $0.0015 per `screenshot` (FREE plan) |
 
-Prices change: each skill states the date it was read. Website: https://bilal10b.github.io/xsi-agent-tools/skills/
+Prices change: each skill states the date it was read. Website: https://tools.xsi-ai.com/skills/

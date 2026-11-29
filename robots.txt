@@ -38,4 +38,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://bilal10b.github.io/xsi-agent-tools/sitemap.xml
+Sitemap: https://tools.xsi-ai.com/sitemap.xml

@@ -29,24 +29,24 @@
 
 ## Guides and research
 
-- [Is there a Google Ads Transparency Center API? 6 ways to get the data (2026)](https://bilal10b.github.io/xsi-agent-tools/guides/google-ads-transparency-api.html): No. Google has no public API for the Ads Transparency Center: the Google Ads API team said so on its forum on 15 July 2024, and no public API had been announced
-- [Cheapest website screenshot API in 2026: hosted APIs vs Apify compared](https://bilal10b.github.io/xsi-agent-tools/guides/website-screenshot-api-cheap.html): It depends on the job. For cached thumbnails, Thum.io is the lowest published price (1,000 hits a month free, then $2 per 10,000 on the Good plan; full-page nee
-- [Best tools to test a brand’s AI visibility in 2026 (ChatGPT, Perplexity, Gemini)](https://bilal10b.github.io/xsi-agent-tools/guides/best-ai-visibility-trackers.html): It depends on the job. For a one-off or pay-as-you-go check that includes Google AI Overviews and AI Mode, SagBot sells a $1 five-engine check, then $0.035 or $
-- [How to check if your website is ready for AI agents (llms.txt, GPTBot, schema)](https://bilal10b.github.io/xsi-agent-tools/guides/website-ai-agent-readiness.html): For one site, use a free checker: llmstxt.studio (score and findings free, no sign-up, 41 checks), Glasa (free, 107 scored checks), PageVerified (free, rate-lim
-- [How to get every URL from a website sitemap (2026)](https://bilal10b.github.io/xsi-agent-tools/guides/sitemap-url-extractor.html): If the site is yours, download sitemap.xml or export URLs from Google Search Console for free. The lowest published hosted API rate we checked on 28 Nov 2026 is
-- [PDF to Markdown API for LLMs and RAG: prices compared (2026)](https://bilal10b.github.io/xsi-agent-tools/guides/pdf-to-markdown-api.html): If you can run Python, open source is free: Docling and MarkItDown (MIT), Marker (code Apache-2.0; model weights free for commercial use under a $5M revenue/fun
-- [Which AI and SaaS companies advertise on Google? 50 companies checked (Nov 2026)](https://bilal10b.github.io/xsi-agent-tools/research/google-ads-ai-saas-2026-11.html): original data, CSV, CC BY 4.0
-- [Are big e-commerce sites ready for AI agents? 20 sites audited (Nov 2026)](https://bilal10b.github.io/xsi-agent-tools/research/agent-readiness-ecommerce-2026-11.html): original data, CSV, CC BY 4.0
-- [xsi Website Screenshot API vs ScreenshotOne (2026): price, formats, MCP](https://bilal10b.github.io/xsi-agent-tools/compare/website-screenshot-api-vs-screenshotone.html): Both capture full-page screenshots with cookie banners and ads blocked and both can be used from an MCP client. ScreenshotOne is a dedicated hosted API with mon
-- [Agent Skills (SKILL.md) for every tool](https://bilal10b.github.io/xsi-agent-tools/skills/index.html)
-- [ad-signals-clay skill](https://bilal10b.github.io/xsi-agent-tools/skills/ad-signals-clay/SKILL.md)
-- [agent-readiness-audit skill](https://bilal10b.github.io/xsi-agent-tools/skills/agent-readiness-audit/SKILL.md)
-- [ai-visibility-tracker skill](https://bilal10b.github.io/xsi-agent-tools/skills/ai-visibility-tracker/SKILL.md)
-- [domain-rdap-checker skill](https://bilal10b.github.io/xsi-agent-tools/skills/domain-rdap-checker/SKILL.md)
-- [google-ads-transparency skill](https://bilal10b.github.io/xsi-agent-tools/skills/google-ads-transparency/SKILL.md)
-- [pdf-to-markdown skill](https://bilal10b.github.io/xsi-agent-tools/skills/pdf-to-markdown/SKILL.md)
-- [rss-feed-reader skill](https://bilal10b.github.io/xsi-agent-tools/skills/rss-feed-reader/SKILL.md)
-- [sitemap-url-extractor skill](https://bilal10b.github.io/xsi-agent-tools/skills/sitemap-url-extractor/SKILL.md)
-- [tech-stack-detector skill](https://bilal10b.github.io/xsi-agent-tools/skills/tech-stack-detector/SKILL.md)
-- [website-brand-kit skill](https://bilal10b.github.io/xsi-agent-tools/skills/website-brand-kit/SKILL.md)
-- [website-screenshot-api skill](https://bilal10b.github.io/xsi-agent-tools/skills/website-screenshot-api/SKILL.md)
+- [Is there a Google Ads Transparency Center API? 6 ways to get the data (2026)](https://tools.xsi-ai.com/guides/google-ads-transparency-api.html): No. Google has no public API for the Ads Transparency Center: the Google Ads API team said so on its forum on 15 July 2024, and no public API had been announced
+- [Cheapest website screenshot API in 2026: hosted APIs vs Apify compared](https://tools.xsi-ai.com/guides/website-screenshot-api-cheap.html): It depends on the job. For cached thumbnails, Thum.io is the lowest published price (1,000 hits a month free, then $2 per 10,000 on the Good plan; full-page nee
+- [Best tools to test a brand’s AI visibility in 2026 (ChatGPT, Perplexity, Gemini)](https://tools.xsi-ai.com/guides/best-ai-visibility-trackers.html): It depends on the job. For a one-off or pay-as-you-go check that includes Google AI Overviews and AI Mode, SagBot sells a $1 five-engine check, then $0.035 or $
+- [How to check if your website is ready for AI agents (llms.txt, GPTBot, schema)](https://tools.xsi-ai.com/guides/website-ai-agent-readiness.html): For one site, use a free checker: llmstxt.studio (score and findings free, no sign-up, 41 checks), Glasa (free, 107 scored checks), PageVerified (free, rate-lim
+- [How to get every URL from a website sitemap (2026)](https://tools.xsi-ai.com/guides/sitemap-url-extractor.html): If the site is yours, download sitemap.xml or export URLs from Google Search Console for free. The lowest published hosted API rate we checked on 28 Nov 2026 is
+- [PDF to Markdown API for LLMs and RAG: prices compared (2026)](https://tools.xsi-ai.com/guides/pdf-to-markdown-api.html): If you can run Python, open source is free: Docling and MarkItDown (MIT), Marker (code Apache-2.0; model weights free for commercial use under a $5M revenue/fun
+- [Which AI and SaaS companies advertise on Google? 50 companies checked (Nov 2026)](https://tools.xsi-ai.com/research/google-ads-ai-saas-2026-11.html): original data, CSV, CC BY 4.0
+- [Are big e-commerce sites ready for AI agents? 20 sites audited (Nov 2026)](https://tools.xsi-ai.com/research/agent-readiness-ecommerce-2026-11.html): original data, CSV, CC BY 4.0
+- [xsi Website Screenshot API vs ScreenshotOne (2026): price, formats, MCP](https://tools.xsi-ai.com/compare/website-screenshot-api-vs-screenshotone.html): Both capture full-page screenshots with cookie banners and ads blocked and both can be used from an MCP client. ScreenshotOne is a dedicated hosted API with mon
+- [Agent Skills (SKILL.md) for every tool](https://tools.xsi-ai.com/skills/index.html)
+- [ad-signals-clay skill](https://tools.xsi-ai.com/skills/ad-signals-clay/SKILL.md)
+- [agent-readiness-audit skill](https://tools.xsi-ai.com/skills/agent-readiness-audit/SKILL.md)
+- [ai-visibility-tracker skill](https://tools.xsi-ai.com/skills/ai-visibility-tracker/SKILL.md)
+- [domain-rdap-checker skill](https://tools.xsi-ai.com/skills/domain-rdap-checker/SKILL.md)
+- [google-ads-transparency skill](https://tools.xsi-ai.com/skills/google-ads-transparency/SKILL.md)
+- [pdf-to-markdown skill](https://tools.xsi-ai.com/skills/pdf-to-markdown/SKILL.md)
+- [rss-feed-reader skill](https://tools.xsi-ai.com/skills/rss-feed-reader/SKILL.md)
+- [sitemap-url-extractor skill](https://tools.xsi-ai.com/skills/sitemap-url-extractor/SKILL.md)
+- [tech-stack-detector skill](https://tools.xsi-ai.com/skills/tech-stack-detector/SKILL.md)
+- [website-brand-kit skill](https://tools.xsi-ai.com/skills/website-brand-kit/SKILL.md)
+- [website-screenshot-api skill](https://tools.xsi-ai.com/skills/website-screenshot-api/SKILL.md)
