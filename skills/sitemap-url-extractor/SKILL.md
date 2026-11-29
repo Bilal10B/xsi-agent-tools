@@ -7,7 +7,7 @@ metadata:
   publisher: xsi
   actor: xsi/sitemap-url-extractor
   store-url: https://apify.com/xsi/sitemap-url-extractor
-  pricing-checked: "2026-11-29 15:05 Europe/Brussels"
+  pricing-checked: "2026-11-29 15:10 Europe/Brussels"
 ---
 
 # Sitemap URL Extractor: All Website URLs, Lastmod & Status
@@ -60,7 +60,7 @@ Plain HTTP alternative: `POST https://api.apify.com/v2/acts/xsi~sitemap-url-extr
 
 ## Price (pay per event)
 
-Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~sitemap-url-extractor`, `pricingInfos`) on 2026-11-29 15:05 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
+Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~sitemap-url-extractor`, `pricingInfos`) on 2026-11-29 15:10 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
 
 | Event | Title | Price per event | What is charged / free |
 |---|---|---|---|

@@ -1,9 +1,10 @@
 # xsi Agent Skills
 
-One [Agent Skill](https://agentskills.io/specification) per public xsi Actor on the Apify Store (11 skills, generated 2026-11-29 15:05 Europe/Brussels). Each `SKILL.md` says when to use the tool and when not to, shows a `call-actor` example for the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp), lists the exact pay-per-event prices read from the public Apify API, and the tool's limits.
+One [Agent Skill](https://agentskills.io/specification) per public xsi Actor on the Apify Store (11 skills, generated 2026-11-29 15:10 Europe/Brussels). Each `SKILL.md` says when to use the tool and when not to, shows a `call-actor` example for the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp), lists the exact pay-per-event prices read from the public Apify API, and the tool's limits.
 
 ## Install
 
+- With the open-source `skills` CLI (github.com/vercel-labs/skills, which discovers `skills/<name>/SKILL.md`): `npx skills add Bilal10B/xsi-agent-tools --skill <name>`.
 - Claude Code: copy a folder into `~/.claude/skills/` (personal) or `.claude/skills/` (project).
 - Any Agent Skills client: use the folder as is (`SKILL.md` with `name` and `description` frontmatter).
 - The tools themselves run on Apify: connect `https://mcp.apify.com` (OAuth) or pin tools with `?tools=xsi/<actor>`.

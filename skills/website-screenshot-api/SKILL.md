@@ -7,7 +7,7 @@ metadata:
   publisher: xsi
   actor: xsi/website-screenshot-api
   store-url: https://apify.com/xsi/website-screenshot-api
-  pricing-checked: "2026-11-29 15:05 Europe/Brussels"
+  pricing-checked: "2026-11-29 15:10 Europe/Brussels"
 ---
 
 # Website Screenshot API: Full-Page, Bulk, No Cookie Banners
@@ -59,7 +59,7 @@ Plain HTTP alternative: `POST https://api.apify.com/v2/acts/xsi~website-screensh
 
 ## Price (pay per event)
 
-Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~website-screenshot-api`, `pricingInfos`) on 2026-11-29 15:05 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
+Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~website-screenshot-api`, `pricingInfos`) on 2026-11-29 15:10 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
 
 | Event | Title | Price per event | What is charged / free |
 |---|---|---|---|
