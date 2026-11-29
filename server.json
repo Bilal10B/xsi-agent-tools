@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Bilal10B/xsi-agent-tools",
-  "title": "xsi Agent Tools: web, papers, filings, ads & SEO data",
-  "description": "Pay-per-use agent tools: web/PDF to Markdown, screenshots, arXiv, DOI, SEC, ads, tech stack, SEO.",
+  "title": "xsi Agent Tools: web, PDF, ads, AI search & site data",
+  "description": "Pay-per-result data tools for AI agents on Apify: web, PDF, ads, AI search, sites, domains.",
   "version": "1.0.0",
   "websiteUrl": "https://github.com/Bilal10B/xsi-agent-tools",
   "repository": {

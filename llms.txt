@@ -1,6 +1,6 @@
 # xsi Agent Tools
 
-> 11 pay-per-result data tools for AI agents on Apify: web to Markdown, PDF to Markdown, screenshots, structured data, arXiv, DOI/Crossref, Wikipedia/Wikidata, SEC EDGAR, Hacker News, YouTube (official API), Google Ads Transparency, AI visibility (GEO), tech stack, domains, PageSpeed, broken links, package vulnerabilities. Public/official sources only. MCP: https://mcp.apify.com?tools=xsi/pdf-to-markdown,xsi/website-screenshot-api,xsi/sitemap-url-extractor,xsi/rss-feed-reader,xsi/google-ads-transparency,xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit,xsi/tech-stack-detector,xsi/website-brand-kit,xsi/domain-rdap-checker
+> 11 pay-per-result data tools for AI agents on Apify: PDF to Markdown, screenshots, sitemap URLs, RSS feeds, Google Ads Transparency, Google Ads signals for Clay, AI visibility (GEO), AI agent readiness, tech stack, brand kits (logo, colours), domain RDAP. Public/official sources only. MCP: https://mcp.apify.com?tools=xsi/pdf-to-markdown,xsi/website-screenshot-api,xsi/sitemap-url-extractor,xsi/rss-feed-reader,xsi/google-ads-transparency,xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit,xsi/tech-stack-detector,xsi/website-brand-kit,xsi/domain-rdap-checker
 
 ## Web content for AI agents and RAG
 

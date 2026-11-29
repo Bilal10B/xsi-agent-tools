@@ -27,9 +27,9 @@ One tool only: `https://mcp.apify.com?tools=xsi/<tool-name>`. Get a token at htt
 Plain HTTP:
 
 ```bash
-curl -X POST 'https://api.apify.com/v2/acts/xsi~website-to-llm-markdown/run-sync-get-dataset-items' \
+curl -X POST 'https://api.apify.com/v2/acts/xsi~pdf-to-markdown/run-sync-get-dataset-items' \
   -H 'Authorization: Bearer YOUR_APIFY_TOKEN' -H 'Content-Type: application/json' \
-  -d '{"startUrls":[{"url":"https://docs.apify.com"}]}'
+  -d '{"urls": ["https://arxiv.org/pdf/1706.03762"]}'
 ```
 
 ## Web content for AI agents and RAG
