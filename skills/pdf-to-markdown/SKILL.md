@@ -7,14 +7,14 @@ metadata:
   publisher: xsi
   actor: xsi/pdf-to-markdown
   store-url: https://apify.com/xsi/pdf-to-markdown
-  pricing-checked: "2026-11-29 15:10 Europe/Brussels"
+  pricing-checked: "2026-11-29 16:58 Europe/Brussels"
 ---
 
 # PDF to Markdown for AI & RAG: Tables, OCR, Chunks
 
 Apify Actor `xsi/pdf-to-markdown` by xsi. Store page: https://apify.com/xsi/pdf-to-markdown
 
-[$2 per 1,000 PDFs] Turn PDF URLs into clean Markdown for LLMs: headings, lists, tables, 2-column papers in reading order, headers/footers removed, page-cited RAG chunks, metadata, links. Cheap OCR for scans. No start fee, failures free.
+PDF to Markdown for LLMs and RAG: give PDF URLs, get clean Markdown with headings, lists, tables, 2-column papers in reading order, headers/footers removed, page-cited chunks, metadata and links. OCR for scanned pages. $2 per 1,000 PDFs (100 pages included), no start fee, failures free.
 
 ## When to use it
 
@@ -57,7 +57,7 @@ Plain HTTP alternative: `POST https://api.apify.com/v2/acts/xsi~pdf-to-markdown/
 
 ## Price (pay per event)
 
-Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~pdf-to-markdown`, `pricingInfos`) on 2026-11-29 15:10 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
+Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~pdf-to-markdown`, `pricingInfos`) on 2026-11-29 16:58 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
 
 | Event | Title | Price per event | What is charged / free |
 |---|---|---|---|

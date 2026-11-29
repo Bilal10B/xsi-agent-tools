@@ -1,7 +1,7 @@
 [
  {
   "name": "ad-signals-clay",
-  "title": "Google Ads Checker: Ad Signals for Clay ($3/1K domains)",
+  "title": "Google Ads Checker: Is This Company Running Ads?",
   "what": "Checks whether a company (by domain) is running Google Ads and returns one flat row per domain: running or not, ad count range, formats, first/last seen, new launches, advertiser name and Transparency Center link",
   "price": "$0.003 per `domain-checked` (FREE plan)"
  },
@@ -19,7 +19,7 @@
  },
  {
   "name": "domain-rdap-checker",
-  "title": "Domain Availability & RDAP Checker: Expiry, Registrar, DNS",
+  "title": "Domain Availability Checker: RDAP Lookup & Expiry",
   "what": "Checks domains against the official registry RDAP service (IANA bootstrap) with a DNS fallback: available or registered, registrar, creation and expiry dates, days to expiry, status codes and nameservers. Also generates keyword x TLD combinations",
   "price": "$0.0004 per `domain-checked` (FREE plan)"
  },
@@ -37,13 +37,13 @@
  },
  {
   "name": "rss-feed-reader",
-  "title": "RSS Feed Reader: Only New Articles (RSS, Atom, JSON Feed)",
+  "title": "RSS Feed Reader: Only New Items (RSS, Atom, JSON)",
   "what": "Reads RSS, Atom and JSON feeds in bulk (or finds the feed from a website URL) and returns only the items not seen in previous runs, with title, link, ISO date, author, summary, content text, image and categories, plus keyword and date filters",
   "price": "$0.0003 per `new-item` (FREE plan)"
  },
  {
   "name": "sitemap-url-extractor",
-  "title": "Sitemap URL Extractor: All Website URLs, Lastmod & Status",
+  "title": "Sitemap URL Extractor: All URLs, Lastmod & Status",
   "what": "Lists every URL of a website from its sitemaps (robots.txt discovery, nested indexes, .gz, text, RSS/Atom, hreflang, image and news data), with lastmod, path and date filters and an optional live HTTP status check",
   "price": "$0.0002 per `url` (FREE plan)"
  },
@@ -61,8 +61,8 @@
  },
  {
   "name": "website-screenshot-api",
-  "title": "Website Screenshot API: Full-Page, Bulk, No Cookie Banners",
-  "what": "Takes screenshots of web pages in bulk: true full-page captures with lazy images loaded, cookie banners and chat widgets hidden, desktop/tablet/mobile, element capture, PNG/JPEG or PDF, dark mode, returned as direct image URLs",
+  "title": "Website Screenshot API: Full-Page, WebP, No Cookie Banners",
+  "what": "Takes screenshots of web pages in bulk: true full-page captures with lazy images loaded, cookie banners, ads and chat widgets hidden, desktop/laptop/tablet/mobile, element capture, PNG/JPEG/WebP/AVIF or PDF, dark mode, your own cookies and headers, returned as direct image URLs",
   "price": "$0.0015 per `screenshot` (FREE plan)"
  }
 ]

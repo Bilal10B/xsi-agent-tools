@@ -29,14 +29,14 @@ Alternatives (public Apify Store data, 26 Nov 2026): memo23/pdf-text-extractor $
 
 Keywords: pdf to markdown, pdf to text api, pdf for rag, extract tables from pdf, pdf ocr api, document parsing for llm
 
-## Website Screenshot API: Full-Page, Bulk, No Cookie Banners
+## Website Screenshot API: Full-Page, WebP, No Cookie Banners
 
 - Tool name: `xsi/website-screenshot-api`
 - Store page: https://apify.com/xsi/website-screenshot-api
 - MCP: `https://mcp.apify.com?tools=xsi/website-screenshot-api`
 - Price: $1.50 / 1,000 screenshots
 
-What it does: Takes PNG/JPEG (or PDF) screenshots of any list of URLs: true full-page captures with lazy images loaded, cookie banners and chat widgets hidden, device presets, element capture, dark mode, and a direct image URL per page.
+What it does: Takes PNG, JPEG, WebP, AVIF or PDF screenshots of any list of URLs: true full-page captures with lazy images loaded, cookie banners, ads and chat widgets hidden, device presets, element capture, dark mode, and a direct image URL per page.
 
 Who it's for: Developers, QA and monitoring teams, SEO reports, archiving, and AI agents with vision that need to see a page.
 
@@ -56,7 +56,7 @@ Alternatives (public Apify Store data, 26 Nov 2026): apify/screenshot-url Free A
 
 Keywords: website screenshot api, full page screenshot, bulk screenshots, url to image, html to pdf api, screenshot without cookie banner, screenshot mcp
 
-## Sitemap URL Extractor: All Website URLs, Lastmod & Status
+## Sitemap URL Extractor: All URLs, Lastmod & Status
 
 - Tool name: `xsi/sitemap-url-extractor`
 - Store page: https://apify.com/xsi/sitemap-url-extractor
@@ -83,7 +83,7 @@ Alternatives (public Apify Store data, 26 Nov 2026): apify/sitemap-extractor $0.
 
 Keywords: sitemap extractor, get all urls of a website, sitemap to csv, sitemap parser api, url list for crawling, seo url audit
 
-## RSS Feed Reader: Only New Articles (RSS, Atom, JSON Feed)
+## RSS Feed Reader: Only New Items (RSS, Atom, JSON)
 
 - Tool name: `xsi/rss-feed-reader`
 - Store page: https://apify.com/xsi/rss-feed-reader
@@ -137,7 +137,7 @@ Alternatives (public Apify Store data, 26 Nov 2026): scrapesage/google-ads-trans
 
 Keywords: google ads transparency api, competitor google ads, google ads library, ad spy tool, ads transparency center scraper, google ads mcp, DSA ad repository
 
-## Google Ads Checker: Ad Signals for Clay ($3/1K domains)
+## Google Ads Checker: Is This Company Running Ads?
 
 - Tool name: `xsi/ad-signals-clay`
 - Store page: https://apify.com/xsi/ad-signals-clay
@@ -269,7 +269,7 @@ Alternatives (public Apify Store data, 26 Nov 2026): eiv/website-brand-extractor
 
 Keywords: company logo api, favicon extractor, brand kit from url, clearbit logo alternative, brand colors from website, og image
 
-## Domain Availability & RDAP Checker: Expiry, Registrar, DNS
+## Domain Availability Checker: RDAP Lookup & Expiry
 
 - Tool name: `xsi/domain-rdap-checker`
 - Store page: https://apify.com/xsi/domain-rdap-checker

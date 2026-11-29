@@ -1,20 +1,20 @@
 ---
 name: website-screenshot-api
-description: "Takes screenshots of web pages in bulk: true full-page captures with lazy images loaded, cookie banners and chat widgets hidden, desktop/tablet/mobile, element capture, PNG/JPEG or PDF, dark mode, returned as direct image URLs. Use when an agent or vision model needs to see a page, archive it, or compare pages visually."
+description: "Takes screenshots of web pages in bulk: true full-page captures with lazy images loaded, cookie banners, ads and chat widgets hidden, desktop/laptop/tablet/mobile, element capture, PNG/JPEG/WebP/AVIF or PDF, dark mode, your own cookies and headers, returned as direct image URLs. Use when an agent or vision model needs to see a page, archive it, or compare pages visually."
 license: MIT
 compatibility: Needs the Apify MCP server (https://mcp.apify.com) or the Apify API, and an Apify account (runs are paid per event).
 metadata:
   publisher: xsi
   actor: xsi/website-screenshot-api
   store-url: https://apify.com/xsi/website-screenshot-api
-  pricing-checked: "2026-11-29 16:03 Europe/Brussels"
+  pricing-checked: "2026-11-29 16:58 Europe/Brussels"
 ---
 
-# Website Screenshot API: Full-Page, Bulk, No Cookie Banners
+# Website Screenshot API: Full-Page, WebP, No Cookie Banners
 
 Apify Actor `xsi/website-screenshot-api` by xsi. Store page: https://apify.com/xsi/website-screenshot-api
 
-[$1.50 per 1,000 screenshots] Fast bulk screenshots of any URL: true full-page (lazy images loaded), cookie/consent banners hidden, desktop/tablet/mobile, element capture, PNG/JPEG, dark mode. Failed pages are free. Direct image URLs for AI agents and MCP.
+Bulk full-page screenshots of any URL as PNG, JPEG, WebP, AVIF or PDF. Cookie banners, ads and chat bubbles hidden (EasyList filter lists), lazy images loaded, devices, cookies, headers, custom JS. Failed pages free. One-call image API, MCP-ready. $1.50 per 1,000 screenshots.
 
 ## When to use it
 
@@ -23,7 +23,8 @@ Apify Actor `xsi/website-screenshot-api` by xsi. Store page: https://apify.com/x
 
 ## When not to use it
 
-- Pages behind a login, CAPTCHA or bot wall: they are reported as `blocked` (free) and never bypassed.
+- CAPTCHAs or bot walls: they are reported as `blocked` (free) and never bypassed. For a login page of a site you may access, pass your own `cookies`/`headers` (sent to the page's own site only).
+- Capturing from a chosen country or through proxies: not offered.
 - Consent gates on a separate page (`consent_gate`): the Actor won't accept cookies on the user's behalf.
 
 ## How to call it through the Apify MCP server
@@ -63,7 +64,7 @@ Plain HTTP alternative: `POST https://api.apify.com/v2/acts/xsi~website-screensh
 
 ## Price (pay per event)
 
-Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~website-screenshot-api`, `pricingInfos`) on 2026-11-29 16:03 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
+Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~website-screenshot-api`, `pricingInfos`) on 2026-11-29 16:58 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
 
 | Event | Title | Price per event | What is charged / free |
 |---|---|---|---|

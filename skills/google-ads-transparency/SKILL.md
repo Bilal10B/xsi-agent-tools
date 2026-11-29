@@ -7,7 +7,7 @@ metadata:
   publisher: xsi
   actor: xsi/google-ads-transparency
   store-url: https://apify.com/xsi/google-ads-transparency
-  pricing-checked: "2026-11-29 15:10 Europe/Brussels"
+  pricing-checked: "2026-11-29 16:58 Europe/Brussels"
 ---
 
 # Google Ads Transparency Center Scraper & API + MCP
@@ -62,7 +62,7 @@ This Actor also runs its own MCP server (Standby). With the Apify MCP server, `f
 
 ## Price (pay per event)
 
-Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~google-ads-transparency`, `pricingInfos`) on 2026-11-29 15:10 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
+Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~google-ads-transparency`, `pricingInfos`) on 2026-11-29 16:58 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
 
 | Event | Title | Price per event | What is charged / free |
 |---|---|---|---|
@@ -86,5 +86,5 @@ On the FREE plan, 1,000 `ad` events cost $1. Prices can change with Apify's noti
 
 ## Facts about this tool
 
-- Public on the Apify Store; users in the last 30 days: 0 (API, 2026-11-29). It is a new tool without reviews yet.
+- Public on the Apify Store; users in the last 30 days: 1 (API, 2026-11-29). It is a new tool without reviews yet.
 - Source of every fact in this file: the Actor's Store page and README, and the public Apify API. Report errors at https://github.com/Bilal10B/xsi-agent-tools/issues

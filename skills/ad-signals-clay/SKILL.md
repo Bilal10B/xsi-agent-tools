@@ -7,14 +7,14 @@ metadata:
   publisher: xsi
   actor: xsi/ad-signals-clay
   store-url: https://apify.com/xsi/ad-signals-clay
-  pricing-checked: "2026-11-29 15:10 Europe/Brussels"
+  pricing-checked: "2026-11-29 16:58 Europe/Brussels"
 ---
 
-# Google Ads Checker: Ad Signals for Clay ($3/1K domains)
+# Google Ads Checker: Is This Company Running Ads?
 
 Apify Actor `xsi/ad-signals-clay` by xsi. Store page: https://apify.com/xsi/ad-signals-clay
 
-[$3 per 1,000 domains] One domain in, one flat row out: is the company running Google Ads, how many, which formats, since when, new launches, advertiser name and Transparency link. Built for Clay, n8n, Make and AI agents. No-ads results included, errors free.
+Check if a company runs Google Ads: one domain in, one flat row out from Google's Ads Transparency Center: running or not, ad count range, formats, active and new ads, first/last seen, advertiser name and link. For Clay, n8n, Make and AI agents. $3 per 1,000 domains, errors free.
 
 ## When to use it
 
@@ -59,7 +59,7 @@ Plain HTTP alternative: `POST https://api.apify.com/v2/acts/xsi~ad-signals-clay/
 
 ## Price (pay per event)
 
-Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~ad-signals-clay`, `pricingInfos`) on 2026-11-29 15:10 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
+Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~ad-signals-clay`, `pricingInfos`) on 2026-11-29 16:58 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
 
 | Event | Title | Price per event | What is charged / free |
 |---|---|---|---|

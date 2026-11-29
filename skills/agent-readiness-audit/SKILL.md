@@ -7,14 +7,14 @@ metadata:
   publisher: xsi
   actor: xsi/agent-readiness-audit
   store-url: https://apify.com/xsi/agent-readiness-audit
-  pricing-checked: "2026-11-29 15:10 Europe/Brussels"
+  pricing-checked: "2026-11-29 16:58 Europe/Brussels"
 ---
 
 # AI Agent Readiness Audit: GPTBot, llms.txt, Schema
 
 Apify Actor `xsi/agent-readiness-audit` by xsi. Store page: https://apify.com/xsi/agent-readiness-audit
 
-[$4 per 1,000 sites, errors free] Can ChatGPT, Claude, Perplexity and AI shopping agents read your site? 20 checks: AI crawler rules, bot walls, no-JS content, schema.org Product/Offer, llms.txt, sitemap, noindex/nosnippet, speed, MCP/OpenAPI. Score 0-100 + fixes.
+Audit if ChatGPT, Claude, Perplexity and AI shopping agents can read a website: 20 checks (AI crawler rules in robots.txt, bot walls, no-JS content, schema.org Product/Offer, llms.txt, sitemap, noindex/nosnippet, speed, MCP/OpenAPI). Score 0-100 plus fixes. $4 per 1,000 sites, errors free.
 
 ## When to use it
 
@@ -57,7 +57,7 @@ Plain HTTP alternative: `POST https://api.apify.com/v2/acts/xsi~agent-readiness-
 
 ## Price (pay per event)
 
-Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~agent-readiness-audit`, `pricingInfos`) on 2026-11-29 15:10 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
+Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~agent-readiness-audit`, `pricingInfos`) on 2026-11-29 16:58 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
 
 | Event | Title | Price per event | What is charged / free |
 |---|---|---|---|

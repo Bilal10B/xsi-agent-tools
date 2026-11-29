@@ -7,14 +7,14 @@ metadata:
   publisher: xsi
   actor: xsi/tech-stack-detector
   store-url: https://apify.com/xsi/tech-stack-detector
-  pricing-checked: "2026-11-29 15:10 Europe/Brussels"
+  pricing-checked: "2026-11-29 16:58 Europe/Brussels"
 ---
 
 # Tech Stack Detector: BuiltWith & Wappalyzer Alternative
 
 Apify Actor `xsi/tech-stack-detector` by xsi. Store page: https://apify.com/xsi/tech-stack-detector
 
-[$1.20 per 1,000 websites] What any website runs: 7,700+ technologies (CMS, ecommerce, analytics, ads, CRM, chat, payments, CDN, hosting) with versions and evidence, plus email provider, SPF tools and DNS host. Bulk, no start fee, failures free.
+Detect the tech stack of any website in bulk: 7,700+ technologies (CMS, ecommerce, analytics, ads, CRM, chat, payments, CDN, hosting) with versions and evidence, plus email provider, SPF tools and DNS host. A Wappalyzer/BuiltWith alternative. $1.20 per 1,000 sites, no start fee, failures free.
 
 ## When to use it
 
@@ -59,7 +59,7 @@ Plain HTTP alternative: `POST https://api.apify.com/v2/acts/xsi~tech-stack-detec
 
 ## Price (pay per event)
 
-Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~tech-stack-detector`, `pricingInfos`) on 2026-11-29 15:10 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
+Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~tech-stack-detector`, `pricingInfos`) on 2026-11-29 16:58 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
 
 | Event | Title | Price per event | What is charged / free |
 |---|---|---|---|

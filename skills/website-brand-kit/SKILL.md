@@ -7,14 +7,14 @@ metadata:
   publisher: xsi
   actor: xsi/website-brand-kit
   store-url: https://apify.com/xsi/website-brand-kit
-  pricing-checked: "2026-11-29 15:10 Europe/Brussels"
+  pricing-checked: "2026-11-29 16:58 Europe/Brussels"
 ---
 
 # Website Brand Kit: Logo, Colors, Fonts & Socials
 
 Apify Actor `xsi/website-brand-kit` by xsi. Store page: https://apify.com/xsi/website-brand-kit
 
-[$1.00 per 1,000 websites] Logo, favicon, apple-touch and manifest icons, og:image, primary/secondary colors, fonts, company name, tagline and company social profiles from any public homepage. No start fee, failures free.
+Get a company's brand kit from its website: logo (SVG/PNG), favicon and app icons, og:image, primary and secondary colors, fonts, company name, tagline and social profile links. Bulk, one row per site. $1 per 1,000 websites, no start fee, failures free.
 
 ## When to use it
 
@@ -59,7 +59,7 @@ Plain HTTP alternative: `POST https://api.apify.com/v2/acts/xsi~website-brand-ki
 
 ## Price (pay per event)
 
-Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~website-brand-kit`, `pricingInfos`) on 2026-11-29 15:10 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
+Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~website-brand-kit`, `pricingInfos`) on 2026-11-29 16:58 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
 
 | Event | Title | Price per event | What is charged / free |
 |---|---|---|---|
