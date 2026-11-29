@@ -233,7 +233,7 @@ Q: How do I find out what technology a website uses?
 A: Enter one or thousands of domains. Each row lists detected technologies with category, version when visible and the evidence.
 
 Q: Is there a free or cheaper BuiltWith alternative?
-A: This Actor costs $1.20 per 1,000 sites with no subscription; blocked sites and sites with no detection are free.
+A: This Actor costs $1.20 per 1,000 sites on the Apify Free plan (pay per result on Apify; volume tiers require a paid Apify plan); blocked sites and sites with no detection are free.
 
 Q: How do I find which companies use Shopify (or HubSpot, Stripe…)?
 A: Run your domain list and filter rows on the technology name.
@@ -260,7 +260,7 @@ Q: How do I get a company's logo from its domain?
 A: Enter the domain; the row gives the best logo (schema.org, OG, header) and all icon variants.
 
 Q: Is there a Clearbit Logo API alternative?
-A: Yes, this returns logo and favicon URLs for any domain, $1 per 1,000 sites with no subscription.
+A: Yes, this returns logo and favicon URLs for any domain, $1 per 1,000 sites on the Apify Free plan (pay per result on Apify; volume tiers require a paid Apify plan).
 
 Q: How much does brand extraction cost?
 A: $0.001 per site, no start fee. Sites that cannot be fetched are free.
