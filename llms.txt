@@ -1,12 +1,13 @@
 # xsi Agent Tools
 
-> 8 pay-per-result data tools for AI agents on Apify: web to Markdown, PDF to Markdown, screenshots, structured data, arXiv, DOI/Crossref, Wikipedia/Wikidata, SEC EDGAR, Hacker News, YouTube (official API), Google Ads Transparency, AI visibility (GEO), tech stack, domains, PageSpeed, broken links, package vulnerabilities. Public/official sources only. MCP: https://mcp.apify.com?tools=xsi/pdf-to-markdown,xsi/website-screenshot-api,xsi/sitemap-url-extractor,xsi/google-ads-transparency,xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit,xsi/tech-stack-detector
+> 11 pay-per-result data tools for AI agents on Apify: web to Markdown, PDF to Markdown, screenshots, structured data, arXiv, DOI/Crossref, Wikipedia/Wikidata, SEC EDGAR, Hacker News, YouTube (official API), Google Ads Transparency, AI visibility (GEO), tech stack, domains, PageSpeed, broken links, package vulnerabilities. Public/official sources only. MCP: https://mcp.apify.com?tools=xsi/pdf-to-markdown,xsi/website-screenshot-api,xsi/sitemap-url-extractor,xsi/rss-feed-reader,xsi/google-ads-transparency,xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit,xsi/tech-stack-detector,xsi/website-brand-kit,xsi/domain-rdap-checker
 
 ## Web content for AI agents and RAG
 
 - [PDF to Markdown for AI & RAG: Tables, OCR, Chunks](https://apify.com/xsi/pdf-to-markdown): Converts PDFs from URLs (including Drive, Dropbox and arXiv links) into clean Markdown with headings, lists and tables, plus RAG chunks that cite page numbers, with optional OCR for scanned pages in 7 languages. Price: $0.002 / PDF.
 - [Website Screenshot API: Full-Page, Bulk, No Cookie Banners](https://apify.com/xsi/website-screenshot-api): Takes PNG/JPEG (or PDF) screenshots of any list of URLs: true full-page captures with lazy images loaded, cookie banners and chat widgets hidden, device presets, element capture, dark mode, and a direct image URL per page. Price: $1.50 / 1,000 screenshots.
 - [Sitemap URL Extractor: All Website URLs, Lastmod & Status](https://apify.com/xsi/sitemap-url-extractor): Finds and reads every sitemap of a website (robots.txt, sitemap index, gzip, news/image/video sitemaps) and returns all URLs with lastmod, optionally with each URL's HTTP status. Price: $0.20 / 1,000 URLs.
+- [RSS Feed Reader: Only New Articles (RSS, Atom, JSON Feed)](https://apify.com/xsi/rss-feed-reader): Reads RSS, Atom and JSON feeds, auto-discovers the feed from any website URL, and on scheduled runs returns and charges only new items, with optional full article text. Price: $0.30 / 1,000 new items.
 
 ## Marketing, ads and AI search (GEO)
 
@@ -18,6 +19,8 @@
 ## Company and website intelligence
 
 - [Tech Stack Detector: BuiltWith & Wappalyzer Alternative](https://apify.com/xsi/tech-stack-detector): Detects the technologies a website uses (CMS, e-commerce platform, analytics, frameworks, CDN, payment and marketing tools) from 7,724 open-source fingerprints, plus DNS signals: email provider, SPF tools, verified services and DMARC. Price: $1.20 / 1,000 sites.
+- [Website Brand Kit: Logo, Colors, Fonts & Socials](https://apify.com/xsi/website-brand-kit): Extracts a company's brand assets from its website: logo, favicons, Open Graph image, theme colours, name, description, language and the company's official social profile links. Price: $1 / 1,000 sites.
+- [Domain Availability & RDAP Checker: Expiry, Registrar, DNS](https://apify.com/xsi/domain-rdap-checker): Checks domain availability and registration data from official RDAP registries: available or registered, expiry date, registrar, status codes and nameservers, in bulk. Price: $0.40 / 1,000 domains.
 
 ## Optional
 
@@ -29,3 +32,15 @@
 - [Is there a Google Ads Transparency Center API? 6 ways to get the data (2026)](https://bilal10b.github.io/xsi-agent-tools/guides/google-ads-transparency-api.html): No. Google has no public API for the Ads Transparency Center: the Google Ads API team said so on its forum on 15 July 2024, and no public API had been announced
 - [Which AI and SaaS companies advertise on Google? 50 companies checked (Nov 2026)](https://bilal10b.github.io/xsi-agent-tools/research/google-ads-ai-saas-2026-11.html): original data, CSV, CC BY 4.0
 - [Are big e-commerce sites ready for AI agents? 20 sites audited (Nov 2026)](https://bilal10b.github.io/xsi-agent-tools/research/agent-readiness-ecommerce-2026-11.html): original data, CSV, CC BY 4.0
+- [Agent Skills (SKILL.md) for every tool](https://bilal10b.github.io/xsi-agent-tools/skills/index.html)
+- [ad-signals-clay skill](https://bilal10b.github.io/xsi-agent-tools/skills/ad-signals-clay/SKILL.md)
+- [agent-readiness-audit skill](https://bilal10b.github.io/xsi-agent-tools/skills/agent-readiness-audit/SKILL.md)
+- [ai-visibility-tracker skill](https://bilal10b.github.io/xsi-agent-tools/skills/ai-visibility-tracker/SKILL.md)
+- [domain-rdap-checker skill](https://bilal10b.github.io/xsi-agent-tools/skills/domain-rdap-checker/SKILL.md)
+- [google-ads-transparency skill](https://bilal10b.github.io/xsi-agent-tools/skills/google-ads-transparency/SKILL.md)
+- [pdf-to-markdown skill](https://bilal10b.github.io/xsi-agent-tools/skills/pdf-to-markdown/SKILL.md)
+- [rss-feed-reader skill](https://bilal10b.github.io/xsi-agent-tools/skills/rss-feed-reader/SKILL.md)
+- [sitemap-url-extractor skill](https://bilal10b.github.io/xsi-agent-tools/skills/sitemap-url-extractor/SKILL.md)
+- [tech-stack-detector skill](https://bilal10b.github.io/xsi-agent-tools/skills/tech-stack-detector/SKILL.md)
+- [website-brand-kit skill](https://bilal10b.github.io/xsi-agent-tools/skills/website-brand-kit/SKILL.md)
+- [website-screenshot-api skill](https://bilal10b.github.io/xsi-agent-tools/skills/website-screenshot-api/SKILL.md)
