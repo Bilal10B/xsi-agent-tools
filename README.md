@@ -97,6 +97,11 @@ License of this repository: MIT. The tools themselves run on Apify under the Api
 Website: https://bilal10b.github.io/xsi-agent-tools/
 
 - [Is there a Google Ads Transparency Center API? 6 ways to get the data (2026)](https://bilal10b.github.io/xsi-agent-tools/guides/google-ads-transparency-api.html)
+- [Cheapest website screenshot API in 2026: hosted APIs vs Apify compared](https://bilal10b.github.io/xsi-agent-tools/guides/website-screenshot-api-cheap.html)
+- [Best tools to test a brand’s AI visibility in 2026 (ChatGPT, Perplexity, Gemini)](https://bilal10b.github.io/xsi-agent-tools/guides/best-ai-visibility-trackers.html)
+- [How to check if your website is ready for AI agents (llms.txt, GPTBot, schema)](https://bilal10b.github.io/xsi-agent-tools/guides/website-ai-agent-readiness.html)
+- [How to get every URL from a website sitemap (2026)](https://bilal10b.github.io/xsi-agent-tools/guides/sitemap-url-extractor.html)
+- [PDF to Markdown API for LLMs and RAG: prices compared (2026)](https://bilal10b.github.io/xsi-agent-tools/guides/pdf-to-markdown-api.html)
 - [Which AI and SaaS companies advertise on Google? 50 companies checked (Nov 2026)](https://bilal10b.github.io/xsi-agent-tools/research/google-ads-ai-saas-2026-11.html) (CC BY 4.0)
 - [Are big e-commerce sites ready for AI agents? 20 sites audited (Nov 2026)](https://bilal10b.github.io/xsi-agent-tools/research/agent-readiness-ecommerce-2026-11.html) (CC BY 4.0)
 
