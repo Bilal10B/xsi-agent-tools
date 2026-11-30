@@ -39,6 +39,9 @@ footer { padding:40px 24px 64px; }
   p code, li code, td code { background:#2a2925; }
   pre { background:#0b0b0a; color:#f6f4ef; border:1px solid var(--line); }
 }
+
+/* VGX-15b iter3: no horizontal page scroll at 360-430 px (wide country table) */
+@media (max-width:480px) { header, main, footer { padding:0 16px; } table { font-size:13px; } th,td { padding:.4em .35em; overflow-wrap:anywhere; } }
 </style>
 </head>
 <body>

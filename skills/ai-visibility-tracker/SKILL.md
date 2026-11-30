@@ -7,7 +7,7 @@ metadata:
   publisher: xsi
   actor: xsi/ai-visibility-tracker
   store-url: https://apify.com/xsi/ai-visibility-tracker
-  pricing-checked: "2026-11-30 10:40 Europe/Brussels"
+  pricing-checked: "2026-11-30 11:17 Europe/Brussels"
 ---
 
 # AI Visibility Tracker: ChatGPT
@@ -69,7 +69,7 @@ With `modelAccess: "byok"`, API keys are secret inputs. Don't paste a key into c
 
 ## Price (pay per event)
 
-Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~ai-visibility-tracker`, `pricingInfos`) on 2026-11-30 10:40 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.05.
+Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~ai-visibility-tracker`, `pricingInfos`) on 2026-11-30 11:17 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.05.
 
 | Event | Title | Price per event | What is charged / free |
 |---|---|---|---|
@@ -79,9 +79,11 @@ On the FREE plan, 1,000 `prompt-check` events cost $8. Pay per result. No xsi su
 
 ## Limits
 
+- **API answers are not identical to the consumer apps.** The ChatGPT app adds personalisation, memory, location and its own system prompts; the API doesn't. This Actor measures what the official API with web search answers to a neutral request, including when that API is reached through Apify's OpenRouter gateway. It is a consistent, repeatable sample, not a screenshot of one user's app. Tools that read the consumer interface do it by automating those apps; we deliberately don't (terms of service).
 - **Answers vary between asks.** Use `samplesPerPrompt` (2–5) and enough prompts before drawing conclusions. A rank in one answer means little; a mention rate over 50+ answers means more.
 - **Your prompts drive the result.** Nobody knows exactly what users type into AI assistants. Use questions real buyers ask (sales calls, support tickets, Search Console queries) in their language. `search_queries` shows how the engines rephrase them.
 - Brand matching is lexical (whole words + aliases + domain), not entity resolution. Add aliases for nicknames and product names; avoid aliases that are common words.
+- Default model in **BYOK** mode: `gpt-6-luna` (checked against OpenAI's public model list on 26 Nov 2026). Default model in **OpenRouter** mode: `openai/gpt-4.1-nano` — the cheapest official OpenAI model with documented native web search on OpenRouter as of 29 Nov 2026. We request native search (`engine: native`). Override it in *Models (advanced)*.
 - **Model fallback (on by default):** if a model name is unknown, renamed or retired, the check is retried once with the default model. The row shows `model_requested` and `model_fallback: true`, and the log warns you. A dead model is tried only once per run, not for every prompt. Set `modelFallback: false` to get a free `model_not_found` row instead.
 
 ## Facts about this tool
