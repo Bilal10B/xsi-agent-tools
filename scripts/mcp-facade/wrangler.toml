@@ -3,7 +3,7 @@
 name = "xsi-mcp"
 main = "src/worker.mjs"
 compatibility_date = "2026-11-30"
-workers_dev = true          # https://xsi-mcp.<SUBDOMAIN>.workers.dev
+workers_dev = true          # https://xsi-mcp.xsi-ai.workers.dev
 preview_urls = false
 send_metrics = false
 

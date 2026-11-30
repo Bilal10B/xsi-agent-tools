@@ -21,7 +21,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://xsi-mcp.<SUBDOMAIN>.workers.dev/agent-tools/mcp",
+      "url": "https://xsi-mcp.xsi-ai.workers.dev/agent-tools/mcp",
       "headers": [
         {
           "name": "Authorization",
