@@ -7,10 +7,10 @@ metadata:
   publisher: xsi
   actor: xsi/ai-visibility-tracker
   store-url: https://apify.com/xsi/ai-visibility-tracker
-  pricing-checked: "2026-11-30 09:45 Europe/Brussels"
+  pricing-checked: "2026-11-30 10:08 Europe/Brussels"
 ---
 
-# AI Visibility Tracker: brand mentions in AI answers
+# AI Visibility Tracker: ChatGPT
 
 Apify Actor `xsi/ai-visibility-tracker` by xsi. Store page: https://apify.com/xsi/ai-visibility-tracker
 
@@ -69,7 +69,7 @@ With `modelAccess: "byok"`, API keys are secret inputs. Don't paste a key into c
 
 ## Price (pay per event)
 
-Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~ai-visibility-tracker`, `pricingInfos`) on 2026-11-30 09:45 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.05.
+Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~ai-visibility-tracker`, `pricingInfos`) on 2026-11-30 10:08 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.05.
 
 | Event | Title | Price per event | What is charged / free |
 |---|---|---|---|

@@ -59,7 +59,7 @@ Alternatives (public Apify Store data, 26 Nov 2026): Per-ad Ads Transparency scr
 
 Keywords: does a company run google ads, google ads checker, clay enrichment, technographic signals, ad intelligence for sales, lead qualification
 
-## AI Visibility Tracker: brand mentions in AI answers
+## AI Visibility Tracker: ChatGPT
 
 - Tool name: `xsi/ai-visibility-tracker`
 - Store page: https://apify.com/xsi/ai-visibility-tracker
