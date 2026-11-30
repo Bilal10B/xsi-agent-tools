@@ -158,11 +158,37 @@ def content_tree_sha(repo: Path, commit: str) -> str:
     return sha
 
 
-def git_show(repo: Path, commit: str, path: str) -> str | None:
-    proc = _git(repo, "show", f"{commit}:{path}", check=False)
+def git_show_bytes(repo: Path, commit: str, path: str) -> bytes | None:
+    proc = subprocess.run(
+        ["git", "-C", str(repo), "show", f"{commit}:{path}"],
+        capture_output=True,
+        check=False,
+    )
     if proc.returncode != 0:
         return None
     return proc.stdout
+
+
+def git_show(repo: Path, commit: str, path: str) -> str | None:
+    raw = git_show_bytes(repo, commit, path)
+    if raw is None:
+        return None
+    return raw.decode("utf-8", errors="replace")
+
+
+def should_extract_for_claims(rel: str) -> bool:
+    """Match claim_guard's scan set without importing it (CI-safe)."""
+    path = Path(rel)
+    if path.suffix.lower() in {".md", ".html", ".htm", ".txt"}:
+        return True
+    return path.name.lower() in {
+        "readme",
+        "index.html",
+        "readme.md",
+        "llms.txt",
+        "about.html",
+        "llms-full.txt",
+    }
 
 
 def parse_verdict(body: str, expected_sha: str) -> tuple[str, list[str]]:
@@ -250,12 +276,14 @@ def run_claim_guard_on_commit(
         root = Path(td)
         written = 0
         for rel in rels:
-            body = git_show(repo, commit, rel)
-            if body is None:
+            if not should_extract_for_claims(rel):
+                continue
+            raw = git_show_bytes(repo, commit, rel)
+            if raw is None:
                 continue
             dest = root / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_text(body, encoding="utf-8")
+            dest.write_bytes(raw)
             written += 1
         if written == 0:
             return {
