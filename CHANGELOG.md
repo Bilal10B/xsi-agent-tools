@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.2 — unreleased (VGX-18c-SRV, pending Quality gate and Worker deployment)
+
+Registry listing only; the hosted Actors, their tools and pricing are unchanged.
+
+- `server.json` lists a second remote first: the token-free façade `https://xsi-mcp.xsi-ai.workers.dev/agent-tools/mcp` (Cloudflare Worker). `initialize`, `tools/list` and `ping` are answered from a static catalog without an Apify token and without starting any Actor; `tools/call` still requires your Apify token and is forwarded to the existing remotes (you pay the run, as before).
+- The existing `mcp.apify.com` remote is kept unchanged as the second entry.
+- Publish only after the Worker answers the public checks of `DEPLOY.md`.
+
+Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
+
 ## 1.1.1 — 2026-11-30
 
 Documentation / registry listing (VGX-18c). The hosted tools and pricing are unchanged.

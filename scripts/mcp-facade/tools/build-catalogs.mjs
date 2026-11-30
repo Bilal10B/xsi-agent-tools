@@ -5,6 +5,9 @@
 //    generated offline with @apify/actors-mcp-server 0.23.0 (getNormalActorsAsTools) from each Actor's .actor/actor.json + input_schema.json.
 import fs from 'node:fs';
 const here = (f) => new URL(f, import.meta.url);
+// tools/call is forwarded to the GATC Standby, which serves the build tagged `latest` (2.1.23 on 30/11/2026; 2.1.24 is frozen until 13/12/2026 16:03).
+// The 2.1.24 catalog is wire-compatible with 2.1.23: same tool names, same argument names and enums, constraints equal or stricter (test: catalog-vs-live).
+const GATC_LIVE = '2.1.23';
 const PRICE = 'Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.';
 const gatc = JSON.parse(fs.readFileSync(here('./source-gatc-2.1.24-tools-list.json'))).result.tools;
 const apify3 = JSON.parse(fs.readFileSync(here('./source-apify-generated-3-actors.json')));
@@ -38,7 +41,7 @@ const AIVT_OVERRIDES = (schema) => {
 for (const t of agentTools) if (t.name === 'xsi--ai-visibility-tracker') t.inputSchema = AIVT_OVERRIDES(t.inputSchema);
 const routeOf = (name) => (name.startsWith('xsi--google-ads-transparency--') ? { upstream: 'gatc', tool: name.slice('xsi--google-ads-transparency--'.length) } : { upstream: 'apify', actor: `xsi/${name.slice('xsi--'.length)}`, tool: name });
 const out = {
-    gatc: { serverInfo: { name: 'google-ads-transparency', title: 'Google Ads Transparency', version: '2.1.24' }, tools: gatcTools, routes: Object.fromEntries(gatcTools.map((t) => [t.name, { upstream: 'gatc', tool: t.name }])) },
+    gatc: { serverInfo: { name: 'google-ads-transparency', title: 'Google Ads Transparency', version: GATC_LIVE }, tools: gatcTools, routes: Object.fromEntries(gatcTools.map((t) => [t.name, { upstream: 'gatc', tool: t.name }])) },
     'agent-tools': { serverInfo: { name: 'xsi-agent-tools', title: 'xsi Agent Tools', version: '1.1.2' }, tools: agentTools, routes: Object.fromEntries(agentTools.map((t) => [t.name, routeOf(t.name)])) },
 };
 fs.writeFileSync(here('../src/catalogs.json'), `${JSON.stringify(out, null, 1)}\n`);

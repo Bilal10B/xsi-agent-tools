@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Cloudflare Worker (Free plan): static token-free initialize/tools/list/ping, authenticated tools/call forwarded to the existing remotes. No runtime dependency.",
   "scripts": {
-    "test": "node test/facade.test.mjs",
+    "test": "node test/facade.test.mjs && node test/catalog-vs-live.test.mjs",
     "test:workerd": "MODE=wrangler WRANGLER_BIN=${WRANGLER_BIN:-wrangler} node test/facade.test.mjs",
     "bench:cpu": "node test/cpu.bench.mjs",
     "build:catalogs": "node tools/build-catalogs.mjs",
