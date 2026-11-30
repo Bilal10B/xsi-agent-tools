@@ -66,7 +66,7 @@ Keywords: does a company run google ads, google ads checker, clay enrichment, te
 - MCP: `https://mcp.apify.com?tools=xsi/ai-visibility-tracker`
 - Price: $0.008 per prompt check (BYOK)
 
-What it does: Measures brand mentions in AI answers: sends your buyers' questions to AI models through their APIs, then reports whether your brand is mentioned, its position, cited sources, competitors named instead and tone, plus share of voice.
+What it does: Measures brand mentions in AI answers: sends your buyers' questions to ChatGPT through its API, then reports whether your brand is mentioned, its position, cited sources, competitors named instead and tone, plus share of voice.
 
 Who it's for: Marketing, SEO/GEO and brand teams and agencies measuring visibility in AI answers. Model access with your own API keys (BYOK) or through the Apify OpenRouter gateway (model usage billed separately).
 
