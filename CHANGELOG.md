@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1 — rollback (prepared, not published)
+
+Rollback of 1.2.0. `server.json` returns to the 1.1.2 content: the `mcp.apify.com` remote lists Google Ads Transparency again (`?tools=xsi/google-ads-transparency,xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit`), with the 1.1.x title and description; the façade remote `https://xsi-mcp.xsi-ai.workers.dev/agent-tools/mcp` stays first. Publish together with the Worker rollback to version `79e8371e` (façade catalog with 7 tools), so the listing and the façade match. Registry only: no Apify build or run.
+
+Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
+
 ## 1.2.0 — unreleased (VGX-18c remote, pending Quality gate; publish after the façade Worker is live)
 
 ### Removed
