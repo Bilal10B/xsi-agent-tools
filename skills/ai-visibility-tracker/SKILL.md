@@ -1,13 +1,13 @@
 ---
 name: ai-visibility-tracker
-description: "Measures brand mentions in AI answers: whether a brand is mentioned, ranked and cited when buyers' prompts are sent to AI models, with share of voice against named competitors, citations, sentiment and run-to-run changes, through model APIs (the user's own keys, or the Apify OpenRouter gateway). Use for GEO/AEO tracking: 'do AI answers recommend my brand?', AI share of voice, or monitoring changes over time."
+description: "Measures brand mentions in AI answers: whether a brand is mentioned, ranked and cited when buyers' prompts are sent to ChatGPT, with share of voice against named competitors, citations, sentiment and run-to-run changes, through model APIs (the user's own keys, or the Apify OpenRouter gateway). Use for GEO/AEO tracking: 'do AI answers recommend my brand?', AI share of voice, or monitoring changes over time."
 license: MIT
 compatibility: Needs the Apify MCP server (https://mcp.apify.com) or the Apify API, and an Apify account (runs are paid per event).
 metadata:
   publisher: xsi
   actor: xsi/ai-visibility-tracker
   store-url: https://apify.com/xsi/ai-visibility-tracker
-  pricing-checked: "2026-11-30 10:08 Europe/Brussels"
+  pricing-checked: "2026-11-30 10:40 Europe/Brussels"
 ---
 
 # AI Visibility Tracker: ChatGPT
@@ -69,7 +69,7 @@ With `modelAccess: "byok"`, API keys are secret inputs. Don't paste a key into c
 
 ## Price (pay per event)
 
-Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~ai-visibility-tracker`, `pricingInfos`) on 2026-11-30 10:08 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.05.
+Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~ai-visibility-tracker`, `pricingInfos`) on 2026-11-30 10:40 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.05.
 
 | Event | Title | Price per event | What is charged / free |
 |---|---|---|---|

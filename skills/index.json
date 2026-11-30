@@ -14,7 +14,7 @@
  {
   "name": "ai-visibility-tracker",
   "title": "AI Visibility Tracker: ChatGPT",
-  "what": "Measures brand mentions in AI answers: whether a brand is mentioned, ranked and cited when buyers' prompts are sent to AI models, with share of voice against named competitors, citations, sentiment and run-to-run changes, through model APIs (the user's own keys, or the Apify OpenRouter gateway)",
+  "what": "Measures brand mentions in AI answers: whether a brand is mentioned, ranked and cited when buyers' prompts are sent to ChatGPT, with share of voice against named competitors, citations, sentiment and run-to-run changes, through model APIs (the user's own keys, or the Apify OpenRouter gateway)",
   "price": "$0.008 per `prompt-check` (FREE plan)"
  },
  {

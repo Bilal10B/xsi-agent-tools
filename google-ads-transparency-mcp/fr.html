@@ -2,12 +2,13 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comment suivre les Google Ads de n’importe quel concurrent (et obtenir les impressions UE) avec une API / MCP</title>
 <meta name="description" content="Track any competitor's Google ads worldwide with an API or MCP server, plus official EU impression data.">
 <link rel="icon" href="logo.png" type="image/png">
 <style>
-:root { --bg:#f6f4ef; --card:#fff; --ink:#1b1b18; --muted:#5c5a54; --line:#e4e0d6; --accent:#0b5fff; }
+:root { --bg:#f6f4ef; --card:#fff; --ink:#1b1b18; --muted:#5c5a54; --line:#e4e0d6; --accent:#0a50d8; }
 * { box-sizing:border-box; }
 html,body { margin:0; background:var(--bg); color:var(--ink);
   font:18px/1.6 "Source Serif 4", "Iowan Old Style", Georgia, serif; }
@@ -32,6 +33,12 @@ pre code { background:none; padding:0; color:inherit; }
 blockquote { margin:1em 0; padding-left:1em; border-left:3px solid var(--line); color:var(--muted); }
 hr { border:0; border-top:1px solid var(--line); margin:2.5em 0; }
 footer { padding:40px 24px 64px; }
+@media (prefers-color-scheme:dark) {
+  :root { --bg:#141412; --card:#1e1d1a; --ink:#eceae4; --muted:#b8b5ac; --line:#3a3832; --accent:#8ab4ff; }
+  th { background:#26251f; }
+  p code, li code, td code { background:#2a2925; }
+  pre { background:#0b0b0a; color:#f6f4ef; border:1px solid var(--line); }
+}
 </style>
 </head>
 <body>
