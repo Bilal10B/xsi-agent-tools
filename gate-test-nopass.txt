@@ -1,0 +1,1 @@
+Disposable quality-gate refusal test. Do not merge.
