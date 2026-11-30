@@ -57,7 +57,7 @@ for (const path of ['/gatc/mcp', '/agent-tools/mcp']) {
         const before = upstreamCount(); const ms = { initialize: [], 'tools/list': [], ping: [] };
         for (let i = 0; i < 10; i++) {
             const a = await post(path, { ...INIT, id: i }); assert.equal(a.status, 200); assert.equal(a.json.result.protocolVersion, '2025-06-18'); ms.initialize.push(a.ms);
-            const b = await post(path, { jsonrpc: '2.0', id: 100 + i, method: 'tools/list' }); assert.equal(b.status, 200); assert.ok(b.json.result.tools.length >= 4); ms['tools/list'].push(b.ms);
+            const b = await post(path, { jsonrpc: '2.0', id: 100 + i, method: 'tools/list' }); assert.equal(b.status, 200); assert.equal(b.json.result.tools.length, path === "/gatc/mcp" ? 4 : 3); ms['tools/list'].push(b.ms);
             const c = await post(path, { jsonrpc: '2.0', id: 200 + i, method: 'ping' }); assert.equal(c.status, 200); assert.deepEqual(c.json.result, {}); ms.ping.push(c.ms);
         }
         assert.equal(upstreamCount(), before, 'anonymous handshake must never reach Apify');
@@ -102,9 +102,13 @@ await t('with a well-formed token: GATC tools/call forwarded once to the Standby
     const r = await post('/gatc/mcp', { jsonrpc: '2.0', id: 'abc', method: 'tools/call', params: { name: 'list_ads', arguments: { query: 'nike.com' } } }, `Bearer ${TOKEN}`);
     assert.equal(r.status, 200); assert.equal(r.json.id, 'abc'); assert.match(r.json.result.content[0].text, /ok list_ads/); assert.equal(gatcUp.seen.length - before, 1);
 });
-await t('agent-tools: xsi--google-ads-transparency--list_ads routed to GATC as list_ads; xsi--ad-signals-clay via mcp.apify.com session (initialize, initialized, call, delete)', async () => {
+await t('agent-tools 1.2.0: tools/list = exactly the 3 bundled Actors, no GATC tool; a GATC tool name is rejected locally (0 upstream); xsi--ad-signals-clay via mcp.apify.com session (initialize, initialized, call, delete)', async () => {
+    const names = (await post('/agent-tools/mcp', { jsonrpc: '2.0', id: 2, method: 'tools/list' })).json.result.tools.map((x) => x.name);
+    assert.deepEqual(names, ['xsi--ad-signals-clay', 'xsi--ai-visibility-tracker', 'xsi--agent-readiness-audit']);
+    const g0 = gatcUp.seen.length + apifyUp.seen.length;
     let r = await post('/agent-tools/mcp', { jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'xsi--google-ads-transparency--list_ads', arguments: { query: 'nike.com' } } }, `Bearer ${TOKEN}`);
-    assert.match(r.json.result.content[0].text, /ok list_ads$/);
+    assert.equal(r.json.error?.code, -32602, r.txt); assert.equal(gatcUp.seen.length + apifyUp.seen.length, g0, 'removed GATC tool must not reach any upstream');
+    const init = (await post('/agent-tools/mcp', { ...INIT, id: 5 })).json.result; assert.equal(init.serverInfo.version, '1.2.0'); assert.match(init.instructions, /xsi--google-ads-transparency\.apify\.actor\/mcp/); assert.ok(!/xsi Agent Tools: Google Ads Transparency/.test(init.instructions));
     const before = apifyUp.seen.length;
     r = await post('/agent-tools/mcp', { jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'xsi--ad-signals-clay', arguments: { domains: ['nike.com'] } } }, `Bearer ${TOKEN}`);
     assert.equal(r.status, 200, r.txt); assert.equal(r.json.id, 4); assert.match(r.json.result.content[0].text, /ok xsi--ad-signals-clay/);

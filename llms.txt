@@ -1,6 +1,6 @@
 # xsi Agent Tools
 
-> 7 pay-per-result data tools for AI agents on Apify: Google Ads Transparency, Google Ads signals for Clay, AI visibility (GEO), AI agent readiness, tech stack, brand kits (logo, colours), domain RDAP. Public/official sources only. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan. MCP: https://mcp.apify.com?tools=xsi/google-ads-transparency,xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit,xsi/tech-stack-detector,xsi/website-brand-kit,xsi/domain-rdap-checker
+> 7 pay-per-result data tools for AI agents on Apify: Google Ads Transparency, Google Ads signals for Clay, AI visibility (GEO), AI agent readiness, tech stack, brand kits (logo, colours), domain RDAP. Public/official sources only. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan. MCP: https://mcp.apify.com?tools=xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit,xsi/tech-stack-detector,xsi/website-brand-kit,xsi/domain-rdap-checker (Google Ads Transparency has its own MCP server: https://xsi--google-ads-transparency.apify.actor/mcp)
 
 ## Marketing, ads and AI search (GEO)
 

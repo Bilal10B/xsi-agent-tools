@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.2.0 — unreleased (VGX-18c remote, pending Quality gate; publish after the façade Worker is live)
+
+### Removed
+
+- **Google Ads Transparency (`xsi/google-ads-transparency`) is no longer part of this bundle.** It is removed from the `mcp.apify.com` remote (`?tools=` now lists `xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit`) and from the façade catalog (`/agent-tools/mcp`, 3 tools instead of 7). Nothing changes on the Actor itself.
+- Use its own MCP server instead: registry entry [`io.github.xsi-hq/google-ads-transparency`](https://github.com/xsi-hq/google-ads-transparency-mcp), remote `https://xsi--google-ads-transparency.apify.actor/mcp` (and, once deployed, the token-free listing façade `https://xsi-mcp.xsi-ai.workers.dev/gatc/mcp`). Same Apify token, same prices.
+
+### Changed
+
+- `server.json` 1.2.0: title and description no longer mention Google Ads Transparency; README, `index.html`, `llms.txt`, `llms-full.txt`, the Google Ads Transparency tool page and its skill point to the dedicated MCP server instead of the bundle.
+
+Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
+
 ## 1.1.2 — unreleased (VGX-18c-SRV, pending Quality gate and Worker deployment)
 
 Registry listing only; the hosted Actors, their tools and pricing are unchanged.

@@ -134,13 +134,13 @@ td a.muted,td .src{font-size:13px;white-space:nowrap}
 <pre><code>{
   &quot;mcpServers&quot;: {
     &quot;xsi-agent-tools&quot;: {
-      &quot;url&quot;: &quot;https://mcp.apify.com?tools=xsi/google-ads-transparency,xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit,xsi/tech-stack-detector,xsi/website-brand-kit,xsi/domain-rdap-checker&quot;,
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit,xsi/tech-stack-detector,xsi/website-brand-kit,xsi/domain-rdap-checker&quot;,
       &quot;headers&quot;: {
         &quot;Authorization&quot;: &quot;Bearer YOUR_APIFY_TOKEN&quot;
       }
     }
   }
-}</code></pre><p class="muted">One tool only: <code>https://mcp.apify.com?tools=xsi/&lt;tool-name&gt;</code></p>
+}</code></pre><p class="muted">One tool only: <code>https://mcp.apify.com?tools=xsi/&lt;tool-name&gt;</code>. Google Ads Transparency has its own MCP server, not part of this bundle: <code>https://xsi--google-ads-transparency.apify.actor/mcp</code> (same Apify token, <a href="google-ads-transparency-mcp/">guide</a>).</p>
 <h2 id="output">Real output</h2>
 <div class="sample"><div><p>An excerpt of a real Google Ads Transparency run, unedited apart from the fields shown.</p><ul><li>Run <code>biPCUmNEKOhNQP5oO</code>, 2026-11-26, input <code>nike.com, adidas.com</code></li><li>EU impression ranges are official Google figures under the Digital Services Act; <code>null</code> means Google did not publish a bound.</li><li>Full file: <a href="examples/sample-output.json">examples/sample-output.json</a></li></ul></div>
 <pre><code>{

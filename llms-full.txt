@@ -6,7 +6,7 @@ Updated 2026-11-30. All tools: Apify Actors by xsi. Call via MCP (`https://mcp.a
 
 - Tool name: `xsi/google-ads-transparency`
 - Store page: https://apify.com/xsi/google-ads-transparency
-- MCP: `https://mcp.apify.com?tools=xsi/google-ads-transparency`
+- MCP: `https://xsi--google-ads-transparency.apify.actor/mcp` (its own MCP server, Apify token as Bearer)
 - Price: $1 / 1,000 ads (ad copy included)
 
 What it does: Lists any advertiser's Google ads (Search, YouTube, Shopping, Maps, Play) from Google's official Ads Transparency Center as clean JSON: ad copy, formats, first/last seen dates, landing pages, and in the EU the official impression ranges.

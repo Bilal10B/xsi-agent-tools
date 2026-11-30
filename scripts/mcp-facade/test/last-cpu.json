@@ -1,55 +1,55 @@
 {
- "at": "Mon Nov 30 2026 13:08:54 GMT+0100 (Central European Standard Time)",
+ "at": "Mon Nov 30 2026 13:10:27 GMT+0100 (Central European Standard Time)",
  "node": "v24.22.1",
  "limitFreeMs": 10,
  "out": {
   "/gatc/mcp initialize": {
    "n": 2000,
-   "cpu_ms_p50": 0.02,
-   "cpu_ms_p99": 0.594,
-   "cpu_ms_max": 3.096
+   "cpu_ms_p50": 0.019,
+   "cpu_ms_p99": 0.487,
+   "cpu_ms_max": 3.148
   },
   "/gatc/mcp tools/list": {
    "n": 2000,
-   "cpu_ms_p50": 0.042,
-   "cpu_ms_p99": 0.26,
-   "cpu_ms_max": 4.137
+   "cpu_ms_p50": 0.039,
+   "cpu_ms_p99": 0.248,
+   "cpu_ms_max": 4.013
   },
   "/gatc/mcp ping": {
    "n": 2000,
-   "cpu_ms_p50": 0.014,
-   "cpu_ms_p99": 0.326,
-   "cpu_ms_max": 10.53
+   "cpu_ms_p50": 0.013,
+   "cpu_ms_p99": 0.351,
+   "cpu_ms_max": 9.204
   },
   "/gatc/mcp tools/call (no token, 401)": {
    "n": 2000,
-   "cpu_ms_p50": 0.015,
-   "cpu_ms_p99": 0.085,
-   "cpu_ms_max": 2.018
+   "cpu_ms_p50": 0.013,
+   "cpu_ms_p99": 0.08,
+   "cpu_ms_max": 1.789
   },
   "/agent-tools/mcp initialize": {
    "n": 2000,
-   "cpu_ms_p50": 0.017,
-   "cpu_ms_p99": 0.129,
-   "cpu_ms_max": 4.141
+   "cpu_ms_p50": 0.016,
+   "cpu_ms_p99": 0.241,
+   "cpu_ms_max": 5.874
   },
   "/agent-tools/mcp tools/list": {
    "n": 2000,
-   "cpu_ms_p50": 0.086,
-   "cpu_ms_p99": 0.326,
-   "cpu_ms_max": 1.128
+   "cpu_ms_p50": 0.055,
+   "cpu_ms_p99": 0.267,
+   "cpu_ms_max": 1.048
   },
   "/agent-tools/mcp ping": {
    "n": 2000,
    "cpu_ms_p50": 0.012,
-   "cpu_ms_p99": 0.048,
-   "cpu_ms_max": 0.214
+   "cpu_ms_p99": 0.051,
+   "cpu_ms_max": 0.371
   },
   "/agent-tools/mcp tools/call (no token, 401)": {
    "n": 2000,
-   "cpu_ms_p50": 0.013,
-   "cpu_ms_p99": 0.068,
-   "cpu_ms_max": 1.959
+   "cpu_ms_p50": 0.016,
+   "cpu_ms_p99": 0.074,
+   "cpu_ms_max": 1.433
   }
  }
 }

@@ -18,8 +18,8 @@ const TITLES = { 'xsi--ad-signals-clay': 'Google Ads signals for Clay (per domai
 const dropSecrets = (schema, names) => { const s = structuredClone(schema); for (const n of names) { delete s.properties[n]; s.required = (s.required ?? []).filter((r) => r !== n); } return s; };
 
 const gatcTools = gatc.map((t) => ({ name: t.name, title: t.title, description: t.description, inputSchema: strip(t.inputSchema), annotations: ann(t.annotations?.title ?? t.title) }));
+// 1.2.0: Google Ads Transparency is no longer part of the agent-tools bundle (own server io.github.xsi-hq/google-ads-transparency, /gatc/mcp).
 const agentTools = [
-    ...gatc.map((t) => ({ name: `xsi--google-ads-transparency--${t.name}`, title: t.title, description: `${t.description}\n(Actor xsi/google-ads-transparency.) ${PRICE}`, inputSchema: strip(t.inputSchema), annotations: ann(t.title) })),
     ...apify3.map((t) => {
         const secrets = Object.entries(t.inputSchema.properties).filter(([k, v]) => /api ?key|apikey|token|secret|password/i.test(`${k} ${v.title ?? ''}`)).map(([k]) => k);
         const description = t.description
@@ -39,10 +39,10 @@ const AIVT_OVERRIDES = (schema) => {
     return s;
 };
 for (const t of agentTools) if (t.name === 'xsi--ai-visibility-tracker') t.inputSchema = AIVT_OVERRIDES(t.inputSchema);
-const routeOf = (name) => (name.startsWith('xsi--google-ads-transparency--') ? { upstream: 'gatc', tool: name.slice('xsi--google-ads-transparency--'.length) } : { upstream: 'apify', actor: `xsi/${name.slice('xsi--'.length)}`, tool: name });
+const routeOf = (name) => ({ upstream: 'apify', actor: `xsi/${name.slice('xsi--'.length)}`, tool: name });
 const out = {
     gatc: { serverInfo: { name: 'google-ads-transparency', title: 'Google Ads Transparency', version: GATC_LIVE }, tools: gatcTools, routes: Object.fromEntries(gatcTools.map((t) => [t.name, { upstream: 'gatc', tool: t.name }])) },
-    'agent-tools': { serverInfo: { name: 'xsi-agent-tools', title: 'xsi Agent Tools', version: '1.1.2' }, tools: agentTools, routes: Object.fromEntries(agentTools.map((t) => [t.name, routeOf(t.name)])) },
+    'agent-tools': { serverInfo: { name: 'xsi-agent-tools', title: 'xsi Agent Tools', version: '1.2.0' }, tools: agentTools, routes: Object.fromEntries(agentTools.map((t) => [t.name, routeOf(t.name)])) },
 };
 fs.writeFileSync(here('../src/catalogs.json'), `${JSON.stringify(out, null, 1)}\n`);
 for (const [k, v] of Object.entries(out)) console.log(k, v.tools.length, 'tools:', v.tools.map((t) => t.name).join(', '));

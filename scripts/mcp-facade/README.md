@@ -7,7 +7,7 @@ caller's own Apify API token and is forwarded unchanged to the existing remotes:
 | Path | Registry entry | tools/call forwarded to |
 |---|---|---|
 | `/gatc/mcp` | `io.github.xsi-hq/google-ads-transparency` | `https://xsi--google-ads-transparency.apify.actor/mcp` |
-| `/agent-tools/mcp` | `io.github.xsi-hq/xsi-agent-tools` | GATC tools → Standby `/mcp`; other Actors → `https://mcp.apify.com/?tools=xsi/<actor>` |
+| `/agent-tools/mcp` | `io.github.xsi-hq/xsi-agent-tools` (1.2.0) | the 3 bundled Actors → `https://mcp.apify.com/?tools=xsi/<actor>` (GATC is no longer in this bundle since 1.2.0) |
 
 - Cloudflare Worker, Free plan, `export default { fetch }` (`src/worker.mjs`), no runtime dependency, no Node/Express API. Worker name `xsi-mcp`, URL `https://xsi-mcp.xsi-ai.workers.dev` (workers.dev subdomain `xsi-ai`; no route, no custom domain).
 - Catalog: `src/catalogs.json`, built offline by `tools/build-catalogs.mjs` from source (see header of that file). Rebuild it whenever an Actor's MCP tools or input schema change.

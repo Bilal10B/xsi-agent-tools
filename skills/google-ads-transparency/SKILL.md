@@ -27,9 +27,9 @@ Apify Actor `xsi/google-ads-transparency` by xsi. Store page: https://apify.com/
 - You only need a yes/no 'is this company advertising' per domain for a lead list: `ad-signals-clay` returns one cheaper row per domain.
 - You need ad spend, clicks or your own account data: the Transparency Center doesn't publish them (Google Ads API covers only your own accounts).
 
-## How to call it through the Apify MCP server
+## How to call it over MCP
 
-Connect the Apify MCP server with this Actor pinned as its own tool: `https://mcp.apify.com?tools=xsi/google-ads-transparency` (it then appears as the tool `xsi--google-ads-transparency`), or use the default tools and run it with `call-actor`.
+Preferred: connect the Actor's own remote MCP server, `https://xsi--google-ads-transparency.apify.actor/mcp` (tools `find_advertiser`, `list_ads`, `get_ad_details`, `new_ads_since`; header `Authorization: Bearer <your Apify token>`). It is not part of the xsi-agent-tools bundle. Otherwise, use the Apify MCP server's default tools and run the Actor with `call-actor`:
 
 1. Optional: `fetch-actor-details` with `{"actor": "xsi/google-ads-transparency"}` to read the current input schema, README and pricing.
 2. Run it with `call-actor`. Run limits go in `callOptions`, not in the Actor input; `maxTotalChargeUsd` caps what the run can charge.

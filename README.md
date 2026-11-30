@@ -13,7 +13,7 @@ All tools at once (Apify MCP server, Streamable HTTP):
 {
   "mcpServers": {
     "xsi-agent-tools": {
-      "url": "https://mcp.apify.com?tools=xsi/google-ads-transparency,xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit,xsi/tech-stack-detector,xsi/website-brand-kit,xsi/domain-rdap-checker",
+      "url": "https://mcp.apify.com?tools=xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit,xsi/tech-stack-detector,xsi/website-brand-kit,xsi/domain-rdap-checker",
       "headers": {
         "Authorization": "Bearer YOUR_APIFY_TOKEN"
       }
@@ -22,7 +22,7 @@ All tools at once (Apify MCP server, Streamable HTTP):
 }
 ```
 
-One tool only: `https://mcp.apify.com?tools=xsi/<tool-name>`. Get a token at https://console.apify.com/settings/integrations (the free plan includes monthly credit). Agents without an account can buy a capped prepaid token with x402 or a card at https://agi.apify.com.
+One tool only: `https://mcp.apify.com?tools=xsi/<tool-name>`. Google Ads Transparency is not in this bundle: it has its own MCP server, `https://xsi--google-ads-transparency.apify.actor/mcp` (same Apify token; see [google-ads-transparency-mcp](https://github.com/xsi-hq/google-ads-transparency-mcp)). Get a token at https://console.apify.com/settings/integrations (the free plan includes monthly credit). Agents without an account can buy a capped prepaid token with x402 or a card at https://agi.apify.com.
 
 Plain HTTP:
 

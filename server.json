@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.xsi-hq/xsi-agent-tools",
-  "title": "xsi Agent Tools: Google Ads, Clay ad signals, ChatGPT visibility",
-  "description": "Google Ads Transparency data, ad signals for Clay, ChatGPT brand mentions, agent-readiness audits.",
-  "version": "1.1.2",
+  "title": "xsi Agent Tools: Clay ad signals, ChatGPT visibility, AI readiness",
+  "description": "Google Ads signals for Clay, ChatGPT brand mentions, agent-readiness audits (Apify, pay per result).",
+  "version": "1.2.0",
   "websiteUrl": "https://tools.xsi-ai.com/",
   "repository": {
     "url": "https://github.com/xsi-hq/xsi-agent-tools",
@@ -33,7 +33,7 @@
     },
     {
       "type": "streamable-http",
-      "url": "https://mcp.apify.com?tools=xsi/google-ads-transparency,xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit",
+      "url": "https://mcp.apify.com?tools=xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit",
       "headers": [
         {
           "name": "Authorization",
