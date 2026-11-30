@@ -1,0 +1,55 @@
+{
+ "at": "Mon Nov 30 2026 12:59:47 GMT+0100 (Central European Standard Time)",
+ "node": "v24.22.1",
+ "limitFreeMs": 10,
+ "out": {
+  "/gatc/mcp initialize": {
+   "n": 2000,
+   "cpu_ms_p50": 0.02,
+   "cpu_ms_p99": 0.634,
+   "cpu_ms_max": 3.426
+  },
+  "/gatc/mcp tools/list": {
+   "n": 2000,
+   "cpu_ms_p50": 0.042,
+   "cpu_ms_p99": 0.343,
+   "cpu_ms_max": 3.31
+  },
+  "/gatc/mcp ping": {
+   "n": 2000,
+   "cpu_ms_p50": 0.014,
+   "cpu_ms_p99": 0.369,
+   "cpu_ms_max": 10.985
+  },
+  "/gatc/mcp tools/call (no token, 401)": {
+   "n": 2000,
+   "cpu_ms_p50": 0.014,
+   "cpu_ms_p99": 0.071,
+   "cpu_ms_max": 1.489
+  },
+  "/agent-tools/mcp initialize": {
+   "n": 2000,
+   "cpu_ms_p50": 0.017,
+   "cpu_ms_p99": 0.132,
+   "cpu_ms_max": 9.411
+  },
+  "/agent-tools/mcp tools/list": {
+   "n": 2000,
+   "cpu_ms_p50": 0.085,
+   "cpu_ms_p99": 0.334,
+   "cpu_ms_max": 1.235
+  },
+  "/agent-tools/mcp ping": {
+   "n": 2000,
+   "cpu_ms_p50": 0.011,
+   "cpu_ms_p99": 0.032,
+   "cpu_ms_max": 0.296
+  },
+  "/agent-tools/mcp tools/call (no token, 401)": {
+   "n": 2000,
+   "cpu_ms_p50": 0.012,
+   "cpu_ms_p99": 0.059,
+   "cpu_ms_max": 1.817
+  }
+ }
+}

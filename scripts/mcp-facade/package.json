@@ -3,8 +3,17 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Public MCP façade: static initialize/tools/list/ping (no token, no Apify call), authenticated tools/call forwarded to the existing remotes.",
-  "scripts": { "test": "node test/facade.test.mjs", "build:catalogs": "node tools/build-catalogs.mjs", "start": "node src/node-server.mjs" },
-  "engines": { "node": ">=20" },
+  "description": "Cloudflare Worker (Free plan): static token-free initialize/tools/list/ping, authenticated tools/call forwarded to the existing remotes. No runtime dependency.",
+  "scripts": {
+    "test": "node test/facade.test.mjs",
+    "test:workerd": "MODE=wrangler WRANGLER_BIN=${WRANGLER_BIN:-wrangler} node test/facade.test.mjs",
+    "bench:cpu": "node test/cpu.bench.mjs",
+    "build:catalogs": "node tools/build-catalogs.mjs",
+    "dev": "wrangler dev --local --ip 127.0.0.1",
+    "check:bundle": "wrangler deploy --dry-run --outdir .wrangler/dry-run"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "license": "MIT"
 }

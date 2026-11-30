@@ -6,6 +6,9 @@
 // - The token is never logged, echoed, stored or put in an error message.
 import CATALOGS from './catalogs.json' with { type: 'json' };
 
+// tools/list bodies are serialized ONCE at isolate start-up (start-up CPU is not counted in the 10 ms per-request limit):
+// a request then costs a string concatenation, not a 20–25 kB JSON.stringify.
+const TOOLS_JSON = Object.fromEntries(Object.entries(CATALOGS).map(([k, v]) => [k, JSON.stringify({ tools: v.tools })]));
 const PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const LATEST = '2025-06-18';
 const MAX_BODY = 1_000_000;
@@ -15,7 +18,7 @@ const INSTRUCTIONS = {
     'agent-tools': 'xsi Agent Tools: Google Ads Transparency, Google Ads signals for Clay, ChatGPT brand visibility, AI-agent readiness audits. Listing tools is free and needs no token. Calling a tool needs your Apify API token (Authorization: Bearer …). Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.',
 };
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'POST, GET, OPTIONS', 'access-control-allow-headers': 'content-type, accept, authorization, mcp-session-id, mcp-protocol-version', 'access-control-expose-headers': 'mcp-session-id, www-authenticate' };
-const json = (obj, status = 200, extra = {}) => new Response(obj === null ? null : JSON.stringify(obj), { status, headers: { ...(obj === null ? {} : { 'content-type': 'application/json' }), 'cache-control': 'no-store', ...CORS, ...extra } });
+const json = (obj, status = 200, extra = {}) => new Response(obj === null ? null : (obj.raw ?? (Array.isArray(obj) ? `[${obj.map((o) => o.raw ?? JSON.stringify(o)).join(',')}]` : JSON.stringify(obj))), { status, headers: { ...(obj === null ? {} : { 'content-type': 'application/json' }), 'cache-control': 'no-store', ...CORS, ...extra } });
 const rpcError = (id, code, message) => ({ jsonrpc: '2.0', id: id ?? null, error: { code, message } });
 const AUTH_HELP = 'Authentication required to call a tool: send "Authorization: Bearer <your Apify API token>" (https://console.apify.com/settings/integrations). Listing tools is free. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.';
 const WWW_AUTH = { 'www-authenticate': 'Bearer realm="xsi-mcp", error="invalid_token", error_description="Apify API token required for tools/call only"' };
@@ -34,7 +37,7 @@ function local(server, msg) {
             return { jsonrpc: '2.0', id: msg.id, result: { protocolVersion: PROTOCOLS.includes(asked) ? asked : LATEST, capabilities: { tools: { listChanged: false } }, serverInfo: cat.serverInfo, instructions: INSTRUCTIONS[server] } };
         }
         case 'ping': return { jsonrpc: '2.0', id: msg.id, result: {} };
-        case 'tools/list': return { jsonrpc: '2.0', id: msg.id, result: { tools: cat.tools } };
+        case 'tools/list': return { raw: `{"jsonrpc":"2.0","id":${JSON.stringify(msg.id ?? null)},"result":${TOOLS_JSON[server]}}` };
         case 'resources/list': return { jsonrpc: '2.0', id: msg.id, result: { resources: [] } };
         case 'prompts/list': return { jsonrpc: '2.0', id: msg.id, result: { prompts: [] } };
         default: return rpcError(msg.id, -32601, `Method not found: ${String(msg.method).slice(0, 60)}`);
@@ -50,7 +53,7 @@ async function readRpc(res) { // upstream answers JSON or SSE (text/event-stream
     try { return JSON.parse(text); } catch { return null; }
 }
 
-async function forward(server, msg, token, env) {
+async function forward(server, msg, token, env, ctx) {
     const route = CATALOGS[server].routes[msg.params.name];
     const headers = { 'content-type': 'application/json', accept: 'application/json, text/event-stream', authorization: `Bearer ${token}`, 'user-agent': 'xsi-mcp-facade/1.0' };
     const call = { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { ...msg.params, name: route.tool } };
@@ -73,11 +76,12 @@ async function forward(server, msg, token, env) {
         if (!out) return { status: 502, body: rpcError(msg.id, -32603, `Upstream returned an unreadable answer (HTTP ${res.status}). Try again later.`) };
         return { status: 200, body: { ...out, id: msg.id } };
     } finally {
-        if (session) fetch(url, { method: 'DELETE', headers }).then((r) => r.text()).catch(() => {});
+        // Close the upstream session after answering. On Workers a promise not passed to ctx.waitUntil is cancelled once the response is sent.
+        if (session) { const done = fetch(url, { method: 'DELETE', headers }).then((r) => r.text()).catch(() => {}); if (ctx?.waitUntil) ctx.waitUntil(done); else await done; }
     }
 }
 
-async function handle(server, msg, token, env) {
+async function handle(server, msg, token, env, ctx) {
     if (!msg || typeof msg !== 'object' || msg.jsonrpc !== '2.0' || typeof msg.method !== 'string') return { status: 400, body: rpcError(msg?.id, -32600, 'Invalid request: expected a JSON-RPC 2.0 object with a "method".') };
     if (msg.method.startsWith('notifications/')) return { status: 202, body: null };
     if (msg.method !== 'tools/call') return { status: 200, body: local(server, msg) };
@@ -86,11 +90,11 @@ async function handle(server, msg, token, env) {
     if (!CATALOGS[server].routes[p.name]) return { status: 200, body: rpcError(msg.id, -32602, `Unknown tool "${p.name.slice(0, 80)}". Call tools/list for the available tools.`) };
     if (p.arguments !== undefined && (typeof p.arguments !== 'object' || p.arguments === null || Array.isArray(p.arguments))) return { status: 200, body: rpcError(msg.id, -32602, 'Invalid params: params.arguments must be an object.') };
     if (!token) return { status: 401, body: rpcError(msg.id, -32001, AUTH_HELP) }; // nothing leaves the façade
-    try { return await forward(server, msg, token, env); } catch { return { status: 502, body: rpcError(msg.id, -32603, 'Upstream unreachable. Not billed by xsi. Try again later.') }; }
+    try { return await forward(server, msg, token, env, ctx); } catch { return { status: 502, body: rpcError(msg.id, -32603, 'Upstream unreachable. Not billed by xsi. Try again later.') }; }
 }
 
 export default {
-    async fetch(request, env = {}, _ctx = undefined) {
+    async fetch(request, env = {}, ctx = undefined) {
         const t0 = Date.now(); const url = new URL(request.url); const server = PATHS[url.pathname.replace(/\/+$/, '')];
         if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
         if (!server) {
@@ -109,10 +113,10 @@ export default {
         let status; let out;
         if (Array.isArray(body)) {
             if (!body.length || body.length > 20) return json(rpcError(null, -32600, 'Invalid request: batch must hold 1 to 20 messages.'), 400);
-            const rs = await Promise.all(body.map((m) => handle(server, m, token, env)));
+            const rs = await Promise.all(body.map((m) => handle(server, m, token, env, ctx)));
             out = rs.map((r) => r.body).filter(Boolean); status = rs.some((r) => r.status === 401) ? 401 : 200;
             if (!out.length) { status = 202; out = null; }
-        } else { const r = await handle(server, body, token, env); status = r.status; out = r.body; }
+        } else { const r = await handle(server, body, token, env, ctx); status = r.status; out = r.body; }
         if (env.LOG !== '0') console.log(JSON.stringify({ path: url.pathname, method: Array.isArray(body) ? 'batch' : String(body?.method ?? '').slice(0, 40), status, ms: Date.now() - t0, auth: token ? 'yes' : 'no' })); // never the token
         return json(out, status, status === 401 ? WWW_AUTH : {});
     },

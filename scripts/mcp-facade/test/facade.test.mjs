@@ -1,9 +1,12 @@
 // Offline tests of the façade (no Apify, no network beyond 127.0.0.1). Mock upstreams count every request they receive.
+// MODE=handler (default): calls worker.fetch(Request, env) directly with the global Request/Response (no node:http server).
+// MODE=wrangler: same tests over HTTP against `wrangler dev --local` (workerd), started by this script on 127.0.0.1.
 import http from 'node:http';
+import { spawn } from 'node:child_process';
+import worker from '../src/worker.mjs';
 import assert from 'node:assert/strict';
 import { performance } from 'node:perf_hooks';
 import fs from 'node:fs';
-import { serve } from '../src/node-server.mjs';
 
 const TOKEN = `apify_api_${'T3stT0ken'.repeat(4)}`;
 const results = []; const t = async (name, fn) => { try { await fn(); results.push([name, 'PASS']); console.log(`PASS  ${name}`); } catch (e) { results.push([name, 'FAIL', e.message]); console.log(`FAIL  ${name}\n      ${e.message.slice(0, 600)}`); } };
@@ -23,10 +26,26 @@ function mockUpstream({ needSession }) {
     return new Promise((r) => server.listen(0, '127.0.0.1', () => r({ server, seen, url: `http://127.0.0.1:${server.address().port}/mcp` })));
 }
 const gatcUp = await mockUpstream({ needSession: false }); const apifyUp = await mockUpstream({ needSession: true });
+const MODE = process.env.MODE ?? 'handler';
+const WRANGLER = process.env.WRANGLER_BIN ?? 'wrangler';
 const logs = []; const origLog = console.log; console.log = (...a) => { const s = a.join(' '); if (s.startsWith('{"path"')) logs.push(s); else origLog(...a); };
-const { server, port } = await serve({ env: { GATC_UPSTREAM: gatcUp.url, APIFY_MCP_UPSTREAM: apifyUp.url.replace('/mcp', '/') } });
-const base = `http://127.0.0.1:${port}`;
-const post = async (path, body, auth) => { const t0 = performance.now(); const r = await fetch(base + path, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', ...(auth ? { authorization: auth } : {}) }, body: typeof body === 'string' ? body : JSON.stringify(body) }); const txt = await r.text(); return { status: r.status, ms: performance.now() - t0, txt, json: txt ? JSON.parse(txt) : null, headers: r.headers }; };
+const ENV = { GATC_UPSTREAM: gatcUp.url, APIFY_MCP_UPSTREAM: apifyUp.url.replace('/mcp', '/'), LOG: '1' };
+const procs = [];
+async function startWrangler(env) { // local workerd, no login, no deploy
+    const port = 8800 + Math.floor(Math.random() * 150);
+    const args = ['dev', '--local', '--ip', '127.0.0.1', '--port', String(port), '--show-interactive-dev-session=false', ...Object.entries(env).flatMap(([k, v]) => ['--var', `${k}:${v}`])];
+    const p = spawn(WRANGLER, args, { cwd: new URL('..', import.meta.url).pathname, env: { ...process.env, WRANGLER_SEND_METRICS: 'false', CI: '1' } }); procs.push(p);
+    let out = ''; p.stdout.on('data', (d) => { out += d; for (const l of String(d).split('\n')) if (l.includes('{"path"')) logs.push(l.slice(l.indexOf('{"path"'))); }); p.stderr.on('data', (d) => (out += d));
+    for (let i = 0; i < 600 && !out.includes('Ready on'); i++) await new Promise((r) => setTimeout(r, 50));
+    if (!out.includes('Ready on')) throw new Error(`wrangler dev did not start:\n${out.slice(-1500)}`);
+    return { base: `http://127.0.0.1:${port}`, out: () => out };
+}
+const viaHandler = (env) => async (path, init) => worker.fetch(new Request(`https://xsi-mcp.example.workers.dev${path}`, init), env);
+const viaHttp = (base) => async (path, init) => fetch(base + path, init);
+let send; let sendDown; let wr;
+if (MODE === 'wrangler') { wr = await startWrangler(ENV); send = viaHttp(wr.base); const down = await startWrangler({ GATC_UPSTREAM: 'http://127.0.0.1:9/mcp', LOG: '0' }); sendDown = viaHttp(down.base); }
+else { send = viaHandler(ENV); sendDown = viaHandler({ GATC_UPSTREAM: 'http://127.0.0.1:9/mcp', LOG: '0' }); }
+const post = async (path, body, auth) => { const t0 = performance.now(); const r = await send(path, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', ...(auth ? { authorization: auth } : {}) }, body: typeof body === 'string' ? body : JSON.stringify(body) }); const txt = await r.text(); return { status: r.status, ms: performance.now() - t0, txt, json: txt ? JSON.parse(txt) : null, headers: r.headers }; };
 const INIT = { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'mcptry-like', version: '1' } } };
 const upstreamCount = () => gatcUp.seen.length + apifyUp.seen.length;
 const median = (a) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor((s.length - 1) / 2)]; };
@@ -73,7 +92,7 @@ for (const path of ['/gatc/mcp', '/agent-tools/mcp']) {
         r = await post(path, { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'rm_rf' } }, `Bearer ${TOKEN}`); assert.equal(r.json.error.code, -32602);
         r = await post(path, { jsonrpc: '2.0', id: 1, method: 'tools/call', params: {} }); assert.equal(r.json.error.code, -32602);
         r = await post(path, { jsonrpc: '2.0', method: 'notifications/initialized' }); assert.equal(r.status, 202);
-        const g = await fetch(base + path); assert.equal(g.status, 405);
+        const g = await send(path, { method: 'GET' }); assert.equal(g.status, 405);
         r = await post(path, 'x'.repeat(1_100_000)); assert.equal(r.status, 413);
         for (const x of [r]) assert.ok(!/\s+at\s|node_modules|\/workspace/.test(x.txt));
     });
@@ -98,15 +117,16 @@ await t('upstream rejects the token -> 401 to the client, token never echoed', a
     assert.equal(r.status, 401); assert.ok(!r.txt.includes(bad));
 });
 await t('upstream down -> 502 JSON-RPC -32603, clear message', async () => {
-    const { server: s2, port: p2 } = await serve({ env: { GATC_UPSTREAM: 'http://127.0.0.1:9/mcp', LOG: '0' } });
-    const r = await fetch(`http://127.0.0.1:${p2}/gatc/mcp`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${TOKEN}` }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'list_ads', arguments: { query: 'x.com' } } }) });
-    assert.equal(r.status, 502); assert.equal((await r.json()).error.code, -32603); s2.close();
+    const r = await sendDown('/gatc/mcp', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${TOKEN}` }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'list_ads', arguments: { query: 'x.com' } } }) });
+    assert.equal(r.status, 502); assert.equal((await r.json()).error.code, -32603);
 });
 await t('logs: one line per request, never the token or Authorization header', async () => {
-    assert.ok(logs.length > 50); for (const l of logs) assert.ok(!l.includes(TOKEN) && !/authorization|Bearer/i.test(l), l);
+    await new Promise((x) => setTimeout(x, 300));
+    assert.ok(logs.length > 50, `only ${logs.length} log lines`); for (const l of logs) assert.ok(!l.includes(TOKEN) && !/authorization|Bearer/i.test(l), l);
+    if (wr) assert.ok(!wr.out().includes(TOKEN) && !wr.out().includes('Wr0ng'), 'wrangler output must never contain a token');
 });
 console.log = origLog;
-server.close(); gatcUp.server.close(); apifyUp.server.close();
-fs.writeFileSync(new URL('./last-bench.json', import.meta.url), JSON.stringify({ at: new Date().toString(), node: process.version, protocol: 'METHOD.md step 5 equivalent, local: 10x initialize + 10x tools/list + 10x ping, no Authorization header, 127.0.0.1', bench }, null, 1));
-const failed = results.filter((r) => r[1] === 'FAIL'); console.log(`\n${results.length - failed.length}/${results.length} facade tests passed`); console.log(JSON.stringify(bench));
+for (const p of procs) p.kill(); gatcUp.server.close(); apifyUp.server.close();
+fs.writeFileSync(new URL(`./last-bench-${MODE}.json`, import.meta.url), JSON.stringify({ at: new Date().toString(), mode: MODE, node: process.version, protocol: 'METHOD.md step 5 equivalent, local: 10x initialize + 10x tools/list + 10x ping, no Authorization header', bench }, null, 1));
+const failed = results.filter((r) => r[1] === 'FAIL'); console.log(`\n${results.length - failed.length}/${results.length} facade tests passed (MODE=${MODE})`); console.log(JSON.stringify(bench));
 process.exit(failed.length ? 1 : 0);

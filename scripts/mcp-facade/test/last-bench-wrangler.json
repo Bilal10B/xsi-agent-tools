@@ -1,0 +1,54 @@
+{
+ "at": "Mon Nov 30 2026 12:59:46 GMT+0100 (Central European Standard Time)",
+ "mode": "wrangler",
+ "node": "v24.22.1",
+ "protocol": "METHOD.md step 5 equivalent, local: 10x initialize + 10x tools/list + 10x ping, no Authorization header",
+ "bench": {
+  "/gatc/mcp": {
+   "initialize": {
+    "n": 10,
+    "http200": 10,
+    "median_ms": 3.07,
+    "p90_ms": 5.27,
+    "max_ms": 54.86
+   },
+   "tools/list": {
+    "n": 10,
+    "http200": 10,
+    "median_ms": 3.75,
+    "p90_ms": 4.68,
+    "max_ms": 7.2
+   },
+   "ping": {
+    "n": 10,
+    "http200": 10,
+    "median_ms": 3.57,
+    "p90_ms": 5.05,
+    "max_ms": 5.07
+   }
+  },
+  "/agent-tools/mcp": {
+   "initialize": {
+    "n": 10,
+    "http200": 10,
+    "median_ms": 3.36,
+    "p90_ms": 3.94,
+    "max_ms": 5.12
+   },
+   "tools/list": {
+    "n": 10,
+    "http200": 10,
+    "median_ms": 3.77,
+    "p90_ms": 4.46,
+    "max_ms": 5.26
+   },
+   "ping": {
+    "n": 10,
+    "http200": 10,
+    "median_ms": 3.08,
+    "p90_ms": 3.8,
+    "max_ms": 6.36
+   }
+  }
+ }
+}

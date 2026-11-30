@@ -9,12 +9,12 @@ caller's own Apify API token and is forwarded unchanged to the existing remotes:
 | `/gatc/mcp` | `io.github.xsi-hq/google-ads-transparency` | `https://xsi--google-ads-transparency.apify.actor/mcp` |
 | `/agent-tools/mcp` | `io.github.xsi-hq/xsi-agent-tools` | GATC tools → Standby `/mcp`; other Actors → `https://mcp.apify.com/?tools=xsi/<actor>` |
 
-- No dependency, Cloudflare Workers module syntax (`src/worker.mjs`), local runner `src/node-server.mjs`.
+- Cloudflare Worker, Free plan, `export default { fetch }` (`src/worker.mjs`), no runtime dependency, no Node/Express API. Worker name `xsi-mcp`, URL `https://xsi-mcp.<SUBDOMAIN>.workers.dev` (no route, no custom domain).
 - Catalog: `src/catalogs.json`, built offline by `tools/build-catalogs.mjs` from source (see header of that file). Rebuild it whenever an Actor's MCP tools or input schema change.
 - Security: anonymous requests never leave the façade. Only well-formed `apify_api_…` Bearer tokens are forwarded (no open relay). Tokens are never logged.
-- Tests: `npm test` (offline, mock upstreams).
+- Tests: `npm test` (handler with global Request/Response) and `npm run test:workerd` (same 13 tests over `wrangler dev --local`, workerd, no login). CPU: `npm run bench:cpu`.
+- Deployment: see `review/VGX-18c-MCP/DEPLOY.md` (token from a file, never printed).
 
-Hosting (0 €), hostname (`mcp.xsi-ai.com` proposed in `server.json`) and DNS are decisions for Bilal/Dalton; until the hostname answers,
-**do not publish** the `server.json` that lists it.
+Hosting: Cloudflare Workers Free (Dalton, 30/11). `server.json` holds the placeholder `<SUBDOMAIN>`: replace it with the account's workers.dev subdomain after the first deploy and the checks of DEPLOY.md; **never publish a server.json that still contains `<SUBDOMAIN>`**.
 
 Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.

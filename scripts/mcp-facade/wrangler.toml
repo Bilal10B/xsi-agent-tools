@@ -1,6 +1,11 @@
-# Cloudflare Workers (free plan) — NOT deployed. No account_id / route committed on purpose: CTO + Bilal decide hosting (VGX-18c F6).
-name = "xsi-mcp-facade"
+# Cloudflare Workers Free — xsi MCP façade (VGX-18c). NOT deployed from this repo by CI.
+# No account_id, no route, no custom domain, no secret here: the account comes from CLOUDFLARE_API_TOKEN at deploy time (see review/VGX-18c-MCP/DEPLOY.md).
+name = "xsi-mcp"
 main = "src/worker.mjs"
 compatibility_date = "2026-11-30"
+workers_dev = true          # https://xsi-mcp.<SUBDOMAIN>.workers.dev
+preview_urls = false
+send_metrics = false
+
 [vars]
-LOG = "1"
+LOG = "1"                   # one JSON line per request (path, method, status, ms, auth yes/no) — never a token
