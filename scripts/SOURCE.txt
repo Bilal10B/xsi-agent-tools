@@ -1,0 +1,4 @@
+These scripts are copies of /workspace/xsi-hq/scripts/{quality_gate,claim_guard}.py
+and claim_guard_allowlist.json. GitHub Actions and the pre-push hook use THIS
+copy: they cannot see /workspace/xsi-hq. Keep the two trees identical when
+changing the gate.

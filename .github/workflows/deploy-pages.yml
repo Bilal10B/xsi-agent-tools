@@ -1,0 +1,72 @@
+# Real lock for tools.xsi-ai.com: GitHub Pages is published only by this
+# workflow, and the deploy job cannot run unless the quality job PASSes.
+# Do NOT switch the repository Pages setting to "GitHub Actions" until
+# main has a Quality PASS for the CONTENT_SHA of the commit that contains
+# this workflow (see scripts/QUALITY-GATE.md). Until then this file lives
+# on the gate-lock branch only.
+name: Deploy site to GitHub Pages
+
+on:
+  push:
+    branches: [main, gate-lock]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  quality:
+    name: Quality gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify Quality PASS for CONTENT_SHA
+        run: python3 scripts/quality_gate.py --repo . --commit HEAD
+
+  build:
+    name: Build Pages artifact
+    needs: quality
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Stage published tree (exclude lock files)
+        run: |
+          mkdir -p _site
+          rsync -a \
+            --exclude '.git/' \
+            --exclude '.github/' \
+            --exclude '.quality/' \
+            --exclude 'scripts/' \
+            --exclude '_site/' \
+            ./ _site/
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: [quality, build]
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

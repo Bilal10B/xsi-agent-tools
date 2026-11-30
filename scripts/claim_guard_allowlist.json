@@ -1,0 +1,4 @@
+{
+  "description": "Data-value exemptions for claim_guard.py. Real data is never removed from source files. Each entry requires file, (line or pattern), and a non-empty reason. Coverage sentences (tracks / measures visibility on …) are never exempted.",
+  "entries": []
+}
