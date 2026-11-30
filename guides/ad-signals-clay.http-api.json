@@ -1,0 +1,132 @@
+{
+  "format": "xsi-clay-http-api-column-config/v1",
+  "importNote": "Clay does not document importing a table or an HTTP API column from a JSON file. This file is a configuration annex to copy by hand into Clay (Add enrichment \u2192 HTTP API \u2192 Configure). It is not an official Clay template format.",
+  "actor": {
+    "storeId": "xsi/ad-signals-clay",
+    "apiId": "xsi~ad-signals-clay",
+    "objectId": "VMePXCt5rFRtGauyJ",
+    "title": "Google Ads Checker: Is This Company Running Ads?",
+    "latestBuild": {
+      "tag": "latest",
+      "buildNumber": "1.0.13",
+      "finishedAt": "2026-11-29T16:49:26.579Z",
+      "finishedAtEuropeBrussels": "2026-11-29 17:49:26 Europe/Brussels"
+    },
+    "defaultRunOptions": {
+      "build": "latest",
+      "timeoutSecs": 3600,
+      "memoryMbytes": 256
+    }
+  },
+  "httpApiEnrichment": {
+    "method": "POST",
+    "endpoint": "https://api.apify.com/v2/actors/xsi~ad-signals-clay/run-sync-get-dataset-items",
+    "endpointLegacyAlias": "https://api.apify.com/v2/acts/xsi~ad-signals-clay/run-sync-get-dataset-items",
+    "endpointNotes": [
+      "Official docs (docs.apify.com/api/v2) recommend POST /v2/actors/:actorId/run-sync-get-dataset-items.",
+      "The same docs state that /v2/acts/ is a deprecated but still fully functional prefix that routes to the same handler."
+    ],
+    "optionalQueryParameters": {
+      "timeout": {
+        "type": "number",
+        "unit": "seconds",
+        "meaning": "Optional timeout for the Actor run. Does not raise the HTTP 300-second cap of this endpoint.",
+        "example": 240
+      },
+      "maxTotalChargeUsd": {
+        "type": "number",
+        "meaning": "Optional cap on the total cost of the run.",
+        "example": 0.05,
+        "exampleNote": "Illustrative only; choose a cap that fits your table."
+      },
+      "build": {
+        "type": "string",
+        "default": "latest",
+        "example": "latest"
+      }
+    },
+    "headers": [
+      {
+        "key": "Authorization",
+        "value": "Bearer {{APIFY_TOKEN}}",
+        "required": true,
+        "howToStoreInClay": "Prefer a Clay HTTP API (Headers) account so the token is not entered in plain text in the column. Manual header value: Bearer YOUR_APIFY_TOKEN. Use the user's own Apify token, not the Actor owner's."
+      },
+      {
+        "key": "Content-Type",
+        "value": "application/json",
+        "required": true,
+        "howToStoreInClay": "Clay's HTTP API docs say Content-Type application/json is set automatically."
+      }
+    ],
+    "body": {
+      "domain": "/Domain"
+    },
+    "bodyJsonForClay": "{\n  \"domain\": \"/Domain\"\n}",
+    "bodyNotes": [
+      "Clay: wrap string column references in quotes (required since October 2024 per Clay HTTP API docs).",
+      "Your Clay table needs a column named Domain (or change /Domain to match your column title).",
+      "The Actor also accepts a work email or a URL and reduces it to a domain (input schema description)."
+    ],
+    "exampleBodyValidatedAgainstInputSchema": {
+      "domain": "hubspot.com"
+    },
+    "conditionalRunExampleFromClayDocs": "Only run if the Domain column is not empty.",
+    "response": {
+      "apifyDefaultFormat": "json",
+      "apifyShape": "A JSON array of dataset items (one object per domain checked).",
+      "fieldPaths": "UNVERIFIED. Clay's official examples use object paths such as data.user.email. This endpoint returns a root-level array. After you test one row, use Add as column on the fields you need (Clay table-columns docs).",
+      "overviewFieldsFromLatestDatasetSchema": [
+        "domain",
+        "status",
+        "is_running_ads",
+        "ads_reported_max",
+        "active_ads_count",
+        "winning_ads_count",
+        "new_launches_count",
+        "advertiser_name",
+        "first_seen",
+        "ad_activity_score",
+        "ad_momentum",
+        "transparency_url",
+        "error",
+        "charged"
+      ]
+    }
+  },
+  "pricing": {
+    "asOf": "2026-11-30 11:17 Europe/Brussels",
+    "source": "GET /v2/acts/xsi~ad-signals-clay, pricingInfos[0], startedAt 2026-11-26T15:13:01.768Z, pricingModel PAY_PER_EVENT, apifyMarginPercentage 0.2",
+    "primaryEvent": "domain-checked",
+    "eventTitle": "Domain checked",
+    "usdPerEventByApifyTier": {
+      "FREE": 0.003,
+      "BRONZE": 0.0027,
+      "SILVER": 0.0023,
+      "GOLD": 0.002,
+      "PLATINUM": 0.002,
+      "DIAMOND": 0.002
+    },
+    "eventDescriptionFromApi": "One valid domain checked in the Google Ads Transparency Center, returned as one flat row, whether the company runs ads (is_running_ads: true) or not (false). Rows with a technical error (timeout, Google refusal, invalid or non-existent domain) are free.",
+    "minimalMaxTotalChargeUsd": 0.01,
+    "publicPricingFormula": "Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan."
+  },
+  "limits": {
+    "runSyncHttpTimeoutSeconds": 300,
+    "runSyncTimeoutStatus": 408,
+    "runSyncTimeoutErrorType": "run-timeout-exceeded",
+    "actorDefaultTimeoutSecs": 3600,
+    "actorDefaultMemoryMbytes": 256,
+    "maxDomainsPerRunFromInputSchema": 1000,
+    "clayHttpApiEnrichmentClientTimeout": "UNVERIFIED (not documented on the HTTP API enrichment page). Response timeout in milliseconds is documented only for HTTP API as source; no default value is published."
+  },
+  "sources": [
+    "https://docs.apify.com/api/v2/actor-run-sync-get-dataset-items-post",
+    "https://docs.apify.com/api/v2",
+    "https://docs.apify.com/integrations/api",
+    "https://university.clay.com/docs/http-api-integration-overview",
+    "https://university.clay.com/docs/table-columns-overview",
+    "https://university.clay.com/docs/workbook-table-sharing-guide",
+    "https://university.clay.com/docs/workflows"
+  ]
+}

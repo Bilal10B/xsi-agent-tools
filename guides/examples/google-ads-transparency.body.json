@@ -1,0 +1,5 @@
+{
+  "domain": "nike.com",
+  "regions": ["US"],
+  "maxAdsPerQuery": 10
+}

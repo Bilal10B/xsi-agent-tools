@@ -22,6 +22,8 @@
 
 ## Guides and research
 
+- [Connect xsi/ad-signals-clay to Clay in 60 seconds](https://tools.xsi-ai.com/guides/clay-ad-signals-http-api.html): Copy-paste Clay HTTP API setup for a yes/no plus ad-activity signals from the Google Ads Transparency Center.
+- [Connect xsi/google-ads-transparency to Clay in 60 seconds](https://tools.xsi-ai.com/guides/clay-google-ads-transparency-http-api.html): Copy-paste Clay HTTP API setup to pull a competitor’s recent Google ads (headline, description, dates, landing URL).
 - [Is there a Google Ads Transparency Center API? 6 ways to get the data (2026)](https://tools.xsi-ai.com/guides/google-ads-transparency-api.html): No. Google has no public API for the Ads Transparency Center: the Google Ads API team said so on its forum on 15 July 2024, and no public API had been announced
 - [Best tools to test a brand’s AI visibility in 2026 (brand mentions in AI answers)](https://tools.xsi-ai.com/guides/best-ai-visibility-trackers.html): It depends on the job. For a one-off or pay-as-you-go check that includes Google AI Overviews and AI Mode, SagBot sells a $1 five-engine check, then $0.035 or $
 - [How to check if your website is ready for AI agents (llms.txt, GPTBot, schema)](https://tools.xsi-ai.com/guides/website-ai-agent-readiness.html): For one site, use a free checker: llmstxt.studio (score and findings free, no sign-up, 41 checks), Glasa (free, 107 scored checks), PageVerified (free, rate-lim

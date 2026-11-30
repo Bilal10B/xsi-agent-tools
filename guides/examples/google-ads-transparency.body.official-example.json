@@ -1,0 +1,13 @@
+{
+  "domain": "nike.com",
+  "regions": [
+    "US"
+  ],
+  "maxAdsPerQuery": 10,
+  "proxyConfiguration": {
+    "useApifyProxy": true,
+    "apifyProxyGroups": [
+      "RESIDENTIAL"
+    ]
+  }
+}
