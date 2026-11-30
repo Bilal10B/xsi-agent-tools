@@ -82,7 +82,7 @@ A: Generative-engine optimisation means being cited and recommended in AI answer
 Q: How much does AI visibility tracking cost?
 A: $0.008 per prompt check plus model usage, billed separately. Checks with invalid keys or engine errors are free.
 
-Alternatives (public Apify Store data, 26 Nov 2026): hyperbach/ai-search-answers $0.026–$0.13 per API answer; zaiq/ai-answer-tracker $0.06 per answer analysed; doesaiknow/ai-brand-visibility-tracker-chatgpt-perplexity-gemini $0.30 per query
+Alternatives (public Apify Store data, 26 Nov 2026): hyperbach/ai-search-answers $0.026–$0.13 per API answer; zaiq/ai-answer-tracker $0.06 per answer analysed
 
 Keywords: ai visibility tracker, brand mentions in AI answers, generative engine optimization, GEO, AEO, llm rank tracking, share of voice in AI
 

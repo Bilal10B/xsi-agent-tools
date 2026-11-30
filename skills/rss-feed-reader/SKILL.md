@@ -7,7 +7,7 @@ metadata:
   publisher: xsi
   actor: xsi/rss-feed-reader
   store-url: https://apify.com/xsi/rss-feed-reader
-  pricing-checked: "2026-11-30 09:35 Europe/Brussels"
+  pricing-checked: "2026-11-30 09:45 Europe/Brussels"
 ---
 
 # RSS Feed Reader: Only New Items (RSS, Atom, JSON)
@@ -62,7 +62,7 @@ Plain HTTP alternative: `POST https://api.apify.com/v2/acts/xsi~rss-feed-reader/
 
 ## Price (pay per event)
 
-Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~rss-feed-reader`, `pricingInfos`) on 2026-11-30 09:35 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
+Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~rss-feed-reader`, `pricingInfos`) on 2026-11-30 09:45 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
 
 | Event | Title | Price per event | What is charged / free |
 |---|---|---|---|

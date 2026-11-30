@@ -7,7 +7,7 @@ metadata:
   publisher: xsi
   actor: xsi/tech-stack-detector
   store-url: https://apify.com/xsi/tech-stack-detector
-  pricing-checked: "2026-11-30 09:35 Europe/Brussels"
+  pricing-checked: "2026-11-30 09:45 Europe/Brussels"
 ---
 
 # Tech Stack Detector: BuiltWith & Wappalyzer Alternative
@@ -59,7 +59,7 @@ Plain HTTP alternative: `POST https://api.apify.com/v2/acts/xsi~tech-stack-detec
 
 ## Price (pay per event)
 
-Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~tech-stack-detector`, `pricingInfos`) on 2026-11-30 09:35 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
+Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~tech-stack-detector`, `pricingInfos`) on 2026-11-30 09:45 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
 
 | Event | Title | Price per event | What is charged / free |
 |---|---|---|---|
