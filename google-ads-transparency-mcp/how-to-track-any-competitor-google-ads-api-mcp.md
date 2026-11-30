@@ -28,7 +28,7 @@ The run finished in **46.8 seconds**. It billed 16 “ad-detail” events and 13
 
 Google refused a few requests along the way (2 rate limits and 1 CAPTCHA page out of 39 HTTP requests, a 5.1% refusal rate). The Actor retried and rotated the proxy session. It does not solve CAPTCHA pages. All 16 items came back, with 0 errors.
 
-A free Apify account includes $5 of monthly credit, which is enough to repeat this kind of check many times.
+A free Apify account includes $5 of monthly credit, which is enough to repeat this kind of check many times. ([Apify pricing](https://apify.com/pricing), checked 30 Nov 2026)
 
 ## First, the volumes
 

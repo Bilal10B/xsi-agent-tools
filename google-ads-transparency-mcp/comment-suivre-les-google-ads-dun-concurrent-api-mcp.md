@@ -28,7 +28,7 @@ Le run s’est terminé en **46,8 secondes**. Il a facturé 16 événements « a
 
 Google a refusé quelques requêtes en cours de route (2 limitations de débit et 1 page CAPTCHA sur 39 requêtes HTTP, soit 5,1 % de refus). L’Actor a réessayé et changé de session proxy. Il ne résout pas les pages CAPTCHA. Les 16 éléments sont revenus, sans erreur.
 
-Un compte Apify gratuit inclut 5 $ de crédit par mois, largement assez pour répéter ce type de contrôle.
+Un compte Apify gratuit inclut 5 $ de crédit par mois, largement assez pour répéter ce type de contrôle. ([Tarifs Apify](https://apify.com/pricing), vérifié le 30 nov. 2026)
 
 ## D’abord, les volumes
 

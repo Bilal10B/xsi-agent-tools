@@ -67,7 +67,7 @@ curl -X POST 'https://api.apify.com/v2/acts/xsi~tech-stack-detector/run-sync-get
 
 ## Archive
 
-Older tools, still available on the Apify Store but no longer featured: [website-screenshot-api](https://apify.com/xsi/website-screenshot-api), [pdf-to-markdown](https://apify.com/xsi/pdf-to-markdown), [rss-feed-reader](https://apify.com/xsi/rss-feed-reader), [sitemap-url-extractor](https://apify.com/xsi/sitemap-url-extractor).
+Older tools, still available on the Apify Store but no longer featured: [pdf-to-markdown](https://apify.com/xsi/pdf-to-markdown), [rss-feed-reader](https://apify.com/xsi/rss-feed-reader), [sitemap-url-extractor](https://apify.com/xsi/sitemap-url-extractor).
 
 ## Principles
 

@@ -58,11 +58,5 @@
   "title": "Website Brand Kit: Logo, Colors, Fonts & Socials",
   "what": "Extracts a company's brand kit from its public homepage: logo, favicon, apple-touch and manifest icons, og:image, primary and secondary colours, fonts, company name, tagline and company social profiles",
   "price": "$0.001 per `brand-extracted` (FREE plan)"
- },
- {
-  "name": "website-screenshot-api",
-  "title": "Website Screenshot API: Full-Page, WebP, No Cookie Banners",
-  "what": "Takes screenshots of web pages in bulk: true full-page captures with lazy images loaded, cookie banners, ads and chat widgets hidden by default, desktop/laptop/tablet/mobile, element capture, PNG/JPEG/WebP/AVIF or PDF, dark mode, your own cookies and headers, returned as direct image URLs",
-  "price": "$0.0015 per `screenshot` (FREE plan)"
  }
 ]

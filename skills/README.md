@@ -1,6 +1,6 @@
 # xsi Agent Skills
 
-One [Agent Skill](https://agentskills.io/specification) per public xsi Actor on the Apify Store (11 skills, generated 2026-11-30 10:40 Europe/Brussels). Each `SKILL.md` says when to use the tool and when not to, shows a `call-actor` example for the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp), lists the exact pay-per-event prices read from the public Apify API, and the tool's limits.
+One [Agent Skill](https://agentskills.io/specification) per public xsi Actor on the Apify Store (10 skills, generated 2026-11-30 10:40 Europe/Brussels). Each `SKILL.md` says when to use the tool and when not to, shows a `call-actor` example for the [Apify MCP server](https://docs.apify.com/platform/integrations/mcp), lists the exact pay-per-event prices read from the public Apify API, and the tool's limits.
 
 ## Install
 
@@ -22,6 +22,6 @@ One [Agent Skill](https://agentskills.io/specification) per public xsi Actor on 
 
 Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
 
-Archive (not featured, still on the Apify Store): [pdf-to-markdown](pdf-to-markdown/SKILL.md), [rss-feed-reader](rss-feed-reader/SKILL.md), [sitemap-url-extractor](sitemap-url-extractor/SKILL.md), [website-screenshot-api](website-screenshot-api/SKILL.md).
+Archive (not featured, still on the Apify Store): [pdf-to-markdown](pdf-to-markdown/SKILL.md), [rss-feed-reader](rss-feed-reader/SKILL.md), [sitemap-url-extractor](sitemap-url-extractor/SKILL.md).
 
 Prices change: each skill states the date it was read. Website: https://tools.xsi-ai.com/skills/
