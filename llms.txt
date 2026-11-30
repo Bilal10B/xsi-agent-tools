@@ -1,13 +1,6 @@
 # xsi Agent Tools
 
-> 11 pay-per-result data tools for AI agents on Apify: PDF to Markdown, screenshots, sitemap URLs, RSS feeds, Google Ads Transparency, Google Ads signals for Clay, AI visibility (GEO), AI agent readiness, tech stack, brand kits (logo, colours), domain RDAP. Public/official sources only. MCP: https://mcp.apify.com?tools=xsi/pdf-to-markdown,xsi/website-screenshot-api,xsi/sitemap-url-extractor,xsi/rss-feed-reader,xsi/google-ads-transparency,xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit,xsi/tech-stack-detector,xsi/website-brand-kit,xsi/domain-rdap-checker
-
-## Web content for AI agents and RAG
-
-- [PDF to Markdown for AI & RAG: Tables, OCR, Chunks](https://apify.com/xsi/pdf-to-markdown): Converts PDFs from URLs (including Drive, Dropbox and arXiv links) into clean Markdown with headings, lists and tables, plus RAG chunks that cite page numbers, with optional OCR for scanned pages in 7 languages. Price: $0.002 / PDF.
-- [Website Screenshot API: Full-Page, WebP, No Cookie Banners](https://apify.com/xsi/website-screenshot-api): Takes PNG, JPEG, WebP, AVIF or PDF screenshots of any list of URLs: true full-page captures with lazy images loaded, cookie banners, ads and chat widgets hidden, device presets, element capture, dark mode, and a direct image URL per page. Price: $1.50 / 1,000 screenshots.
-- [Sitemap URL Extractor: All URLs, Lastmod & Status](https://apify.com/xsi/sitemap-url-extractor): Finds and reads every sitemap of a website (robots.txt, sitemap index, gzip, news/image/video sitemaps) and returns all URLs with lastmod, optionally with each URL's HTTP status. Price: $0.20 / 1,000 URLs.
-- [RSS Feed Reader: Only New Items (RSS, Atom, JSON)](https://apify.com/xsi/rss-feed-reader): Reads RSS, Atom and JSON feeds, auto-discovers the feed from any website URL, and on scheduled runs returns and charges only new items, with optional full article text. Price: $0.30 / 1,000 new items.
+> 11 pay-per-result data tools for AI agents on Apify: Google Ads Transparency, Google Ads signals for Clay, AI visibility (GEO), AI agent readiness, tech stack, brand kits (logo, colours), domain RDAP, PDF to Markdown, screenshots, sitemap URLs, RSS feeds. Public/official sources only. MCP: https://mcp.apify.com?tools=xsi/google-ads-transparency,xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit,xsi/tech-stack-detector,xsi/website-brand-kit,xsi/domain-rdap-checker,xsi/pdf-to-markdown,xsi/website-screenshot-api,xsi/sitemap-url-extractor,xsi/rss-feed-reader
 
 ## Marketing, ads and AI search (GEO)
 
@@ -21,6 +14,13 @@
 - [Tech Stack Detector: BuiltWith & Wappalyzer Alternative](https://apify.com/xsi/tech-stack-detector): Detects the technologies a website uses (CMS, e-commerce platform, analytics, frameworks, CDN, payment and marketing tools) from 7,724 open-source fingerprints, plus DNS signals: email provider, SPF tools, verified services and DMARC. Price: $1.20 / 1,000 sites.
 - [Website Brand Kit: Logo, Colors, Fonts & Socials](https://apify.com/xsi/website-brand-kit): Extracts a company's brand assets from its website: logo, favicons, Open Graph image, theme colours, name, description, language and the company's official social profile links. Price: $1 / 1,000 sites.
 - [Domain Availability Checker: RDAP Lookup & Expiry](https://apify.com/xsi/domain-rdap-checker): Checks domain availability and registration data from official RDAP registries: available or registered, expiry date, registrar, status codes and nameservers, in bulk. Price: $0.40 / 1,000 domains.
+
+## Web content for AI agents and RAG
+
+- [PDF to Markdown for AI & RAG: Tables, OCR, Chunks](https://apify.com/xsi/pdf-to-markdown): Converts PDFs from URLs (including Drive, Dropbox and arXiv links) into clean Markdown with headings, lists and tables, plus RAG chunks that cite page numbers, with optional OCR for scanned pages in 7 languages. Price: $0.002 / PDF.
+- [Website Screenshot API: Full-Page, WebP, No Cookie Banners](https://apify.com/xsi/website-screenshot-api): Takes PNG, JPEG, WebP, AVIF or PDF screenshots of any list of URLs: true full-page captures with lazy images loaded, cookie banners, ads and chat widgets hidden, device presets, element capture, dark mode, and a direct image URL per page. Price: $1.50 / 1,000 screenshots.
+- [Sitemap URL Extractor: All URLs, Lastmod & Status](https://apify.com/xsi/sitemap-url-extractor): Finds and reads every sitemap of a website (robots.txt, sitemap index, gzip, news/image/video sitemaps) and returns all URLs with lastmod, optionally with each URL's HTTP status. Price: $0.20 / 1,000 URLs.
+- [RSS Feed Reader: Only New Items (RSS, Atom, JSON)](https://apify.com/xsi/rss-feed-reader): Reads RSS, Atom and JSON feeds, auto-discovers the feed from any website URL, and on scheduled runs returns and charges only new items, with optional full article text. Price: $0.30 / 1,000 new items.
 
 ## Optional
 
