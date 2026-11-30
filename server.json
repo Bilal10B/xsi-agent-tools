@@ -3,12 +3,21 @@
   "name": "io.github.xsi-hq/xsi-agent-tools",
   "title": "xsi Agent Tools: Google Ads, Clay ad signals, ChatGPT visibility",
   "description": "Google Ads Transparency data, ad signals for Clay, ChatGPT brand mentions, agent-readiness audits.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "websiteUrl": "https://tools.xsi-ai.com/",
   "repository": {
     "url": "https://github.com/xsi-hq/xsi-agent-tools",
     "source": "github"
   },
+  "icons": [
+    {
+      "src": "https://tools.xsi-ai.com/assets/brand/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
