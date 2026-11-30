@@ -41,7 +41,7 @@ curl -X POST 'https://api.apify.com/v2/acts/xsi~tech-stack-detector/run-sync-get
 | [AI Visibility Tracker: brand mentions in AI answers](https://apify.com/xsi/ai-visibility-tracker) | Measures brand mentions in AI answers: sends your buyers' questions to AI models through their APIs, then reports whether your brand is mentioned, its position, cited sources, competitors named instead and tone, plus share of voice. | $0.008 per prompt check (BYOK) |
 | [AI Agent Readiness Audit: GPTBot, llms.txt, Schema](https://apify.com/xsi/agent-readiness-audit) | Scores how well AI assistants, AI search crawlers and AI shopping agents can read a website (0–100): AI crawler rules in robots.txt, bot walls, JavaScript-only content, schema.org, llms.txt, sitemap, OpenGraph, MCP/OpenAPI discovery, with fixes sorted by impact. | $4 / 1,000 sites |
 
-## Company and website intelligence
+## More tools
 
 | Tool | What it does | Price |
 |---|---|---|
