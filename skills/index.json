@@ -8,13 +8,13 @@
  {
   "name": "agent-readiness-audit",
   "title": "AI Agent Readiness Audit: GPTBot, llms.txt, Schema",
-  "what": "Audits whether AI assistants and agents (ChatGPT, Claude, Perplexity, AI shopping agents) can read a website: 20 checks on AI crawler rules in robots.txt, bot walls, content without JavaScript, schema.org Product/Offer, llms.txt, sitemap, noindex/nosnippet, speed and MCP/OpenAPI discovery, with a 0-100 score and fixes",
+  "what": "Audits whether AI assistants, AI search crawlers and AI shopping agents can read a website: 20 checks on AI crawler rules in robots.txt, bot walls, content without JavaScript, schema.org Product/Offer, llms.txt, sitemap, noindex/nosnippet, speed and MCP/OpenAPI discovery, with a 0-100 score and fixes",
   "price": "$0.004 per `domain-audited` (FREE plan)"
  },
  {
   "name": "ai-visibility-tracker",
-  "title": "AI Visibility Tracker: ChatGPT, Perplexity, Gemini",
-  "what": "Measures whether a brand is mentioned, ranked and cited when buyers ask AI assistants (OpenAI models, Perplexity, Gemini, Claude) a set of prompts, with share of voice against named competitors, citations, sentiment and run-to-run changes, through the official APIs and the user's own LLM API keys",
+  "title": "AI Visibility Tracker: brand mentions in AI answers",
+  "what": "Measures brand mentions in AI answers: whether a brand is mentioned, ranked and cited when buyers' prompts are sent to AI models, with share of voice against named competitors, citations, sentiment and run-to-run changes, through model APIs (the user's own keys, or the Apify OpenRouter gateway)",
   "price": "$0.008 per `prompt-check` (FREE plan)"
  },
  {

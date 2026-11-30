@@ -1,26 +1,19 @@
 # xsi Agent Tools
 
-> 11 pay-per-result data tools for AI agents on Apify: Google Ads Transparency, Google Ads signals for Clay, AI visibility (GEO), AI agent readiness, tech stack, brand kits (logo, colours), domain RDAP, PDF to Markdown, screenshots, sitemap URLs, RSS feeds. Public/official sources only. MCP: https://mcp.apify.com?tools=xsi/google-ads-transparency,xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit,xsi/tech-stack-detector,xsi/website-brand-kit,xsi/domain-rdap-checker,xsi/pdf-to-markdown,xsi/website-screenshot-api,xsi/sitemap-url-extractor,xsi/rss-feed-reader
+> 7 pay-per-result data tools for AI agents on Apify: Google Ads Transparency, Google Ads signals for Clay, AI visibility (GEO), AI agent readiness, tech stack, brand kits (logo, colours), domain RDAP. Public/official sources only. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan. MCP: https://mcp.apify.com?tools=xsi/google-ads-transparency,xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit,xsi/tech-stack-detector,xsi/website-brand-kit,xsi/domain-rdap-checker
 
 ## Marketing, ads and AI search (GEO)
 
 - [Google Ads Transparency Center Scraper & API + MCP](https://apify.com/xsi/google-ads-transparency): Lists any advertiser's Google ads (Search, YouTube, Shopping, Maps, Play) from Google's official Ads Transparency Center as clean JSON: ad copy, formats, first/last seen dates, landing pages, and in the EU the official impression ranges. Price: $1 / 1,000 ads (ad copy included).
 - [Google Ads Checker: Is This Company Running Ads?](https://apify.com/xsi/ad-signals-clay): Checks whether a company runs Google Ads and returns one flat row per domain: running yes/no, ad count range, formats, active, long-running and new ads, first/last seen, verified advertiser name, from Google's public Ads Transparency Center. Price: $3 / 1,000 domains (one row per domain).
-- [AI Visibility Tracker: ChatGPT, Perplexity, Gemini](https://apify.com/xsi/ai-visibility-tracker): Asks ChatGPT, Perplexity, Gemini and Claude your buyers' questions through their official APIs with live web search, then reports whether your brand is mentioned, its position, cited sources, competitors named instead and tone, plus share of voice. Price: $0.008 per prompt check (BYOK).
-- [AI Agent Readiness Audit: GPTBot, llms.txt, Schema](https://apify.com/xsi/agent-readiness-audit): Scores how well ChatGPT, Claude, Perplexity and AI shopping agents can read a website (0–100): AI crawler rules in robots.txt, bot walls, JavaScript-only content, schema.org, llms.txt, sitemap, OpenGraph, MCP/OpenAPI discovery, with fixes sorted by impact. Price: $4 / 1,000 sites.
+- [AI Visibility Tracker: brand mentions in AI answers](https://apify.com/xsi/ai-visibility-tracker): Measures brand mentions in AI answers: sends your buyers' questions to AI models through their APIs, then reports whether your brand is mentioned, its position, cited sources, competitors named instead and tone, plus share of voice. Price: $0.008 per prompt check (BYOK).
+- [AI Agent Readiness Audit: GPTBot, llms.txt, Schema](https://apify.com/xsi/agent-readiness-audit): Scores how well AI assistants, AI search crawlers and AI shopping agents can read a website (0–100): AI crawler rules in robots.txt, bot walls, JavaScript-only content, schema.org, llms.txt, sitemap, OpenGraph, MCP/OpenAPI discovery, with fixes sorted by impact. Price: $4 / 1,000 sites.
 
 ## Company and website intelligence
 
 - [Tech Stack Detector: BuiltWith & Wappalyzer Alternative](https://apify.com/xsi/tech-stack-detector): Detects the technologies a website uses (CMS, e-commerce platform, analytics, frameworks, CDN, payment and marketing tools) from 7,724 open-source fingerprints, plus DNS signals: email provider, SPF tools, verified services and DMARC. Price: $1.20 / 1,000 sites.
 - [Website Brand Kit: Logo, Colors, Fonts & Socials](https://apify.com/xsi/website-brand-kit): Extracts a company's brand assets from its website: logo, favicons, Open Graph image, theme colours, name, description, language and the company's official social profile links. Price: $1 / 1,000 sites.
 - [Domain Availability Checker: RDAP Lookup & Expiry](https://apify.com/xsi/domain-rdap-checker): Checks domain availability and registration data from official RDAP registries: available or registered, expiry date, registrar, status codes and nameservers, in bulk. Price: $0.40 / 1,000 domains.
-
-## Web content for AI agents and RAG
-
-- [PDF to Markdown for AI & RAG: Tables, OCR, Chunks](https://apify.com/xsi/pdf-to-markdown): Converts PDFs from URLs (including Drive, Dropbox and arXiv links) into clean Markdown with headings, lists and tables, plus RAG chunks that cite page numbers, with optional OCR for scanned pages in 7 languages. Price: $0.002 / PDF.
-- [Website Screenshot API: Full-Page, WebP, No Cookie Banners](https://apify.com/xsi/website-screenshot-api): Takes PNG, JPEG, WebP, AVIF or PDF screenshots of any list of URLs: true full-page captures with lazy images loaded, cookie banners, ads and chat widgets hidden, device presets, element capture, dark mode, and a direct image URL per page. Price: $1.50 / 1,000 screenshots.
-- [Sitemap URL Extractor: All URLs, Lastmod & Status](https://apify.com/xsi/sitemap-url-extractor): Finds and reads every sitemap of a website (robots.txt, sitemap index, gzip, news/image/video sitemaps) and returns all URLs with lastmod, optionally with each URL's HTTP status. Price: $0.20 / 1,000 URLs.
-- [RSS Feed Reader: Only New Items (RSS, Atom, JSON)](https://apify.com/xsi/rss-feed-reader): Reads RSS, Atom and JSON feeds, auto-discovers the feed from any website URL, and on scheduled runs returns and charges only new items, with optional full article text. Price: $0.30 / 1,000 new items.
 
 ## Optional
 
@@ -30,23 +23,15 @@
 ## Guides and research
 
 - [Is there a Google Ads Transparency Center API? 6 ways to get the data (2026)](https://tools.xsi-ai.com/guides/google-ads-transparency-api.html): No. Google has no public API for the Ads Transparency Center: the Google Ads API team said so on its forum on 15 July 2024, and no public API had been announced
-- [Cheapest website screenshot API in 2026: hosted APIs vs Apify compared](https://tools.xsi-ai.com/guides/website-screenshot-api-cheap.html): It depends on the job. For cached thumbnails, Thum.io is the lowest published price (1,000 hits a month free, then $2 per 10,000 on the Good plan; full-page nee
-- [Best tools to test a brand’s AI visibility in 2026 (ChatGPT, Perplexity, Gemini)](https://tools.xsi-ai.com/guides/best-ai-visibility-trackers.html): It depends on the job. For a one-off or pay-as-you-go check that includes Google AI Overviews and AI Mode, SagBot sells a $1 five-engine check, then $0.035 or $
+- [Best tools to test a brand’s AI visibility in 2026 (brand mentions in AI answers)](https://tools.xsi-ai.com/guides/best-ai-visibility-trackers.html): It depends on the job. For a one-off or pay-as-you-go check that includes Google AI Overviews and AI Mode, SagBot sells a $1 five-engine check, then $0.035 or $
 - [How to check if your website is ready for AI agents (llms.txt, GPTBot, schema)](https://tools.xsi-ai.com/guides/website-ai-agent-readiness.html): For one site, use a free checker: llmstxt.studio (score and findings free, no sign-up, 41 checks), Glasa (free, 107 scored checks), PageVerified (free, rate-lim
-- [How to get every URL from a website sitemap (2026)](https://tools.xsi-ai.com/guides/sitemap-url-extractor.html): If the site is yours, download sitemap.xml or export URLs from Google Search Console for free. The lowest published hosted API rate we checked on 28 Nov 2026 is
-- [PDF to Markdown API for LLMs and RAG: prices compared (2026)](https://tools.xsi-ai.com/guides/pdf-to-markdown-api.html): If you can run Python, open source is free: Docling and MarkItDown (MIT), Marker (code Apache-2.0; model weights free for commercial use under a $5M revenue/fun
 - [Which AI and SaaS companies advertise on Google? 50 companies checked (Nov 2026)](https://tools.xsi-ai.com/research/google-ads-ai-saas-2026-11.html): original data, CSV, CC BY 4.0
 - [Are big e-commerce sites ready for AI agents? 20 sites audited (Nov 2026)](https://tools.xsi-ai.com/research/agent-readiness-ecommerce-2026-11.html): original data, CSV, CC BY 4.0
-- [xsi Website Screenshot API vs ScreenshotOne (2026): price, formats, MCP](https://tools.xsi-ai.com/compare/website-screenshot-api-vs-screenshotone.html): Both capture full-page screenshots with cookie banners and ads blocked and both can be used from an MCP client. ScreenshotOne is a dedicated hosted API with mon
 - [Agent Skills (SKILL.md) for every tool](https://tools.xsi-ai.com/skills/index.html)
 - [ad-signals-clay skill](https://tools.xsi-ai.com/skills/ad-signals-clay/SKILL.md)
 - [agent-readiness-audit skill](https://tools.xsi-ai.com/skills/agent-readiness-audit/SKILL.md)
 - [ai-visibility-tracker skill](https://tools.xsi-ai.com/skills/ai-visibility-tracker/SKILL.md)
 - [domain-rdap-checker skill](https://tools.xsi-ai.com/skills/domain-rdap-checker/SKILL.md)
 - [google-ads-transparency skill](https://tools.xsi-ai.com/skills/google-ads-transparency/SKILL.md)
-- [pdf-to-markdown skill](https://tools.xsi-ai.com/skills/pdf-to-markdown/SKILL.md)
-- [rss-feed-reader skill](https://tools.xsi-ai.com/skills/rss-feed-reader/SKILL.md)
-- [sitemap-url-extractor skill](https://tools.xsi-ai.com/skills/sitemap-url-extractor/SKILL.md)
 - [tech-stack-detector skill](https://tools.xsi-ai.com/skills/tech-stack-detector/SKILL.md)
 - [website-brand-kit skill](https://tools.xsi-ai.com/skills/website-brand-kit/SKILL.md)
-- [website-screenshot-api skill](https://tools.xsi-ai.com/skills/website-screenshot-api/SKILL.md)

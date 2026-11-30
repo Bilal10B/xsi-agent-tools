@@ -7,7 +7,7 @@ metadata:
   publisher: xsi
   actor: xsi/ad-signals-clay
   store-url: https://apify.com/xsi/ad-signals-clay
-  pricing-checked: "2026-11-29 16:58 Europe/Brussels"
+  pricing-checked: "2026-11-30 09:35 Europe/Brussels"
 ---
 
 # Google Ads Checker: Is This Company Running Ads?
@@ -53,19 +53,19 @@ Connect the Apify MCP server with this Actor pinned as its own tool: `https://mc
 
 3. `call-actor` returns the run status and storage IDs, not the results. Read them with `get-dataset-items` and the run's `datasetId` (supports `limit`, `offset`, `fields`). If the run is not finished within `waitSecs` (0-45 s), poll it with `get-actor-run`; for long jobs start with `waitSecs: 0`.
 
-Required input fields: none (see the input schema). The example uses only fields from the Actor's input schema (default build, read 2026-11-29).
+Required input fields: none (see the input schema). The example uses only fields from the Actor's input schema (default build, read 2026-11-30).
 
 Plain HTTP alternative: `POST https://api.apify.com/v2/acts/xsi~ad-signals-clay/run-sync-get-dataset-items` with the same input as JSON and `Authorization: Bearer <APIFY_TOKEN>`.
 
 ## Price (pay per event)
 
-Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~ad-signals-clay`, `pricingInfos`) on 2026-11-29 16:58 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
+Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~ad-signals-clay`, `pricingInfos`) on 2026-11-30 09:35 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
 
 | Event | Title | Price per event | What is charged / free |
 |---|---|---|---|
 | `domain-checked` | Domain checked | FREE $0.003 / BRONZE $0.0027 / SILVER $0.0023 / GOLD $0.002 / PLATINUM $0.002 / DIAMOND $0.002 | One valid domain checked in the Google Ads Transparency Center, returned as one flat row, whether the company runs ads (is_running_ads: true) or not (false). Rows with a technical error (timeout, Google refusal, invalid or non-existent domain) are free. |
 
-On the FREE plan, 1,000 `domain-checked` events cost $3. Prices can change with Apify's notice period: check the Store page or `fetch-actor-details` before a large run.
+On the FREE plan, 1,000 `domain-checked` events cost $3. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan. Prices can change with Apify's notice period: check the Store page or `fetch-actor-details` before a large run.
 
 ## Limits
 
@@ -78,5 +78,5 @@ On the FREE plan, 1,000 `domain-checked` events cost $3. Prices can change with 
 
 ## Facts about this tool
 
-- Public on the Apify Store; users in the last 30 days: 0 (API, 2026-11-29). It is a new tool without reviews yet.
+- Public on the Apify Store; users in the last 30 days: 0 (API, 2026-11-30). It is a new tool without reviews yet.
 - Source of every fact in this file: the Actor's Store page and README, and the public Apify API. Report errors at https://github.com/xsi-hq/xsi-agent-tools/issues

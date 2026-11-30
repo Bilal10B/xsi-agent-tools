@@ -7,7 +7,7 @@ metadata:
   publisher: xsi
   actor: xsi/google-ads-transparency
   store-url: https://apify.com/xsi/google-ads-transparency
-  pricing-checked: "2026-11-29 16:58 Europe/Brussels"
+  pricing-checked: "2026-11-30 09:35 Europe/Brussels"
 ---
 
 # Google Ads Transparency Center Scraper & API + MCP
@@ -54,7 +54,7 @@ Connect the Apify MCP server with this Actor pinned as its own tool: `https://mc
 
 3. `call-actor` returns the run status and storage IDs, not the results. Read them with `get-dataset-items` and the run's `datasetId` (supports `limit`, `offset`, `fields`). If the run is not finished within `waitSecs` (0-45 s), poll it with `get-actor-run`; for long jobs start with `waitSecs: 0`.
 
-Required input fields: none (see the input schema). The example uses only fields from the Actor's input schema (default build, read 2026-11-29).
+Required input fields: none (see the input schema). The example uses only fields from the Actor's input schema (default build, read 2026-11-30).
 
 Plain HTTP alternative: `POST https://api.apify.com/v2/acts/xsi~google-ads-transparency/run-sync-get-dataset-items` with the same input as JSON and `Authorization: Bearer <APIFY_TOKEN>`.
 
@@ -62,7 +62,7 @@ This Actor also runs its own MCP server (Standby). With the Apify MCP server, `f
 
 ## Price (pay per event)
 
-Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~google-ads-transparency`, `pricingInfos`) on 2026-11-29 16:58 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
+Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~google-ads-transparency`, `pricingInfos`) on 2026-11-30 09:35 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
 
 | Event | Title | Price per event | What is charged / free |
 |---|---|---|---|
@@ -75,7 +75,7 @@ Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~google-ads-tr
 | `monitor-check` | Monitored target checked | $0.001 on every plan | One advertiser/website checked for new ads in one country (monitor mode), including the baseline run. A check that fails is not billed. |
 | `mcp-tool-call` | MCP tool call | $0.003 on every plan | One successful MCP tool call (ads returned are billed as 'ad', details as 'ad-detail'); empty answers are free. |
 
-On the FREE plan, 1,000 `ad` events cost $1. Prices can change with Apify's notice period: check the Store page or `fetch-actor-details` before a large run.
+On the FREE plan, 1,000 `ad` events cost $1. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan. Prices can change with Apify's notice period: check the Store page or `fetch-actor-details` before a large run.
 
 ## Limits
 
@@ -86,5 +86,5 @@ On the FREE plan, 1,000 `ad` events cost $1. Prices can change with Apify's noti
 
 ## Facts about this tool
 
-- Public on the Apify Store; users in the last 30 days: 1 (API, 2026-11-29). It is a new tool without reviews yet.
+- Public on the Apify Store; users in the last 30 days: 1 (API, 2026-11-30). It is a new tool without reviews yet.
 - Source of every fact in this file: the Actor's Store page and README, and the public Apify API. Report errors at https://github.com/xsi-hq/xsi-agent-tools/issues

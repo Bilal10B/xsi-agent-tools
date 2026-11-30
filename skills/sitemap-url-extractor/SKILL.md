@@ -7,7 +7,7 @@ metadata:
   publisher: xsi
   actor: xsi/sitemap-url-extractor
   store-url: https://apify.com/xsi/sitemap-url-extractor
-  pricing-checked: "2026-11-29 16:58 Europe/Brussels"
+  pricing-checked: "2026-11-30 09:35 Europe/Brussels"
 ---
 
 # Sitemap URL Extractor: All URLs, Lastmod & Status
@@ -54,20 +54,20 @@ Connect the Apify MCP server with this Actor pinned as its own tool: `https://mc
 
 3. `call-actor` returns the run status and storage IDs, not the results. Read them with `get-dataset-items` and the run's `datasetId` (supports `limit`, `offset`, `fields`). If the run is not finished within `waitSecs` (0-45 s), poll it with `get-actor-run`; for long jobs start with `waitSecs: 0`.
 
-Required input fields: `urls`. The example uses only fields from the Actor's input schema (default build, read 2026-11-29).
+Required input fields: `urls`. The example uses only fields from the Actor's input schema (default build, read 2026-11-30).
 
 Plain HTTP alternative: `POST https://api.apify.com/v2/acts/xsi~sitemap-url-extractor/run-sync-get-dataset-items` with the same input as JSON and `Authorization: Bearer <APIFY_TOKEN>`.
 
 ## Price (pay per event)
 
-Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~sitemap-url-extractor`, `pricingInfos`) on 2026-11-29 16:58 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
+Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~sitemap-url-extractor`, `pricingInfos`) on 2026-11-30 09:35 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
 
 | Event | Title | Price per event | What is charged / free |
 |---|---|---|---|
 | `url` | URL returned | FREE $0.0002 / BRONZE $0.00015 / SILVER $0.0001 / GOLD $0.00008 / PLATINUM $0.00008 / DIAMOND $0.00008 | One unique page URL returned from the sitemaps (with lastmod, hreflang, images, news data when present). Sites without a readable sitemap, unreachable sites, invalid input, duplicates and URLs removed by your filters are free. |
 | `url-checked` | URL returned + status checked | FREE $0.0005 / BRONZE $0.0003 / SILVER $0.0002 / GOLD $0.0001 / PLATINUM $0.0001 / DIAMOND $0.0001 | Replaces "URL returned" when "Check status" is on: the URL plus its live HTTP status, redirect target, X-Robots-Tag and indexable flag (HEAD, with GET fallback when HEAD is refused). Never charged together with "URL returned". |
 
-On the FREE plan, 1,000 `url` events cost $0.2. Prices can change with Apify's notice period: check the Store page or `fetch-actor-details` before a large run.
+On the FREE plan, 1,000 `url` events cost $0.2. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan. Prices can change with Apify's notice period: check the Store page or `fetch-actor-details` before a large run.
 
 ## Limits
 
@@ -77,5 +77,5 @@ On the FREE plan, 1,000 `url` events cost $0.2. Prices can change with Apify's n
 
 ## Facts about this tool
 
-- Public on the Apify Store; users in the last 30 days: 0 (API, 2026-11-29). It is a new tool without reviews yet.
+- Public on the Apify Store; users in the last 30 days: 0 (API, 2026-11-30). It is a new tool without reviews yet.
 - Source of every fact in this file: the Actor's Store page and README, and the public Apify API. Report errors at https://github.com/xsi-hq/xsi-agent-tools/issues

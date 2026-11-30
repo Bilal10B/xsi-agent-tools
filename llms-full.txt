@@ -1,6 +1,6 @@
 # xsi Agent Tools: full descriptions
 
-Updated 2026-11-30. All tools: Apify Actors by xsi. Call via MCP (`https://mcp.apify.com?tools=xsi/<name>`), the Apify API (`POST https://api.apify.com/v2/acts/xsi~<name>/run-sync-get-dataset-items`), Zapier, Make, n8n or LangChain. No start fee; errors are free.
+Updated 2026-11-30. All tools: Apify Actors by xsi. Call via MCP (`https://mcp.apify.com?tools=xsi/<name>`), the Apify API (`POST https://api.apify.com/v2/acts/xsi~<name>/run-sync-get-dataset-items`), Zapier, Make, n8n or LangChain. No start fee; errors are free. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
 
 ## Google Ads Transparency Center Scraper & API + MCP
 
@@ -59,32 +59,32 @@ Alternatives (public Apify Store data, 26 Nov 2026): Per-ad Ads Transparency scr
 
 Keywords: does a company run google ads, google ads checker, clay enrichment, technographic signals, ad intelligence for sales, lead qualification
 
-## AI Visibility Tracker: ChatGPT, Perplexity, Gemini
+## AI Visibility Tracker: brand mentions in AI answers
 
 - Tool name: `xsi/ai-visibility-tracker`
 - Store page: https://apify.com/xsi/ai-visibility-tracker
 - MCP: `https://mcp.apify.com?tools=xsi/ai-visibility-tracker`
 - Price: $0.008 per prompt check (BYOK)
 
-What it does: Asks ChatGPT, Perplexity, Gemini and Claude your buyers' questions through their official APIs with live web search, then reports whether your brand is mentioned, its position, cited sources, competitors named instead and tone, plus share of voice.
+What it does: Measures brand mentions in AI answers: sends your buyers' questions to AI models through their APIs, then reports whether your brand is mentioned, its position, cited sources, competitors named instead and tone, plus share of voice.
 
-Who it's for: Marketing, SEO/GEO and brand teams and agencies measuring visibility in AI answers. Bring your own API keys (BYOK).
+Who it's for: Marketing, SEO/GEO and brand teams and agencies measuring visibility in AI answers. Model access with your own API keys (BYOK) or through the Apify OpenRouter gateway (model usage billed separately).
 
-Q: How do I know if ChatGPT recommends my brand?
+Q: How do I know if AI answers recommend my brand?
 A: List your brand, competitors and the prompts buyers ask. Each prompt is sent to each engine and the row says if and where your brand appears and which sources were cited.
 
-Q: How do I track my brand in Perplexity, Gemini and Claude?
-A: Add the API keys for the engines you want. All engines run in the same job and the summary row gives share of voice and mention rate per engine.
+Q: Which AI engines does it cover?
+A: The engines and access modes are listed in the input schema on the Apify Store page. Engines selected in one job run together and the summary row gives share of voice and mention rate per engine. API answers are not identical to the consumer apps.
 
 Q: What is GEO / AEO and how do I measure it?
 A: Generative-engine optimisation means being cited and recommended in AI answers. This Actor measures it with mention rate (with a 95% confidence interval), average position and citation share over repeated samples.
 
 Q: How much does AI visibility tracking cost?
-A: $0.008 per prompt check plus your own model API cost. Checks with invalid keys or engine errors are free.
+A: $0.008 per prompt check plus model usage, billed separately. Checks with invalid keys or engine errors are free.
 
-Alternatives (public Apify Store data, 26 Nov 2026): hyperbach/ai-search-answers $0.026–$0.13 per API answer; zaiq/ai-answer-tracker $0.06 per answer analysed; doesaiknow/ai-brand-visibility-tracker $0.30 per query
+Alternatives (public Apify Store data, 26 Nov 2026): hyperbach/ai-search-answers $0.026–$0.13 per API answer; zaiq/ai-answer-tracker $0.06 per answer analysed; doesaiknow/ai-brand-visibility-tracker-chatgpt-perplexity-gemini $0.30 per query
 
-Keywords: ai visibility tracker, chatgpt brand mentions, generative engine optimization, GEO, AEO, llm rank tracking, perplexity seo, share of voice in AI
+Keywords: ai visibility tracker, brand mentions in AI answers, generative engine optimization, GEO, AEO, llm rank tracking, share of voice in AI
 
 ## AI Agent Readiness Audit: GPTBot, llms.txt, Schema
 
@@ -93,11 +93,11 @@ Keywords: ai visibility tracker, chatgpt brand mentions, generative engine optim
 - MCP: `https://mcp.apify.com?tools=xsi/agent-readiness-audit`
 - Price: $4 / 1,000 sites
 
-What it does: Scores how well ChatGPT, Claude, Perplexity and AI shopping agents can read a website (0–100): AI crawler rules in robots.txt, bot walls, JavaScript-only content, schema.org, llms.txt, sitemap, OpenGraph, MCP/OpenAPI discovery, with fixes sorted by impact.
+What it does: Scores how well AI assistants, AI search crawlers and AI shopping agents can read a website (0–100): AI crawler rules in robots.txt, bot walls, JavaScript-only content, schema.org, llms.txt, sitemap, OpenGraph, MCP/OpenAPI discovery, with fixes sorted by impact.
 
 Who it's for: SEO and GEO consultants, e-commerce and web teams, and agencies auditing client sites for AI search.
 
-Q: How do I check if GPTBot or ClaudeBot can crawl my site?
+Q: How do I check if GPTBot and other AI crawlers can crawl my site?
 A: Enter the URL. The audit reads robots.txt rules for the main AI crawlers and fetches the page as an agent and as a browser to detect bot walls.
 
 Q: Do I need an llms.txt file?
@@ -160,7 +160,7 @@ A: Yes, this returns logo and favicon URLs for any domain, $1 per 1,000 sites on
 Q: How much does brand extraction cost?
 A: $0.001 per site, no start fee. Sites that cannot be fetched are free.
 
-Alternatives (public Apify Store data, 26 Nov 2026): eiv/website-brand-extractor $2 / 1,000; gazidev/website-brand-extractor $1.50 / 1,000
+Alternatives (public Apify Store data, 26 Nov 2026): eiv/website-brand-extractor-pay-per-event $2 / 1,000; gazidev/website-brand-extractor $1.50 / 1,000
 
 Keywords: company logo api, favicon extractor, brand kit from url, clearbit logo alternative, brand colors from website, og image
 
@@ -190,108 +190,3 @@ A: $0.0004 per domain, no start fee. Errors are free.
 Alternatives (public Apify Store data, 26 Nov 2026): automation-lab/domain-availability-checker $2.30 / 1,000 domains; bridgeworks/domain-checker Free Actor, you pay compute
 
 Keywords: domain availability checker, bulk domain check, rdap lookup, whois alternative, domain expiry date, registrar lookup
-
-## PDF to Markdown for AI & RAG: Tables, OCR, Chunks
-
-- Tool name: `xsi/pdf-to-markdown`
-- Store page: https://apify.com/xsi/pdf-to-markdown
-- MCP: `https://mcp.apify.com?tools=xsi/pdf-to-markdown`
-- Price: $0.002 / PDF
-
-What it does: Converts PDFs from URLs (including Drive, Dropbox and arXiv links) into clean Markdown with headings, lists and tables, plus RAG chunks that cite page numbers, with optional OCR for scanned pages in 7 languages.
-
-Who it's for: AI engineers building RAG and document agents, analysts and researchers who need PDF text in a usable format.
-
-Q: How do I convert a PDF to Markdown for an LLM?
-A: Give PDF URLs. Each document returns Markdown and heading-aware chunks with page references.
-
-Q: How do I extract tables from a PDF?
-A: Tables are rebuilt as Markdown tables, including rows with empty cells and two-column layouts.
-
-Q: Can it read scanned PDFs?
-A: Yes, turn on OCR; it is billed per OCR page ($0.005).
-
-Q: How much does PDF to Markdown conversion cost?
-A: $0.002 per PDF (first 100 pages included), $0.002 per extra 100 pages. No start fee; failed downloads are free.
-
-Alternatives (public Apify Store data, 26 Nov 2026): memo23/pdf-text-extractor $0.005 / PDF, OCR $0.015 / page; gochujang/pdf-text-extractor $0.005 / PDF + $0.001 / page
-
-Keywords: pdf to markdown, pdf to text api, pdf for rag, extract tables from pdf, pdf ocr api, document parsing for llm
-
-## Website Screenshot API: Full-Page, WebP, No Cookie Banners
-
-- Tool name: `xsi/website-screenshot-api`
-- Store page: https://apify.com/xsi/website-screenshot-api
-- MCP: `https://mcp.apify.com?tools=xsi/website-screenshot-api`
-- Price: $1.50 / 1,000 screenshots
-
-What it does: Takes PNG, JPEG, WebP, AVIF or PDF screenshots of any list of URLs: true full-page captures with lazy images loaded, cookie banners, ads and chat widgets hidden, device presets, element capture, dark mode, and a direct image URL per page.
-
-Who it's for: Developers, QA and monitoring teams, SEO reports, archiving, and AI agents with vision that need to see a page.
-
-Q: How do I take full-page screenshots of many URLs at once?
-A: Paste the URL list. Each page is scrolled to load lazy images, then captured; you get one row with a direct image link per URL.
-
-Q: How do I screenshot a website without the cookie banner?
-A: Cookie and consent banners are hidden by default (EasyList Cookie List, 66 built-in consent-platform selectors and a heuristic for late overlays; nothing is clicked), as are chat bubbles.
-
-Q: Can I save a web page as PDF via API?
-A: Yes, set the output to PDF and choose paper format and orientation.
-
-Q: How much does a screenshot API cost?
-A: $1.50 per 1,000 screenshots (down to $0.90 on higher Apify plans), no start fee. Failed and blocked pages are free.
-
-Alternatives (public Apify Store data, 26 Nov 2026): apify/screenshot-url Free Actor, you pay compute (one review reports ~$0.04 per screenshot); cheapapi/website-screenshot-api $0.89 / 1,000; moonweil/url-screenshot-api $4 / 1,000; i-scraper/website-screenshot $6 / 1,000
-
-Keywords: website screenshot api, full page screenshot, bulk screenshots, url to image, html to pdf api, screenshot without cookie banner, screenshot mcp
-
-## Sitemap URL Extractor: All URLs, Lastmod & Status
-
-- Tool name: `xsi/sitemap-url-extractor`
-- Store page: https://apify.com/xsi/sitemap-url-extractor
-- MCP: `https://mcp.apify.com?tools=xsi/sitemap-url-extractor`
-- Price: $0.20 / 1,000 URLs
-
-What it does: Finds and reads every sitemap of a website (robots.txt, sitemap index, gzip, news/image/video sitemaps) and returns all URLs with lastmod, optionally with each URL's HTTP status.
-
-Who it's for: SEO specialists, migration projects, crawler and RAG pipelines that need a site's full URL list fast.
-
-Q: How do I get all URLs of a website?
-A: Enter the domain. The Actor discovers sitemaps from robots.txt and common paths and returns every URL with its lastmod date.
-
-Q: How do I find a website's sitemap?
-A: It checks robots.txt `Sitemap:` lines, /sitemap.xml, /sitemap_index.xml and other usual paths, and follows nested sitemap indexes.
-
-Q: How do I check which sitemap URLs are broken?
-A: Turn on HTTP status checking; each URL gets its status code.
-
-Q: How much does sitemap extraction cost?
-A: $0.20 per 1,000 URLs, or $0.50 per 1,000 with status checks. No start fee; invalid domains are free.
-
-Alternatives (public Apify Store data, 26 Nov 2026): apify/sitemap-extractor $0.50 / 1,000 results; maged120/get-urls-pro $13 / 1,000; onescales/sitemap-url-extractor $30 / 1,000
-
-Keywords: sitemap extractor, get all urls of a website, sitemap to csv, sitemap parser api, url list for crawling, seo url audit
-
-## RSS Feed Reader: Only New Items (RSS, Atom, JSON)
-
-- Tool name: `xsi/rss-feed-reader`
-- Store page: https://apify.com/xsi/rss-feed-reader
-- MCP: `https://mcp.apify.com?tools=xsi/rss-feed-reader`
-- Price: $0.30 / 1,000 new items
-
-What it does: Reads RSS, Atom and JSON feeds, auto-discovers the feed from any website URL, and on scheduled runs returns and charges only new items, with optional full article text.
-
-Who it's for: News monitoring, content teams, AI agents and newsletters that need fresh articles from many sources.
-
-Q: How do I find the RSS feed of a website?
-A: Give the site URL; the Actor checks `<link rel=alternate>` tags, common feed paths and news sitemaps.
-
-Q: How do I monitor many RSS feeds and get only new articles?
-A: Schedule the Actor; it keeps state between runs and returns only items it has not seen.
-
-Q: How much does RSS monitoring cost?
-A: $0.30 per 1,000 new items, no start fee. Broken feeds are free.
-
-Alternatives (public Apify Store data, 26 Nov 2026): automation-lab/rss-feed-reader $1.15 / 1,000 items; santamaria-automations/rss-feed-reader $2 / 1,000 results
-
-Keywords: rss feed reader api, rss to json, feed monitor, find rss feed of website, news monitoring, atom feed parser

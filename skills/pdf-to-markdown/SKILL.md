@@ -7,7 +7,7 @@ metadata:
   publisher: xsi
   actor: xsi/pdf-to-markdown
   store-url: https://apify.com/xsi/pdf-to-markdown
-  pricing-checked: "2026-11-29 17:16 Europe/Brussels"
+  pricing-checked: "2026-11-30 09:35 Europe/Brussels"
 ---
 
 # PDF to Markdown for AI & RAG: Tables, OCR, Chunks
@@ -51,13 +51,13 @@ Connect the Apify MCP server with this Actor pinned as its own tool: `https://mc
 
 3. `call-actor` returns the run status and storage IDs, not the results. Read them with `get-dataset-items` and the run's `datasetId` (supports `limit`, `offset`, `fields`). If the run is not finished within `waitSecs` (0-45 s), poll it with `get-actor-run`; for long jobs start with `waitSecs: 0`.
 
-Required input fields: `urls`. The example uses only fields from the Actor's input schema (default build, read 2026-11-29).
+Required input fields: `urls`. The example uses only fields from the Actor's input schema (default build, read 2026-11-30).
 
 Plain HTTP alternative: `POST https://api.apify.com/v2/acts/xsi~pdf-to-markdown/run-sync-get-dataset-items` with the same input as JSON and `Authorization: Bearer <APIFY_TOKEN>`.
 
 ## Price (pay per event)
 
-Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~pdf-to-markdown`, `pricingInfos`) on 2026-11-29 17:16 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
+Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~pdf-to-markdown`, `pricingInfos`) on 2026-11-30 09:35 Europe/Brussels. Pricing model `PAY_PER_EVENT`, in effect since 2026-11-26. Prices are per event, in USD, by Apify plan (FREE, BRONZE, SILVER, GOLD, PLATINUM, DIAMOND). There is no start event. Minimum value for `maxTotalChargeUsd`: $0.01.
 
 | Event | Title | Price per event | What is charged / free |
 |---|---|---|---|
@@ -65,7 +65,7 @@ Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~pdf-to-markdo
 | `pages-100` | Extra 100 pages | FREE $0.002 / BRONZE $0.002 / SILVER $0.002 / GOLD $0.002 / PLATINUM $0.002 / DIAMOND $0.002 | Only for long documents: each started block of 100 pages beyond the first 100 (a 250-page PDF = 2 blocks). Pages you exclude with "pages" or "maxPagesPerPdf" are not counted. |
 | `ocr-page` | Scanned page read (OCR) | FREE $0.005 / BRONZE $0.0045 / SILVER $0.004 / GOLD $0.0035 / PLATINUM $0.0035 / DIAMOND $0.0035 | One image-only (scanned) page read with OCR and returned as text. Pages with a normal text layer are never OCRed nor charged; pages where OCR finds no text are free. |
 
-On the FREE plan, 1,000 `pdf-converted` events cost $2. Prices can change with Apify's notice period: check the Store page or `fetch-actor-details` before a large run.
+On the FREE plan, 1,000 `pdf-converted` events cost $2. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan. Prices can change with Apify's notice period: check the Store page or `fetch-actor-details` before a large run.
 
 ## Limits
 
@@ -75,5 +75,5 @@ On the FREE plan, 1,000 `pdf-converted` events cost $2. Prices can change with A
 
 ## Facts about this tool
 
-- Public on the Apify Store; users in the last 30 days: 0 (API, 2026-11-29). It is a new tool without reviews yet.
+- Public on the Apify Store; users in the last 30 days: 0 (API, 2026-11-30). It is a new tool without reviews yet.
 - Source of every fact in this file: the Actor's Store page and README, and the public Apify API. Report errors at https://github.com/xsi-hq/xsi-agent-tools/issues
