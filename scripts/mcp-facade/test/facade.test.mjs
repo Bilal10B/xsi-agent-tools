@@ -1,0 +1,112 @@
+// Offline tests of the façade (no Apify, no network beyond 127.0.0.1). Mock upstreams count every request they receive.
+import http from 'node:http';
+import assert from 'node:assert/strict';
+import { performance } from 'node:perf_hooks';
+import fs from 'node:fs';
+import { serve } from '../src/node-server.mjs';
+
+const TOKEN = `apify_api_${'T3stT0ken'.repeat(4)}`;
+const results = []; const t = async (name, fn) => { try { await fn(); results.push([name, 'PASS']); console.log(`PASS  ${name}`); } catch (e) { results.push([name, 'FAIL', e.message]); console.log(`FAIL  ${name}\n      ${e.message.slice(0, 600)}`); } };
+function mockUpstream({ needSession }) {
+    const seen = [];
+    const server = http.createServer((req, res) => { let b = ''; req.on('data', (c) => (b += c)); req.on('end', () => {
+        seen.push({ method: req.method, url: req.url, auth: req.headers.authorization, session: req.headers['mcp-session-id'], body: b });
+        if (req.headers.authorization !== `Bearer ${TOKEN}`) { res.writeHead(401, { 'content-type': 'application/json' }); return res.end('{"error":"invalid_token"}'); }
+        if (req.method === 'DELETE') { res.writeHead(204); return res.end(); }
+        const m = JSON.parse(b);
+        if (m.method === 'initialize') { res.writeHead(200, { 'content-type': 'application/json', ...(needSession ? { 'mcp-session-id': 'S1' } : {}) }); return res.end(JSON.stringify({ jsonrpc: '2.0', id: m.id, result: { protocolVersion: '2025-06-18', capabilities: {}, serverInfo: { name: 'up', version: '1' } } })); }
+        if (m.method.startsWith('notifications/')) { res.writeHead(202); return res.end(); }
+        if (needSession && req.headers['mcp-session-id'] !== 'S1') { res.writeHead(400); return res.end('{"error":"no session"}'); }
+        if (needSession) { res.writeHead(200, { 'content-type': 'text/event-stream' }); return res.end(`event: message\ndata: ${JSON.stringify({ jsonrpc: '2.0', id: m.id, result: { content: [{ type: 'text', text: `ok ${m.params.name}` }] } })}\n\n`); }
+        res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ jsonrpc: '2.0', id: m.id, result: { content: [{ type: 'text', text: `ok ${m.params.name}` }], structuredContent: { args: m.params.arguments } } }));
+    }); });
+    return new Promise((r) => server.listen(0, '127.0.0.1', () => r({ server, seen, url: `http://127.0.0.1:${server.address().port}/mcp` })));
+}
+const gatcUp = await mockUpstream({ needSession: false }); const apifyUp = await mockUpstream({ needSession: true });
+const logs = []; const origLog = console.log; console.log = (...a) => { const s = a.join(' '); if (s.startsWith('{"path"')) logs.push(s); else origLog(...a); };
+const { server, port } = await serve({ env: { GATC_UPSTREAM: gatcUp.url, APIFY_MCP_UPSTREAM: apifyUp.url.replace('/mcp', '/') } });
+const base = `http://127.0.0.1:${port}`;
+const post = async (path, body, auth) => { const t0 = performance.now(); const r = await fetch(base + path, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', ...(auth ? { authorization: auth } : {}) }, body: typeof body === 'string' ? body : JSON.stringify(body) }); const txt = await r.text(); return { status: r.status, ms: performance.now() - t0, txt, json: txt ? JSON.parse(txt) : null, headers: r.headers }; };
+const INIT = { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'mcptry-like', version: '1' } } };
+const upstreamCount = () => gatcUp.seen.length + apifyUp.seen.length;
+const median = (a) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor((s.length - 1) / 2)]; };
+const p90 = (a) => { const s = [...a].sort((x, y) => x - y); return s[Math.ceil(0.9 * s.length) - 1]; };
+const bench = {};
+
+for (const path of ['/gatc/mcp', '/agent-tools/mcp']) {
+    await t(`${path} F1: 10x initialize, 10x tools/list (alone, no session), 10x ping — no token, all HTTP 200, 0 upstream request`, async () => {
+        const before = upstreamCount(); const ms = { initialize: [], 'tools/list': [], ping: [] };
+        for (let i = 0; i < 10; i++) {
+            const a = await post(path, { ...INIT, id: i }); assert.equal(a.status, 200); assert.equal(a.json.result.protocolVersion, '2025-06-18'); ms.initialize.push(a.ms);
+            const b = await post(path, { jsonrpc: '2.0', id: 100 + i, method: 'tools/list' }); assert.equal(b.status, 200); assert.ok(b.json.result.tools.length >= 4); ms['tools/list'].push(b.ms);
+            const c = await post(path, { jsonrpc: '2.0', id: 200 + i, method: 'ping' }); assert.equal(c.status, 200); assert.deepEqual(c.json.result, {}); ms.ping.push(c.ms);
+        }
+        assert.equal(upstreamCount(), before, 'anonymous handshake must never reach Apify');
+        bench[path] = Object.fromEntries(Object.entries(ms).map(([k, v]) => [k, { n: v.length, http200: v.length, median_ms: +median(v).toFixed(2), p90_ms: +p90(v).toFixed(2), max_ms: +Math.max(...v).toFixed(2) }]));
+        for (const v of Object.values(bench[path])) assert.ok(v.median_ms < 250 && v.max_ms < 1000);
+    });
+    await t(`${path} F2: every tool has name, real description, every argument described, annotations (title, readOnly, destructive, idempotent, openWorld); no secret`, async () => {
+        const { tools } = (await post(path, { jsonrpc: '2.0', id: 1, method: 'tools/list' })).json.result;
+        for (const tl of tools) {
+            assert.match(tl.name, /^[A-Za-z0-9_-]{1,64}$/); assert.ok(tl.description.length >= 150, tl.name);
+            for (const [k, v] of Object.entries(tl.inputSchema.properties)) assert.ok(v.description?.trim().length >= 10, `${tl.name}.${k}`);
+            for (const k of ['title', 'readOnlyHint', 'destructiveHint', 'idempotentHint', 'openWorldHint']) assert.ok(k in tl.annotations, `${tl.name} ${k}`);
+            const s = JSON.stringify(tl); assert.ok(!/apify_api_|apify_proxy_|Bearer [A-Za-z0-9]|token=|password/i.test(s), `${tl.name} secret-like text`);
+            assert.ok(!/perplexity|gemini|claude/i.test(s), `${tl.name} claim guard`);
+            assert.ok(tl.description.length < 4000);
+        }
+        const described = tools.filter((x) => x.description.length >= 20).length / tools.length; const args = tools.filter((x) => Object.values(x.inputSchema.properties).every((p) => p.description)).length / tools.length;
+        assert.equal(5 + 4 * described + 4 * args + 2, 15, 'mcptry Tool quality emulation');
+    });
+    await t(`${path} F3: tools/call without token -> HTTP 401 + WWW-Authenticate, JSON-RPC -32001, 0 upstream request`, async () => {
+        const before = upstreamCount(); const name = path === '/gatc/mcp' ? 'list_ads' : 'xsi--ad-signals-clay';
+        for (const auth of [undefined, 'Bearer ', 'Bearer not-an-apify-token', 'Basic abc', `Bearer ${TOKEN} extra`]) {
+            const r = await post(path, { jsonrpc: '2.0', id: 7, method: 'tools/call', params: { name, arguments: { query: 'nike.com' } } }, auth);
+            assert.equal(r.status, 401, `${auth}`); assert.equal(r.json.error.code, -32001); assert.ok(r.headers.get('www-authenticate'));
+        }
+        assert.equal(upstreamCount(), before);
+    });
+    await t(`${path} errors: parse -32700, invalid request -32600, unknown method -32601, unknown tool / bad params -32602, GET 405, no stack`, async () => {
+        let r = await post(path, '{oops'); assert.equal(r.json.error.code, -32700); assert.equal(r.status, 400);
+        r = await post(path, { foo: 1 }); assert.equal(r.json.error.code, -32600);
+        r = await post(path, { jsonrpc: '2.0', id: 1, method: 'sampling/x' }); assert.equal(r.json.error.code, -32601);
+        r = await post(path, { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'rm_rf' } }, `Bearer ${TOKEN}`); assert.equal(r.json.error.code, -32602);
+        r = await post(path, { jsonrpc: '2.0', id: 1, method: 'tools/call', params: {} }); assert.equal(r.json.error.code, -32602);
+        r = await post(path, { jsonrpc: '2.0', method: 'notifications/initialized' }); assert.equal(r.status, 202);
+        const g = await fetch(base + path); assert.equal(g.status, 405);
+        r = await post(path, 'x'.repeat(1_100_000)); assert.equal(r.status, 413);
+        for (const x of [r]) assert.ok(!/\s+at\s|node_modules|\/workspace/.test(x.txt));
+    });
+}
+await t('with a well-formed token: GATC tools/call forwarded once to the Standby /mcp with the original tool name; id preserved', async () => {
+    const before = gatcUp.seen.length;
+    const r = await post('/gatc/mcp', { jsonrpc: '2.0', id: 'abc', method: 'tools/call', params: { name: 'list_ads', arguments: { query: 'nike.com' } } }, `Bearer ${TOKEN}`);
+    assert.equal(r.status, 200); assert.equal(r.json.id, 'abc'); assert.match(r.json.result.content[0].text, /ok list_ads/); assert.equal(gatcUp.seen.length - before, 1);
+});
+await t('agent-tools: xsi--google-ads-transparency--list_ads routed to GATC as list_ads; xsi--ad-signals-clay via mcp.apify.com session (initialize, initialized, call, delete)', async () => {
+    let r = await post('/agent-tools/mcp', { jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'xsi--google-ads-transparency--list_ads', arguments: { query: 'nike.com' } } }, `Bearer ${TOKEN}`);
+    assert.match(r.json.result.content[0].text, /ok list_ads$/);
+    const before = apifyUp.seen.length;
+    r = await post('/agent-tools/mcp', { jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'xsi--ad-signals-clay', arguments: { domains: ['nike.com'] } } }, `Bearer ${TOKEN}`);
+    assert.equal(r.status, 200, r.txt); assert.equal(r.json.id, 4); assert.match(r.json.result.content[0].text, /ok xsi--ad-signals-clay/);
+    await new Promise((x) => setTimeout(x, 50));
+    const s = apifyUp.seen.slice(before); assert.ok(s[0].url.includes('tools=xsi%2Fad-signals-clay')); assert.deepEqual(s.map((x) => x.method), ['POST', 'POST', 'POST', 'DELETE']);
+});
+await t('upstream rejects the token -> 401 to the client, token never echoed', async () => {
+    const bad = `apify_api_${'Wr0ng'.repeat(6)}`;
+    const r = await post('/gatc/mcp', { jsonrpc: '2.0', id: 9, method: 'tools/call', params: { name: 'list_ads', arguments: { query: 'nike.com' } } }, `Bearer ${bad}`);
+    assert.equal(r.status, 401); assert.ok(!r.txt.includes(bad));
+});
+await t('upstream down -> 502 JSON-RPC -32603, clear message', async () => {
+    const { server: s2, port: p2 } = await serve({ env: { GATC_UPSTREAM: 'http://127.0.0.1:9/mcp', LOG: '0' } });
+    const r = await fetch(`http://127.0.0.1:${p2}/gatc/mcp`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${TOKEN}` }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'list_ads', arguments: { query: 'x.com' } } }) });
+    assert.equal(r.status, 502); assert.equal((await r.json()).error.code, -32603); s2.close();
+});
+await t('logs: one line per request, never the token or Authorization header', async () => {
+    assert.ok(logs.length > 50); for (const l of logs) assert.ok(!l.includes(TOKEN) && !/authorization|Bearer/i.test(l), l);
+});
+console.log = origLog;
+server.close(); gatcUp.server.close(); apifyUp.server.close();
+fs.writeFileSync(new URL('./last-bench.json', import.meta.url), JSON.stringify({ at: new Date().toString(), node: process.version, protocol: 'METHOD.md step 5 equivalent, local: 10x initialize + 10x tools/list + 10x ping, no Authorization header, 127.0.0.1', bench }, null, 1));
+const failed = results.filter((r) => r[1] === 'FAIL'); console.log(`\n${results.length - failed.length}/${results.length} facade tests passed`); console.log(JSON.stringify(bench));
+process.exit(failed.length ? 1 : 0);

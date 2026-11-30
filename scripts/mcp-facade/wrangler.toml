@@ -1,0 +1,6 @@
+# Cloudflare Workers (free plan) — NOT deployed. No account_id / route committed on purpose: CTO + Bilal decide hosting (VGX-18c F6).
+name = "xsi-mcp-facade"
+main = "src/worker.mjs"
+compatibility_date = "2026-11-30"
+[vars]
+LOG = "1"

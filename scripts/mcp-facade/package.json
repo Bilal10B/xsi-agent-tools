@@ -1,0 +1,10 @@
+{
+  "name": "xsi-mcp-facade",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Public MCP façade: static initialize/tools/list/ping (no token, no Apify call), authenticated tools/call forwarded to the existing remotes.",
+  "scripts": { "test": "node test/facade.test.mjs", "build:catalogs": "node tools/build-catalogs.mjs", "start": "node src/node-server.mjs" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

@@ -3,7 +3,7 @@
   "name": "io.github.xsi-hq/xsi-agent-tools",
   "title": "xsi Agent Tools: Google Ads, Clay ad signals, ChatGPT visibility",
   "description": "Google Ads Transparency data, ad signals for Clay, ChatGPT brand mentions, agent-readiness audits.",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "websiteUrl": "https://tools.xsi-ai.com/",
   "repository": {
     "url": "https://github.com/xsi-hq/xsi-agent-tools",
@@ -19,6 +19,18 @@
     }
   ],
   "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.xsi-ai.com/agent-tools/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional for initialize and tools/list (free, static catalog, no Apify call). Required for tools/call: 'Bearer ' + your Apify API token (https://console.apify.com/settings/integrations). Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    },
     {
       "type": "streamable-http",
       "url": "https://mcp.apify.com?tools=xsi/google-ads-transparency,xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit",
