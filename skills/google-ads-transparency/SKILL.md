@@ -58,7 +58,7 @@ Required input fields: none (see the input schema). The example uses only fields
 
 Plain HTTP alternative: `POST https://api.apify.com/v2/acts/xsi~google-ads-transparency/run-sync-get-dataset-items` with the same input as JSON and `Authorization: Bearer <APIFY_TOKEN>`.
 
-This Actor also runs its own MCP server (Standby). With the Apify MCP server, `fetch-actor-mcp-tool-list` lists its tools (`find_advertiser`, `list_ads`, `get_ad_details`, `new_ads_since` per its README) and `call-actor-mcp-tool` calls one; each successful MCP tool call is billed as `mcp-tool-call` on top of the ads returned.
+This Actor also runs its own MCP server (tools `find_advertiser`, `list_ads`, `get_ad_details`, `new_ads_since`). Connect it directly, not through the Apify MCP server's `fetch-actor-mcp-tool-list` / `call-actor-mcp-tool`: list its tools without a token at `https://xsi-mcp.xsi-ai.workers.dev/gatc/mcp`, and call them there or at `https://xsi--google-ads-transparency.apify.actor/mcp` with `Authorization: Bearer <your Apify token>`. Each successful MCP tool call is billed as `mcp-tool-call` on top of the ads returned.
 
 ## Price (pay per event)
 

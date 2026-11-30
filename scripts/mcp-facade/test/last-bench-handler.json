@@ -1,5 +1,5 @@
 {
- "at": "Mon Nov 30 2026 13:10:20 GMT+0100 (Central European Standard Time)",
+ "at": "Mon Nov 30 2026 13:23:30 GMT+0100 (Central European Standard Time)",
  "mode": "handler",
  "node": "v24.22.1",
  "protocol": "METHOD.md step 5 equivalent, local: 10x initialize + 10x tools/list + 10x ping, no Authorization header",
@@ -8,46 +8,46 @@
    "initialize": {
     "n": 10,
     "http200": 10,
-    "median_ms": 0.1,
-    "p90_ms": 0.39,
-    "max_ms": 4.48
+    "median_ms": 0.08,
+    "p90_ms": 0.33,
+    "max_ms": 3.18
    },
    "tools/list": {
     "n": 10,
     "http200": 10,
-    "median_ms": 0.13,
-    "p90_ms": 0.64,
-    "max_ms": 1
+    "median_ms": 0.12,
+    "p90_ms": 0.46,
+    "max_ms": 0.68
    },
    "ping": {
     "n": 10,
     "http200": 10,
-    "median_ms": 0.08,
-    "p90_ms": 0.24,
-    "max_ms": 0.55
+    "median_ms": 0.07,
+    "p90_ms": 0.19,
+    "max_ms": 0.34
    }
   },
   "/agent-tools/mcp": {
    "initialize": {
     "n": 10,
     "http200": 10,
-    "median_ms": 0.07,
-    "p90_ms": 0.17,
-    "max_ms": 0.28
+    "median_ms": 0.06,
+    "p90_ms": 0.12,
+    "max_ms": 0.23
    },
    "tools/list": {
     "n": 10,
     "http200": 10,
-    "median_ms": 0.12,
-    "p90_ms": 0.14,
-    "max_ms": 0.17
+    "median_ms": 0.11,
+    "p90_ms": 0.12,
+    "max_ms": 0.14
    },
    "ping": {
     "n": 10,
     "http200": 10,
     "median_ms": 0.05,
-    "p90_ms": 0.08,
-    "max_ms": 0.08
+    "p90_ms": 0.07,
+    "max_ms": 0.07
    }
   }
  }

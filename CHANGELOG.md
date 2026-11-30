@@ -9,7 +9,7 @@
 
 ### Changed
 
-- `server.json` 1.2.0: title and description no longer mention Google Ads Transparency; README, `index.html`, `llms.txt`, `llms-full.txt`, the Google Ads Transparency tool page and its skill point to the dedicated MCP server instead of the bundle.
+- `server.json` 1.2.0: title and description no longer mention Google Ads Transparency; README, `index.html`, `llms.txt`, `llms-full.txt`, the Google Ads Transparency tool page and its skill point to the dedicated MCP server instead of the bundle. The skill no longer routes MCP tool calls through the Apify MCP server's `fetch-actor-mcp-tool-list` / `call-actor-mcp-tool` (which wake the Actor's Standby container); the batch `call-actor` path is kept.
 
 Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
 
