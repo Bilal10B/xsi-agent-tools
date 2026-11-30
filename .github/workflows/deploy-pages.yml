@@ -11,6 +11,7 @@ on:
     branches: [main, gate-lock]
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 
 permissions:
@@ -25,6 +26,10 @@ concurrency:
 jobs:
   quality:
     name: Quality gate
+    # Skip draft PRs only (failed Pages workflow runs email Bilal).
+    # A skipped required check counts as success; ready_for_review retriggers
+    # this job when the PR leaves draft (not a default pull_request type).
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
