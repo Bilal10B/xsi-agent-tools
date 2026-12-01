@@ -10,6 +10,11 @@
 - [AI Agent Readiness Audit: GPTBot, llms.txt, Schema](https://apify.com/xsi/agent-readiness-audit): Scores how well AI assistants, AI search crawlers and AI shopping agents can read a website (0–100): AI crawler rules in robots.txt, bot walls, JavaScript-only content, schema.org, llms.txt, sitemap, OpenGraph, MCP/OpenAPI discovery, with fixes sorted by impact. Price: $4 / 1,000 sites.
 
 
+
+## API documentation
+
+- [Calling the AI Agent Readiness Audit through Apify (REST and MCP)](https://tools.xsi-ai.com/api/): How to run the public Actor xsi/agent-readiness-audit through Apify's official REST API and MCP. There is no xsi endpoint and no xsi key. The OpenAPI document was checked against the public build 1.0.7 (`GET https://api.apify.com/v2/actor-builds/PdbbPKUSKWvmhDfnq`, read-only, without running the Actor).
+
 ## Optional
 
 - [Full descriptions with FAQs](llms-full.txt)

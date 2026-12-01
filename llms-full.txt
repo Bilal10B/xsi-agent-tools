@@ -1,6 +1,6 @@
 # xsi Agent Tools: full descriptions
 
-Updated 2026-11-30. All tools: Apify Actors by xsi. Call via MCP (`https://mcp.apify.com?tools=xsi/<name>`), the Apify API (`POST https://api.apify.com/v2/acts/xsi~<name>/run-sync-get-dataset-items`), Zapier, Make, n8n or LangChain. No start fee; errors are free. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
+Updated 2026-12-01. All tools: Apify Actors by xsi. Call via MCP (`https://mcp.apify.com?tools=xsi/<name>`), the Apify API (`POST https://api.apify.com/v2/acts/xsi~<name>/run-sync-get-dataset-items`), Zapier, Make, n8n or LangChain. No start fee; errors are free. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
 
 ## Google Ads Transparency Center Scraper & API + MCP
 
@@ -112,3 +112,13 @@ A: $0.004 per site audited, no start fee. Sites that cannot be fetched are free.
 Alternatives (public Apify Store data, 26 Nov 2026): logiover/website-seo-audit-crawler $10 / 1,000 rows; fayoussef/seo-geo-aeo-audit $4.50 / 1,000 rows; zinin/ai-crawler-access-checker $20 / 1,000 results
 
 Keywords: ai readiness audit, gptbot robots.txt checker, llms.txt checker, ai seo audit, geo audit, chatgpt crawler access, agent-ready website
+
+
+## Calling the AI Agent Readiness Audit through Apify (REST and MCP)
+
+- Page: https://tools.xsi-ai.com/api/
+- OpenAPI: https://tools.xsi-ai.com/api/openapi.json
+- Actor: https://apify.com/xsi/agent-readiness-audit (public build 1.0.7, `GET https://api.apify.com/v2/actor-builds/PdbbPKUSKWvmhDfnq`, read-only, without running the Actor)
+
+The full audit is the public Apify Actor xsi/agent-readiness-audit (20 checks, a 0–100 score, fixes). There is no xsi endpoint and no xsi key: you call Apify's official endpoints directly with your own Apify API token. xsi runs no proxy and no extra server.
+

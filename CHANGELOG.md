@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased — 2026-12-01 (FX-39, pending Quality gate; do not merge to main before a PASS)
+
+### Added
+
+- Home page: a visible FAQ whose questions match the existing FAQPage JSON-LD, and a canonical URL (`https://tools.xsi-ai.com/`).
+- `/api/`: Organization and WebSite JSON-LD (the page already had TechArticle).
+- Agent discovery at the site origin: `/.well-known/api-catalog` (RFC 9727 linkset pointing to `/api/openapi.json`) and `/.well-known/mcp.json` (same content as the public `server.json`).
+- `llms.txt` and `llms-full.txt` now list the `/api/` page.
+
+### Changed
+
+- `/api/` cites the public Actor build 1.0.7 as the verifiable source (`GET https://api.apify.com/v2/actor-builds/PdbbPKUSKWvmhDfnq`, read-only, without running the Actor), addressing Quality reserve R-1.
+- The home FAQ answer for AI Visibility Tracker now says each prompt is sent to ChatGPT (the Actor's coverage), not "each engine".
+
+The current XSI logo and favicon are unchanged.
+
+Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
+
+
+
 ## Unreleased — 2026-12-01 (FX-37, pending Quality gate; do not merge to main before a PASS)
 
 ### Removed
