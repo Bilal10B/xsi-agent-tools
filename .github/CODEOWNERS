@@ -1,0 +1,6 @@
+# FX-41 — require review on quality-gate and workflow changes.
+# Owner is the org account (single current member). These paths can
+# post the required quality-verdict status from a PR (see Quality R-A).
+/.github/workflows/ @Bxsi-ai
+/scripts/quality_gate.py @Bxsi-ai
+/scripts/QUALITY-GATE.md @Bxsi-ai
