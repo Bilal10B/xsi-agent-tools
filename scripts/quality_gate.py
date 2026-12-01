@@ -7,7 +7,7 @@ SHA rule (content tree, unambiguous):
   not change CONTENT_SHA, so Quality can commit the verdict without invalidating
   the identifier it signs.
 
-Verdict file (full 40-char lowercase hex):
+Verdict file (full 40-char SHA-1 or 64-char SHA-256 hex, case-insensitive):
   <repo>/.quality/VERDICT-QUALITY-<CONTENT_SHA>.md   (required in the commit;
       this is what GitHub Actions and the pre-push hook can see)
   Optional copy (source of truth for Quality, not visible to GitHub CI):
@@ -54,7 +54,7 @@ QUALITY_DIR = ".quality"
 EXCLUDED_FROM_CLAIMS = (".quality", ".github", "scripts", ".git")
 
 CONTENT_SHA_LINE = re.compile(
-    r"(?im)^\s*(?:[-*]|\d+\.)?\s*\*?\*?content[_\s-]?sha\*?\*?\s*[:：]\s*`?([0-9a-f]{40})`?"
+    r"(?im)^\s*(?:[-*]|\d+\.)?\s*\*?\*?content[_\s-]?sha\*?\*?\s*[:：]\s*`?([^\s`]+)`?"
 )
 # Structured verdict / status / résultat (global) line. FAIL and PASS captured.
 VERDICT_LINE = re.compile(
@@ -62,6 +62,13 @@ VERDICT_LINE = re.compile(
     r"r[ée]sultat(?:\s+global)?)\*?\*?\s*[:：]\s*\*?\*?(PASS|FAIL)\b"
 )
 SHA40 = re.compile(r"^[0-9a-f]{40}$")
+# Content SHAs in verdict files: Git tree SHA-1 (40) or SHA-256 (64).
+CONTENT_SHA = re.compile(r"^[0-9a-f]{40}$|^[0-9a-f]{64}$")
+
+
+def is_content_sha(sha: str) -> bool:
+    """True for hex SHA-1 (40) or SHA-256 (64), case-insensitive."""
+    return bool(sha) and CONTENT_SHA.match(sha.lower()) is not None
 
 
 @dataclass
@@ -207,13 +214,20 @@ def parse_verdict(body: str, expected_sha: str) -> tuple[str, list[str]]:
     if body is None or not body.strip():
         return "MALFORMED", ["fichier de verdict vide"]
 
-    sha_hits = [m.group(1).lower() for m in CONTENT_SHA_LINE.finditer(body)]
+    raw_hits = [m.group(1) for m in CONTENT_SHA_LINE.finditer(body)]
     verdicts = [m.group(1).upper() for m in VERDICT_LINE.finditer(body)]
 
-    if not sha_hits:
+    if not raw_hits:
         return "MALFORMED", [
-            "fichier mal formé: ligne 'content_sha: <40 hex>' obligatoire"
+            "fichier mal formé: ligne 'content_sha: <40 ou 64 hex>' obligatoire"
         ]
+    invalid = [s for s in raw_hits if not is_content_sha(s)]
+    if invalid:
+        return "MALFORMED", [
+            "fichier mal formé: content_sha doit être un hex de 40 ou 64 "
+            f"caractères (reçu: {invalid[0]!r})"
+        ]
+    sha_hits = [s.lower() for s in raw_hits]
     if not verdicts:
         return "MALFORMED", [
             "fichier mal formé: ligne 'verdict: PASS' ou 'verdict: FAIL' obligatoire"
