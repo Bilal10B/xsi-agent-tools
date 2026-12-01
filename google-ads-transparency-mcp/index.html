@@ -128,24 +128,18 @@ for ad in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
     print(ad[&quot;query&quot;], ad[&quot;region&quot;], ad.get(&quot;headline&quot;), ad.get(&quot;selectedRegion&quot;))</code></pre>
 <p>JavaScript and cURL versions are in the <a href="https://github.com/xsi-hq/google-ads-transparency-mcp/tree/main/examples">examples folder</a>. Swap the domains and country codes for any other competitor: <code>shopify.com</code>, <code>apple.com</code>, a client&#x27;s rival, whatever you need.</p>
 <h3>MCP, for AI agents</h3>
-<p>The same product is a remote MCP server (Streamable HTTP):</p>
+<p>The Actor is usable from AI agents through Apify&#x27;s MCP server (Streamable HTTP):</p>
 <pre><code>{
   &quot;mcpServers&quot;: {
-    &quot;google-ads-transparency&quot;: {
-      &quot;url&quot;: &quot;https://xsi--google-ads-transparency.apify.actor/mcp&quot;,
+    &quot;apify&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=xsi/google-ads-transparency&quot;,
       &quot;headers&quot;: {
         &quot;Authorization&quot;: &quot;Bearer YOUR_APIFY_TOKEN&quot;
       }
     }
   }
 }</code></pre>
-<p>Tools:</p>
-<ul>
-<li><code>find_advertiser</code> — name or website → advertiser IDs</li>
-<li><code>list_ads</code> — ads for a domain or advertiser, filtered by country, format, platform and dates</li>
-<li><code>get_ad_details</code> — one ad, including EU impressions and targeting when they exist</li>
-<li><code>new_ads_since</code> — ads first shown on or after a date, for a daily or weekly watch</li>
-</ul>
+<p>Ask the agent to run <code>xsi/google-ads-transparency</code> with <code>call-actor</code>, then read the rows with <code>get-dataset-items</code>. See the <a href="https://docs.apify.com/mcp">Apify MCP documentation</a>.</p>
 <p>An agent can then be asked, for example: “What new ads has Nike run in the US and Germany since 1 November?” or “Compare adidas.com ad volume in the UK and France.”</p>
 <h2>Pricing (list prices, 26 Nov 2026; the Apify Store page is the reference)</h2>
 <p>You only pay for results. Compute and proxy are included. No start fee.</p>
@@ -158,7 +152,7 @@ for ad in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
 <h2>Links</h2>
 <ul>
 <li><a href="https://apify.com/xsi/google-ads-transparency">Google Ads Transparency Actor on the Apify Store</a></li>
-<li><a href="https://xsi--google-ads-transparency.apify.actor/mcp">MCP endpoint</a></li>
+<li><a href="https://docs.apify.com/mcp">Apify MCP documentation</a></li>
 <li><a href="https://github.com/xsi-hq/google-ads-transparency-mcp/blob/main/examples/sample-output.json">Sample output from this run</a></li>
 <li><a href="https://adstransparency.google.com/">Google Ads Transparency Center</a></li>
 </ul>

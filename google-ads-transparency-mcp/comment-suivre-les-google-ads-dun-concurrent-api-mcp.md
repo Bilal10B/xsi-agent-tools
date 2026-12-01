@@ -113,13 +113,13 @@ Les versions JavaScript et cURL sont dans le [dossier examples](https://github.c
 
 ### MCP, pour les agents IA
 
-Le même produit est un serveur MCP distant (Streamable HTTP) :
+L’Actor est utilisable depuis un agent IA via le serveur MCP d’Apify (Streamable HTTP) :
 
 ```json
 {
   "mcpServers": {
-    "google-ads-transparency": {
-      "url": "https://xsi--google-ads-transparency.apify.actor/mcp",
+    "apify": {
+      "url": "https://mcp.apify.com?tools=xsi/google-ads-transparency",
       "headers": {
         "Authorization": "Bearer YOUR_APIFY_TOKEN"
       }
@@ -128,12 +128,7 @@ Le même produit est un serveur MCP distant (Streamable HTTP) :
 }
 ```
 
-Outils :
-
-- `find_advertiser` — nom ou site → identifiants d’annonceurs
-- `list_ads` — pubs d’un domaine ou d’un annonceur, filtrées par pays, format, plateforme et dates
-- `get_ad_details` — une pub, avec impressions et ciblage UE lorsqu’ils existent
-- `new_ads_since` — pubs d’abord vues à partir d’une date, pour une veille quotidienne ou hebdomadaire
+Demandez à l’agent d’exécuter `xsi/google-ads-transparency` avec `call-actor`, puis de lire les lignes avec `get-dataset-items`. Voir la [documentation MCP d’Apify](https://docs.apify.com/mcp).
 
 On peut alors demander à un agent : « Quelles nouvelles pubs Nike a-t-il lancées aux États-Unis et en Allemagne depuis le 1er novembre ? » ou « Compare le volume de pubs adidas.com au Royaume-Uni et en France. »
 
@@ -160,6 +155,6 @@ Les noms Nike, Adidas et d’autres marques sont utilisés uniquement comme exem
 ## Liens
 
 - [Actor Google Ads Transparency sur le Store Apify](https://apify.com/xsi/google-ads-transparency)
-- [Endpoint MCP](https://xsi--google-ads-transparency.apify.actor/mcp)
+- [Documentation MCP d’Apify](https://docs.apify.com/mcp)
 - [Échantillon de ce run](../examples/sample-output.json)
 - [Google Ads Transparency Center](https://adstransparency.google.com/)

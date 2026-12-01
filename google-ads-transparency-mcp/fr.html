@@ -128,24 +128,18 @@ for ad in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
     print(ad[&quot;query&quot;], ad[&quot;region&quot;], ad.get(&quot;headline&quot;), ad.get(&quot;selectedRegion&quot;))</code></pre>
 <p>Les versions JavaScript et cURL sont dans le <a href="https://github.com/xsi-hq/google-ads-transparency-mcp/tree/main/examples">dossier examples</a>. Remplacez les domaines et les codes pays pour n’importe quel autre concurrent : <code>shopify.com</code>, <code>apple.com</code>, le rival d’un client, ce que vous voulez.</p>
 <h3>MCP, pour les agents IA</h3>
-<p>Le même produit est un serveur MCP distant (Streamable HTTP) :</p>
+<p>L’Actor est utilisable depuis un agent IA via le serveur MCP d’Apify (Streamable HTTP) :</p>
 <pre><code>{
   &quot;mcpServers&quot;: {
-    &quot;google-ads-transparency&quot;: {
-      &quot;url&quot;: &quot;https://xsi--google-ads-transparency.apify.actor/mcp&quot;,
+    &quot;apify&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=xsi/google-ads-transparency&quot;,
       &quot;headers&quot;: {
         &quot;Authorization&quot;: &quot;Bearer YOUR_APIFY_TOKEN&quot;
       }
     }
   }
 }</code></pre>
-<p>Outils :</p>
-<ul>
-<li><code>find_advertiser</code> — nom ou site → identifiants d’annonceurs</li>
-<li><code>list_ads</code> — pubs d’un domaine ou d’un annonceur, filtrées par pays, format, plateforme et dates</li>
-<li><code>get_ad_details</code> — une pub, avec impressions et ciblage UE lorsqu’ils existent</li>
-<li><code>new_ads_since</code> — pubs d’abord vues à partir d’une date, pour une veille quotidienne ou hebdomadaire</li>
-</ul>
+<p>Demandez à l’agent d’exécuter <code>xsi/google-ads-transparency</code> avec <code>call-actor</code>, puis de lire les lignes avec <code>get-dataset-items</code>. Voir la <a href="https://docs.apify.com/mcp">documentation MCP d’Apify</a>.</p>
 <p>On peut alors demander à un agent : « Quelles nouvelles pubs Nike a-t-il lancées aux États-Unis et en Allemagne depuis le 1er novembre ? » ou « Compare le volume de pubs adidas.com au Royaume-Uni et en France. »</p>
 <h2>Tarifs (prix affichés)</h2>
 <p>On ne paie que les résultats. Le calcul et le proxy sont inclus. Pas de frais de lancement.</p>
@@ -158,7 +152,7 @@ for ad in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
 <h2>Liens</h2>
 <ul>
 <li><a href="https://apify.com/xsi/google-ads-transparency">Actor Google Ads Transparency sur le Store Apify</a></li>
-<li><a href="https://xsi--google-ads-transparency.apify.actor/mcp">Endpoint MCP</a></li>
+<li><a href="https://docs.apify.com/mcp">Documentation MCP d’Apify</a></li>
 <li><a href="https://github.com/xsi-hq/google-ads-transparency-mcp/blob/main/examples/sample-output.json">Échantillon de ce run</a></li>
 <li><a href="https://adstransparency.google.com/">Google Ads Transparency Center</a></li>
 </ul>

@@ -14,7 +14,7 @@ metadata:
 
 Apify Actor `xsi/google-ads-transparency` by xsi. Store page: https://apify.com/xsi/google-ads-transparency
 
-[$1 per 1,000 ads, ad copy included, errors free] Google Ads Transparency Center scraper & API: give a website, get its Google ads as flat rows: headline, CTA, YouTube URL, days active, winning ads, new launches, promo codes, stopped-ad alerts, EU impressions. MCP, Clay, n8n ready.
+[$1 per 1,000 ads, ad copy included, errors free] Google Ads Transparency Center scraper & API: give a website, get its Google ads as flat rows: headline, CTA, YouTube URL, days active, winning ads, new launches, promo codes, stopped-ad alerts, EU impressions. Usable via the Apify API, the Apify MCP server (mcp.apify.com), Clay and n8n.
 
 ## When to use it
 
@@ -29,7 +29,7 @@ Apify Actor `xsi/google-ads-transparency` by xsi. Store page: https://apify.com/
 
 ## How to call it over MCP
 
-Preferred: connect the Actor's own remote MCP server, `https://xsi--google-ads-transparency.apify.actor/mcp` (tools `find_advertiser`, `list_ads`, `get_ad_details`, `new_ads_since`; header `Authorization: Bearer <your Apify token>`). It is not part of the xsi-agent-tools bundle. Otherwise, use the Apify MCP server's default tools and run the Actor with `call-actor`:
+Use the Apify MCP server (`https://mcp.apify.com?tools=xsi/google-ads-transparency` or `https://mcp.apify.com`) and run the Actor with `call-actor`. It is not part of the three-tool xsi-agent-tools bundle. Authenticate with `Authorization: Bearer <your Apify token>`.
 
 1. Optional: `fetch-actor-details` with `{"actor": "xsi/google-ads-transparency"}` to read the current input schema, README and pricing.
 2. Run it with `call-actor`. Run limits go in `callOptions`, not in the Actor input; `maxTotalChargeUsd` caps what the run can charge.
@@ -57,8 +57,6 @@ Preferred: connect the Actor's own remote MCP server, `https://xsi--google-ads-t
 Required input fields: none (see the input schema). The example uses only fields from the Actor's input schema (default build, read 2026-11-30).
 
 Plain HTTP alternative: `POST https://api.apify.com/v2/acts/xsi~google-ads-transparency/run-sync-get-dataset-items` with the same input as JSON and `Authorization: Bearer <APIFY_TOKEN>`.
-
-This Actor also runs its own MCP server (tools `find_advertiser`, `list_ads`, `get_ad_details`, `new_ads_since`). Connect it directly, not through the Apify MCP server's `fetch-actor-mcp-tool-list` / `call-actor-mcp-tool`: list its tools without a token at `https://xsi-mcp.xsi-ai.workers.dev/gatc/mcp`, and call them there or at `https://xsi--google-ads-transparency.apify.actor/mcp` with `Authorization: Bearer <your Apify token>`. Each successful MCP tool call is billed as `mcp-tool-call` on top of the ads returned.
 
 ## Price (pay per event)
 
