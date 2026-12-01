@@ -42,9 +42,11 @@ import re
 import subprocess
 import sys
 import tempfile
+import urllib.error
+import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 
 VERDICT_NAME = "VERDICT-QUALITY-{sha}.md"
@@ -71,17 +73,26 @@ class GateResult:
     verdict_file: str = ""
     reasons: list[str] = field(default_factory=list)
     claim_guard: dict[str, Any] | None = None
+    commit_status: dict[str, Any] | None = None
+    process_exit: int | None = None
+
+    def effective_exit(self) -> int:
+        return self.code if self.process_exit is None else self.process_exit
 
     def as_dict(self) -> dict[str, Any]:
-        return {
+        payload = {
             "status": self.status,
-            "exit": self.code,
+            "exit": self.effective_exit(),
+            "strict_exit": self.code,
             "commit": self.commit,
             "content_sha": self.content_sha,
             "verdict_file": self.verdict_file,
             "reasons": list(self.reasons),
             "claim_guard": self.claim_guard,
         }
+        if self.commit_status is not None:
+            payload["commit_status"] = self.commit_status
+        return payload
 
 
 def _git(
@@ -426,6 +437,182 @@ def evaluate(
     return result
 
 
+STATUS_CONTEXT_DEFAULT = "quality-verdict"
+VALID_STATUS_STATES = ("error", "failure", "pending", "success")
+# GitHub commit status descriptions are capped at 140 characters.
+STATUS_DESCRIPTION_MAX = 140
+
+
+def decide_commit_status(result: GateResult, on_missing: str) -> tuple[str, int]:
+    """Return (Statuses API state, process exit code).
+
+    Strict mode (on_missing=fail, the default) keeps today's fail-closed
+    exit codes. PR mode (on_missing=pending) only rewrites ABSENT to
+    exit 0 + pending: a missing Quality verdict must not fail the
+    workflow (that sends 'PR run failed' mail) and must not be reported
+    as skipped/neutral (those conclusions count as success for required
+    checks and would weaken the merge gate).
+    """
+    if result.status == "PRINT":
+        return "success", 0
+    if result.status == "PASS" and result.code == 0:
+        return "success", 0
+    if result.status == "ABSENT" and on_missing == "pending":
+        return "pending", 0
+    if result.status == "ERROR" or result.code == 2:
+        return "error", result.code
+    return "failure", result.code
+
+
+def status_description(result: GateResult, state: str) -> str:
+    sha = result.content_sha or "-"
+    if state == "success":
+        text = f"Quality PASS for CONTENT_SHA {sha}"
+    elif state == "pending":
+        text = (
+            f"Waiting for Quality PASS "
+            f"(.quality/VERDICT-QUALITY-{sha}.md)"
+        )
+    else:
+        reason = result.reasons[0] if result.reasons else result.status
+        text = f"Quality {result.status}: {reason}"
+    if len(text) > STATUS_DESCRIPTION_MAX:
+        text = text[: STATUS_DESCRIPTION_MAX - 1] + "…"
+    return text
+
+
+def _http_post_status(
+    url: str, payload: dict[str, Any], token: str
+) -> dict[str, Any]:
+    data = json.dumps(payload).encode("utf-8")
+    request = urllib.request.Request(
+        url,
+        data=data,
+        method="POST",
+        headers={
+            "Accept": "application/vnd.github+json",
+            "Authorization": f"Bearer {token}",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "Content-Type": "application/json",
+            "User-Agent": "xsi-quality-gate",
+        },
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=30) as resp:
+            body = resp.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as exc:
+        err = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"Statuses API HTTP {exc.code}: {err}") from exc
+    except urllib.error.URLError as exc:
+        raise RuntimeError(f"Statuses API réseau: {exc}") from exc
+    return json.loads(body) if body.strip() else {}
+
+
+def post_commit_status(
+    *,
+    sha: str,
+    state: str,
+    context: str,
+    description: str,
+    token: str,
+    repository: str,
+    api_url: str = "https://api.github.com",
+    target_url: str = "",
+    poster: Callable[..., dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    if state not in VALID_STATUS_STATES:
+        raise ValueError(f"état de statut invalide: {state!r}")
+    if not SHA40.match(sha.lower() if sha else ""):
+        raise ValueError(f"SHA cible invalide: {sha!r}")
+    if not repository or "/" not in repository:
+        raise ValueError(f"GITHUB_REPOSITORY invalide: {repository!r}")
+    url = f"{api_url.rstrip('/')}/repos/{repository}/statuses/{sha}"
+    payload: dict[str, Any] = {
+        "state": state,
+        "context": context,
+        "description": description[:STATUS_DESCRIPTION_MAX],
+    }
+    if target_url:
+        payload["target_url"] = target_url
+    writer = poster if poster is not None else _http_post_status
+    return writer(url, payload, token)
+
+
+def apply_status_reporting(
+    result: GateResult,
+    *,
+    on_missing: str,
+    report_status: str | None,
+    target_sha: str | None,
+    token: str | None = None,
+    repository: str | None = None,
+    api_url: str | None = None,
+    target_url: str | None = None,
+    poster: Callable[..., dict[str, Any]] | None = None,
+) -> GateResult:
+    """Set process_exit and optionally post a commit status. Fail-closed."""
+    state, process_exit = decide_commit_status(result, on_missing)
+    result.process_exit = process_exit
+    if not report_status:
+        return result
+    if result.status == "PRINT":
+        return result
+    sha = (target_sha or result.commit or "").strip().lower()
+    token = token if token is not None else os.environ.get("GITHUB_TOKEN", "")
+    repository = (
+        repository
+        if repository is not None
+        else os.environ.get("GITHUB_REPOSITORY", "")
+    )
+    api_url = (
+        api_url
+        if api_url is not None
+        else os.environ.get("GITHUB_API_URL", "https://api.github.com")
+    )
+    if not target_url:
+        server = os.environ.get("GITHUB_SERVER_URL", "https://github.com").rstrip("/")
+        run_id = os.environ.get("GITHUB_RUN_ID", "")
+        if repository and run_id:
+            target_url = f"{server}/{repository}/actions/runs/{run_id}"
+        else:
+            target_url = ""
+    if not token:
+        result.status = "ERROR"
+        result.code = 2
+        result.process_exit = 2
+        result.reasons = [
+            "GITHUB_TOKEN absent: impossible de publier le commit status "
+            f"{report_status!r} (fail-closed)"
+        ]
+        return result
+    try:
+        posted = post_commit_status(
+            sha=sha,
+            state=state,
+            context=report_status,
+            description=status_description(result, state),
+            token=token,
+            repository=repository,
+            api_url=api_url,
+            target_url=target_url,
+            poster=poster,
+        )
+    except (ValueError, RuntimeError, OSError, json.JSONDecodeError) as exc:
+        result.status = "ERROR"
+        result.code = 2
+        result.process_exit = 2
+        result.reasons = [f"échec publication commit status: {exc}"]
+        return result
+    result.commit_status = {
+        "state": state,
+        "context": report_status,
+        "sha": sha,
+        "description": status_description(result, state),
+        "id": posted.get("id"),
+    }
+    return result
+
+
 def format_text(result: GateResult) -> str:
     lines = [
         f"COMMIT: {result.commit or '-'}",
@@ -437,7 +624,15 @@ def format_text(result: GateResult) -> str:
         lines.append(f"REASON: {reason}")
     if result.claim_guard:
         lines.append(f"CLAIM_GUARD: {result.claim_guard.get('summary', '')}")
-    lines.append(f"EXIT: {result.code}")
+    if result.commit_status:
+        lines.append(
+            "COMMIT_STATUS: {state} ({context}) on {sha}".format(
+                **{k: result.commit_status.get(k, "-") for k in ("state", "context", "sha")}
+            )
+        )
+    lines.append(f"EXIT: {result.effective_exit()}")
+    if result.process_exit is not None and result.process_exit != result.code:
+        lines.append(f"STRICT_EXIT: {result.code}")
     return "\n".join(lines) + "\n"
 
 
@@ -469,6 +664,29 @@ def build_parser() -> argparse.ArgumentParser:
         help="Afficher uniquement le CONTENT_SHA et quitter 0",
     )
     parser.add_argument("--json", action="store_true", help="Sortie JSON")
+    parser.add_argument(
+        "--on-missing",
+        choices=("fail", "pending"),
+        default="fail",
+        help="Si le verdict est absent: 'fail' (défaut, exit 1, mode strict "
+        "main/deploy) ou 'pending' (exit 0 et, avec --report-status, un "
+        "commit status pending). Ne pas utiliser skipped/neutral: ces "
+        "conclusions comptent comme un succès pour les checks requis.",
+    )
+    parser.add_argument(
+        "--report-status",
+        nargs="?",
+        const=STATUS_CONTEXT_DEFAULT,
+        default=None,
+        help="Publier un commit status via l'API Statuses. "
+        f"Contexte par défaut: {STATUS_CONTEXT_DEFAULT}",
+    )
+    parser.add_argument(
+        "--target-sha",
+        default=None,
+        help="SHA annoté par --report-status (défaut: le commit évalué). "
+        "Sur pull_request, passer github.event.pull_request.head.sha.",
+    )
     return parser
 
 
@@ -492,7 +710,7 @@ def run(argv: list[str] | None = None) -> GateResult:
         return GateResult(0, "PRINT", content_sha=sha, commit="")
 
     review_dirs = [Path(p).expanduser() for p in (args.review_dir or [])]
-    return evaluate(
+    result = evaluate(
         repo,
         args.commit,
         review_dirs=review_dirs,
@@ -500,6 +718,12 @@ def run(argv: list[str] | None = None) -> GateResult:
         require_claim_guard=not args.skip_claim_guard,
         claim_guard_path=args.claim_guard,
         self_path=Path(__file__).resolve(),
+    )
+    return apply_status_reporting(
+        result,
+        on_missing=args.on_missing,
+        report_status=args.report_status,
+        target_sha=args.target_sha,
     )
 
 
@@ -521,7 +745,7 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.write(json.dumps(result.as_dict(), ensure_ascii=False, indent=2) + "\n")
     else:
         sys.stdout.write(format_text(result))
-    return result.code
+    return result.effective_exit()
 
 
 if __name__ == "__main__":

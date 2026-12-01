@@ -108,3 +108,84 @@ class DeployPagesWorkflowLock(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+REQUIRED_STATUS_CONTEXT = "quality-verdict"
+REQUIRED_ON_MISSING = "--on-missing pending"
+REQUIRED_REPORT_STATUS = "--report-status quality-verdict"
+REQUIRED_TARGET_SHA = "github.event.pull_request.head.sha"
+REQUIRED_PERMISSIONS = ("contents: read", "pages: write", "id-token: write", "statuses: write")
+DEPLOY_IF = (
+    "github.ref == 'refs/heads/main' && "
+    "(github.event_name == 'push' || github.event_name == 'workflow_dispatch')"
+)
+
+
+def _job_block(text: str, job_id: str) -> str:
+    match = re.search(rf"(?m)^  {re.escape(job_id)}:\n", text)
+    if not match:
+        raise AssertionError(f"job id {job_id!r} introuvable")
+    nxt = re.search(r"(?m)^  [A-Za-z0-9_]+:\n", text[match.end():])
+    end = match.end() + nxt.start() if nxt else len(text)
+    return text[match.start():end]
+
+
+class DeployPagesPendingStatusLock(unittest.TestCase):
+    def setUp(self):
+        self.text = _read()
+        self.quality = _job_quality_block(self.text)
+        self.build = _job_block(self.text, "build")
+        self.deploy = _job_block(self.text, "deploy")
+
+    def test_statuses_write_permission(self):
+        perms = re.search(r"(?ms)^permissions:\n(?P<body>(?:  .*\n)+)", self.text)
+        self.assertIsNotNone(perms, "permissions: manquant")
+        body = perms.group("body")
+        for line in REQUIRED_PERMISSIONS:
+            self.assertIn(line, body, f"permission manquante: {line}")
+
+    def test_pr_path_posts_pending_status_and_does_not_fail_closed(self):
+        # The PR branch of the quality step must use pending mode + status.
+        self.assertIn(REQUIRED_ON_MISSING, self.quality)
+        self.assertIn(REQUIRED_REPORT_STATUS, self.quality)
+        self.assertIn(REQUIRED_TARGET_SHA, self.quality)
+        self.assertIn("github.event_name", self.quality)
+        self.assertIn("pull_request", self.quality)
+
+    def test_push_path_stays_strict(self):
+        # The else branch must call the gate without --on-missing pending.
+        # Isolate the else arm of the shell script.
+        else_arm = re.search(
+            r"(?ms)else\n(?P<body>.*?)(?:fi\n)",
+            self.quality,
+        )
+        self.assertIsNotNone(else_arm, "branche else (push/main) introuvable")
+        body = else_arm.group("body")
+        self.assertIn("python3 scripts/quality_gate.py --repo . --commit HEAD", body)
+        self.assertNotIn("--on-missing", body)
+        self.assertNotIn("--report-status", body)
+
+    def test_build_and_deploy_only_on_main_push_or_dispatch(self):
+        for name, block in ("build", self.build), ("deploy", self.deploy):
+            ifs = re.findall(r"(?m)^    if:\s*(.+)$", block)
+            self.assertTrue(ifs, f"if: manquant sur le job {name}")
+            cond = _unquoted(ifs[0]).strip()
+            cond = re.sub(r"^\$\{\{\s*", "", cond)
+            cond = re.sub(r"\s*\}\}$", "", cond).strip()
+            self.assertEqual(cond, DEPLOY_IF, f"if: du job {name} modifié")
+
+    def test_deploy_needs_quality_and_build(self):
+        self.assertRegex(
+            self.build,
+            r"(?m)^    needs:\s*quality\s*$",
+        )
+        self.assertIn("needs: [quality, build]", self.deploy)
+
+    def test_no_skipped_or_neutral_on_missing_verdict(self):
+        # Guard against a later edit that would weaken the merge gate.
+        self.assertNotRegex(
+            self.quality,
+            r"(?i)continue-on-error:\s*true",
+        )
+        self.assertNotIn("conclusion: skipped", self.quality)
+        self.assertNotIn("conclusion: neutral", self.quality)

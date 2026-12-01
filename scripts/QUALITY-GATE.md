@@ -57,3 +57,39 @@ basculer Pages avant le PASS Quality du `CONTENT_SHA` de `gate-lock`.
     python3 -m unittest discover -s /workspace/xsi-hq/scripts/tests
     python3 scripts/quality_gate.py --repo . --commit <sha>          # doit échouer sans verdict
     # puis avec un verdict PASS au bon CONTENT_SHA : exit 0
+
+## Comportement PR (FX-41) : pending, pas d'échec de workflow
+
+Sur `pull_request`, une absence de verdict ne doit plus faire échouer le
+workflow. Un run Actions en `failure` envoie un mail « PR run failed » à
+l'utilisateur qui l'a déclenché (souvent Bilal10B) :
+
+- https://docs.github.com/en/actions/concepts/workflows-and-actions/notifications-for-workflow-runs
+- https://docs.github.com/en/subscriptions-and-notifications/how-tos/managing-github-actions-notifications
+
+Le job `Quality gate` sort alors en succès et publie un *commit status*
+`quality-verdict` à l'état `pending` (API Statuses, SHA de tête de la PR).
+Un statut `pending` ne génère pas ce mail. On n'utilise **pas**
+`skipped` ni `neutral` : ces conclusions comptent comme un succès pour
+un check requis et laisseraient merger sans PASS :
+
+- https://docs.github.com/en/pull-requests/reference/status-checks
+- https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
+
+Sur `push` vers `main` et au déploiement, le gate reste strict : pas de
+verdict ⇒ exit 1, les jobs `build` et `deploy` ne tournent pas.
+
+Pour que le merge reste bloqué tant que le verdict n'est pas là, le
+check requis `quality-verdict` (commit status, n'importe quelle source)
+doit être ajouté aux règles de protection de `main`, **en plus** du
+check Actions `Quality gate`. Ce changement de protection n'est pas
+fait dans ce dépôt : le signaler avant de fusionner, sinon le job
+Actions `Quality gate` vert sans verdict affaiblirait le verrou.
+
+Alternative (réglage personnel, pas d'API) : dans le compte Bilal10B,
+Notifications → Actions → « Don't notify » ou ne garder que les
+échecs. Ne pas le modifier à la place de l'utilisateur.
+
+    python3 scripts/quality_gate.py --repo . --commit HEAD \
+      --on-missing pending --report-status --target-sha <pr-head-sha>
+
