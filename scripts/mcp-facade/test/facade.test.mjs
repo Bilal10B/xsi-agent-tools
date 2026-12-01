@@ -43,8 +43,8 @@ async function startWrangler(env) { // local workerd, no login, no deploy
 const viaHandler = (env) => async (path, init) => worker.fetch(new Request(`https://xsi-mcp.example.workers.dev${path}`, init), env);
 const viaHttp = (base) => async (path, init) => fetch(base + path, init);
 let send; let sendDown; let wr;
-if (MODE === 'wrangler') { wr = await startWrangler(ENV); send = viaHttp(wr.base); const down = await startWrangler({ GATC_UPSTREAM: 'http://127.0.0.1:9/mcp', LOG: '0' }); sendDown = viaHttp(down.base); }
-else { send = viaHandler(ENV); sendDown = viaHandler({ GATC_UPSTREAM: 'http://127.0.0.1:9/mcp', LOG: '0' }); }
+if (MODE === 'wrangler') { wr = await startWrangler(ENV); send = viaHttp(wr.base); const down = await startWrangler({ APIFY_MCP_UPSTREAM: 'http://127.0.0.1:9/', LOG: '0' }); sendDown = viaHttp(down.base); }
+else { send = viaHandler(ENV); sendDown = viaHandler({ APIFY_MCP_UPSTREAM: 'http://127.0.0.1:9/', LOG: '0' }); }
 const post = async (path, body, auth) => { const t0 = performance.now(); const r = await send(path, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', ...(auth ? { authorization: auth } : {}) }, body: typeof body === 'string' ? body : JSON.stringify(body) }); const txt = await r.text(); return { status: r.status, ms: performance.now() - t0, txt, json: txt ? JSON.parse(txt) : null, headers: r.headers }; };
 const INIT = { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'mcptry-like', version: '1' } } };
 const upstreamCount = () => gatcUp.seen.length + apifyUp.seen.length;
@@ -57,15 +57,26 @@ for (const path of ['/gatc/mcp', '/agent-tools/mcp']) {
         const before = upstreamCount(); const ms = { initialize: [], 'tools/list': [], ping: [] };
         for (let i = 0; i < 10; i++) {
             const a = await post(path, { ...INIT, id: i }); assert.equal(a.status, 200); assert.equal(a.json.result.protocolVersion, '2025-06-18'); ms.initialize.push(a.ms);
-            const b = await post(path, { jsonrpc: '2.0', id: 100 + i, method: 'tools/list' }); assert.equal(b.status, 200); assert.equal(b.json.result.tools.length, path === "/gatc/mcp" ? 4 : 3); ms['tools/list'].push(b.ms);
+            const b = await post(path, { jsonrpc: '2.0', id: 100 + i, method: 'tools/list' }); assert.equal(b.status, 200); assert.equal(b.json.result.tools.length, path === "/gatc/mcp" ? 0 : 3); ms['tools/list'].push(b.ms);
             const c = await post(path, { jsonrpc: '2.0', id: 200 + i, method: 'ping' }); assert.equal(c.status, 200); assert.deepEqual(c.json.result, {}); ms.ping.push(c.ms);
         }
         assert.equal(upstreamCount(), before, 'anonymous handshake must never reach Apify');
         bench[path] = Object.fromEntries(Object.entries(ms).map(([k, v]) => [k, { n: v.length, http200: v.length, median_ms: +median(v).toFixed(2), p90_ms: +p90(v).toFixed(2), max_ms: +Math.max(...v).toFixed(2) }]));
         for (const v of Object.values(bench[path])) assert.ok(v.median_ms < 250 && v.max_ms < 1000);
     });
-    await t(`${path} F2: every tool has name, real description, every argument described, annotations (title, readOnly, destructive, idempotent, openWorld); no secret`, async () => {
-        const { tools } = (await post(path, { jsonrpc: '2.0', id: 1, method: 'tools/list' })).json.result;
+    await t(`${path} F2: catalog is honest (GATC: no tools and no prices; agent-tools: described tools, no secret, no Standby URL)`, async () => {
+        const listed = await post(path, { jsonrpc: '2.0', id: 1, method: 'tools/list' });
+        const init = await post(path, { ...INIT, id: 2 });
+        const tools = listed.json.result.tools;
+        const blob = `${listed.txt}\n${init.txt}`;
+        assert.ok(!/\$0\.003|MCP tool call|mcp-tool-call/i.test(blob), `${path} must not advertise MCP tool-call prices`);
+        assert.ok(!/apify\.actor\/mcp/i.test(blob), `${path} must not advertise the disabled Standby URL`);
+        if (path === '/gatc/mcp') {
+            assert.equal(tools.length, 0);
+            assert.match(init.json.result.instructions, /mcp\.apify\.com\?tools=xsi\/google-ads-transparency/);
+            assert.match(init.json.result.instructions, /Standby is disabled/);
+            return;
+        }
         for (const tl of tools) {
             assert.match(tl.name, /^[A-Za-z0-9_-]{1,64}$/); assert.ok(tl.description.length >= 150, tl.name);
             for (const [k, v] of Object.entries(tl.inputSchema.properties)) assert.ok(v.description?.trim().length >= 10, `${tl.name}.${k}`);
@@ -77,11 +88,22 @@ for (const path of ['/gatc/mcp', '/agent-tools/mcp']) {
         const described = tools.filter((x) => x.description.length >= 20).length / tools.length; const args = tools.filter((x) => Object.values(x.inputSchema.properties).every((p) => p.description)).length / tools.length;
         assert.equal(5 + 4 * described + 4 * args + 2, 15, 'mcptry Tool quality emulation');
     });
-    await t(`${path} F3: tools/call without token -> HTTP 401 + WWW-Authenticate, JSON-RPC -32001, 0 upstream request`, async () => {
-        const before = upstreamCount(); const name = path === '/gatc/mcp' ? 'list_ads' : 'xsi--ad-signals-clay';
-        for (const auth of [undefined, 'Bearer ', 'Bearer not-an-apify-token', 'Basic abc', `Bearer ${TOKEN} extra`]) {
-            const r = await post(path, { jsonrpc: '2.0', id: 7, method: 'tools/call', params: { name, arguments: { query: 'nike.com' } } }, auth);
-            assert.equal(r.status, 401, `${auth}`); assert.equal(r.json.error.code, -32001); assert.ok(r.headers.get('www-authenticate'));
+    await t(`${path} F3: tools/call policy`, async () => {
+        const before = upstreamCount();
+        if (path === '/gatc/mcp') {
+            for (const auth of [undefined, 'Bearer ', 'Bearer not-an-apify-token', `Bearer ${TOKEN}`]) {
+                const r = await post(path, { jsonrpc: '2.0', id: 7, method: 'tools/call', params: { name: 'list_ads', arguments: { query: 'nike.com' } } }, auth);
+                assert.equal(r.status, 200, `${auth}`); assert.equal(r.json.error.code, -32601);
+                assert.match(r.json.error.message, /not available/);
+                assert.match(r.json.error.message, /mcp\.apify\.com\?tools=xsi\/google-ads-transparency/);
+                if (auth && auth.includes(TOKEN)) assert.ok(!r.txt.includes(TOKEN));
+            }
+        } else {
+            const name = 'xsi--ad-signals-clay';
+            for (const auth of [undefined, 'Bearer ', 'Bearer not-an-apify-token', 'Basic abc', `Bearer ${TOKEN} extra`]) {
+                const r = await post(path, { jsonrpc: '2.0', id: 7, method: 'tools/call', params: { name, arguments: { query: 'nike.com' } } }, auth);
+                assert.equal(r.status, 401, `${auth}`); assert.equal(r.json.error.code, -32001); assert.ok(r.headers.get('www-authenticate'));
+            }
         }
         assert.equal(upstreamCount(), before);
     });
@@ -89,18 +111,21 @@ for (const path of ['/gatc/mcp', '/agent-tools/mcp']) {
         let r = await post(path, '{oops'); assert.equal(r.json.error.code, -32700); assert.equal(r.status, 400);
         r = await post(path, { foo: 1 }); assert.equal(r.json.error.code, -32600);
         r = await post(path, { jsonrpc: '2.0', id: 1, method: 'sampling/x' }); assert.equal(r.json.error.code, -32601);
-        r = await post(path, { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'rm_rf' } }, `Bearer ${TOKEN}`); assert.equal(r.json.error.code, -32602);
-        r = await post(path, { jsonrpc: '2.0', id: 1, method: 'tools/call', params: {} }); assert.equal(r.json.error.code, -32602);
+        r = await post(path, { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'rm_rf' } }, `Bearer ${TOKEN}`); assert.equal(r.json.error.code, path === '/gatc/mcp' ? -32601 : -32602);
+        r = await post(path, { jsonrpc: '2.0', id: 1, method: 'tools/call', params: {} }); assert.equal(r.json.error.code, path === '/gatc/mcp' ? -32601 : -32602);
         r = await post(path, { jsonrpc: '2.0', method: 'notifications/initialized' }); assert.equal(r.status, 202);
         const g = await send(path, { method: 'GET' }); assert.equal(g.status, 405);
         r = await post(path, 'x'.repeat(1_100_000)); assert.equal(r.status, 413);
         for (const x of [r]) assert.ok(!/\s+at\s|node_modules|\/workspace/.test(x.txt));
     });
 }
-await t('with a well-formed token: GATC tools/call forwarded once to the Standby /mcp with the original tool name; id preserved', async () => {
-    const before = gatcUp.seen.length;
+await t('with a well-formed token: GATC tools/call is still not forwarded (Standby disabled); 0 upstream, honest error, token not echoed', async () => {
+    const before = gatcUp.seen.length + apifyUp.seen.length;
     const r = await post('/gatc/mcp', { jsonrpc: '2.0', id: 'abc', method: 'tools/call', params: { name: 'list_ads', arguments: { query: 'nike.com' } } }, `Bearer ${TOKEN}`);
-    assert.equal(r.status, 200); assert.equal(r.json.id, 'abc'); assert.match(r.json.result.content[0].text, /ok list_ads/); assert.equal(gatcUp.seen.length - before, 1);
+    assert.equal(r.status, 200); assert.equal(r.json.id, 'abc'); assert.equal(r.json.error.code, -32601);
+    assert.match(r.json.error.message, /mcp\.apify\.com\?tools=xsi\/google-ads-transparency/);
+    assert.ok(!r.txt.includes(TOKEN));
+    assert.equal(gatcUp.seen.length + apifyUp.seen.length, before);
 });
 await t('agent-tools 1.2.0: tools/list = exactly the 3 bundled Actors, no GATC tool; a GATC tool name is rejected locally (0 upstream); xsi--ad-signals-clay via mcp.apify.com session (initialize, initialized, call, delete)', async () => {
     const names = (await post('/agent-tools/mcp', { jsonrpc: '2.0', id: 2, method: 'tools/list' })).json.result.tools.map((x) => x.name);
@@ -108,20 +133,20 @@ await t('agent-tools 1.2.0: tools/list = exactly the 3 bundled Actors, no GATC t
     const g0 = gatcUp.seen.length + apifyUp.seen.length;
     let r = await post('/agent-tools/mcp', { jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'xsi--google-ads-transparency--list_ads', arguments: { query: 'nike.com' } } }, `Bearer ${TOKEN}`);
     assert.equal(r.json.error?.code, -32602, r.txt); assert.equal(gatcUp.seen.length + apifyUp.seen.length, g0, 'removed GATC tool must not reach any upstream');
-    const init = (await post('/agent-tools/mcp', { ...INIT, id: 5 })).json.result; assert.equal(init.serverInfo.version, '1.2.0'); assert.match(init.instructions, /xsi--google-ads-transparency\.apify\.actor\/mcp/); assert.ok(!/xsi Agent Tools: Google Ads Transparency/.test(init.instructions));
+    const init = (await post('/agent-tools/mcp', { ...INIT, id: 5 })).json.result; assert.equal(init.serverInfo.version, '1.2.0'); assert.match(init.instructions, /mcp\.apify\.com\?tools=xsi\/google-ads-transparency/); assert.ok(!/apify\.actor\/mcp/.test(init.instructions)); assert.ok(!/xsi Agent Tools: Google Ads Transparency/.test(init.instructions));
     const before = apifyUp.seen.length;
     r = await post('/agent-tools/mcp', { jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'xsi--ad-signals-clay', arguments: { domains: ['nike.com'] } } }, `Bearer ${TOKEN}`);
     assert.equal(r.status, 200, r.txt); assert.equal(r.json.id, 4); assert.match(r.json.result.content[0].text, /ok xsi--ad-signals-clay/);
     await new Promise((x) => setTimeout(x, 50));
     const s = apifyUp.seen.slice(before); assert.ok(s[0].url.includes('tools=xsi%2Fad-signals-clay')); assert.deepEqual(s.map((x) => x.method), ['POST', 'POST', 'POST', 'DELETE']);
 });
-await t('upstream rejects the token -> 401 to the client, token never echoed', async () => {
+await t('agent-tools: upstream rejects the token -> 401 to the client, token never echoed', async () => {
     const bad = `apify_api_${'Wr0ng'.repeat(6)}`;
-    const r = await post('/gatc/mcp', { jsonrpc: '2.0', id: 9, method: 'tools/call', params: { name: 'list_ads', arguments: { query: 'nike.com' } } }, `Bearer ${bad}`);
+    const r = await post('/agent-tools/mcp', { jsonrpc: '2.0', id: 9, method: 'tools/call', params: { name: 'xsi--ad-signals-clay', arguments: { domains: ['nike.com'] } } }, `Bearer ${bad}`);
     assert.equal(r.status, 401); assert.ok(!r.txt.includes(bad));
 });
-await t('upstream down -> 502 JSON-RPC -32603, clear message', async () => {
-    const r = await sendDown('/gatc/mcp', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${TOKEN}` }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'list_ads', arguments: { query: 'x.com' } } }) });
+await t('agent-tools: upstream down -> 502 JSON-RPC -32603, clear message', async () => {
+    const r = await sendDown('/agent-tools/mcp', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${TOKEN}` }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'xsi--ad-signals-clay', arguments: { domains: ['nike.com'] } } }) });
     assert.equal(r.status, 502); assert.equal((await r.json()).error.code, -32603);
 });
 await t('logs: one line per request, never the token or Authorization header', async () => {
