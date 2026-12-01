@@ -29,32 +29,24 @@ Apify Actor `xsi/google-ads-transparency` by xsi. Store page: https://apify.com/
 
 ## How to call it over MCP
 
-Use the Apify MCP server (`https://mcp.apify.com?tools=xsi/google-ads-transparency` or `https://mcp.apify.com`) and run the Actor with `call-actor`. It is not part of the three-tool xsi-agent-tools bundle. Authenticate with `Authorization: Bearer <your Apify token>`.
+Pin the Actor on Apify's MCP server with `https://mcp.apify.com?tools=xsi/google-ads-transparency`. Per the [Apify MCP documentation](https://docs.apify.com/mcp), the `tools` parameter replaces the default selection, so `call-actor` is not loaded. The Actor is exposed as the tool `xsi--google-ads-transparency`. When that Actor tool is loaded, the server also adds `get-actor-run`, `get-dataset-items`, `get-key-value-store-record` and `abort-actor-run`. Authenticate with `Authorization: Bearer <your Apify token>`. It is not part of the three-tool xsi-agent-tools bundle.
 
-1. Optional: `fetch-actor-details` with `{"actor": "xsi/google-ads-transparency"}` to read the current input schema, README and pricing.
-2. Run it with `call-actor`. Run limits go in `callOptions`, not in the Actor input; `maxTotalChargeUsd` caps what the run can charge.
+Call `xsi--google-ads-transparency` with the Actor's input (fields from the input schema, default build, read 2026-11-30; none are required):
 
 ```json
 {
-  "actor": "xsi/google-ads-transparency",
-  "input": {
-    "domain": "nike.com",
-    "regions": [
-      "US"
-    ],
-    "maxAdsPerQuery": 20,
-    "includeAdText": true
-  },
-  "waitSecs": 30,
-  "callOptions": {
-    "maxTotalChargeUsd": 0.5
-  }
+  "domain": "nike.com",
+  "regions": [
+    "US"
+  ],
+  "maxAdsPerQuery": 20,
+  "includeAdText": true
 }
 ```
 
-3. `call-actor` returns the run status and storage IDs, not the results. Read them with `get-dataset-items` and the run's `datasetId` (supports `limit`, `offset`, `fields`). If the run is not finished within `waitSecs` (0-45 s), poll it with `get-actor-run`; for long jobs start with `waitSecs: 0`.
+The Actor tool starts a run and returns the dataset ID, not the rows. Read them with `get-dataset-items`.
 
-Required input fields: none (see the input schema). The example uses only fields from the Actor's input schema (default build, read 2026-11-30).
+A different configuration is the default server `https://mcp.apify.com` (no `tools` parameter), which does load `call-actor`. Do not use `call-actor` against the pinned `?tools=xsi/google-ads-transparency` URL.
 
 Plain HTTP alternative: `POST https://api.apify.com/v2/acts/xsi~google-ads-transparency/run-sync-get-dataset-items` with the same input as JSON and `Authorization: Bearer <APIFY_TOKEN>`.
 
@@ -71,14 +63,13 @@ Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~google-ads-tr
 | `advertiser` | Advertiser | $0.002 on every plan | One advertiser record (ID, legal name, country, ad count ranges). |
 | `new-ad-alert` | New ad alert | $0.005 on every plan | One newly detected ad in monitor mode, with EU DSA details and ad copy. The first (baseline) run sends no alerts. |
 | `monitor-check` | Monitored target checked | $0.001 on every plan | One advertiser/website checked for new ads in one country (monitor mode), including the baseline run. A check that fails is not billed. |
-| `mcp-tool-call` | MCP tool call | $0.003 on every plan | One successful MCP tool call (ads returned are billed as 'ad', details as 'ad-detail'); empty answers are free. |
 
 On the FREE plan, 1,000 `ad` events cost $1. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan. Prices can change with Apify's notice period: check the Store page or `fetch-actor-details` before a large run.
 
 ## Limits
 
 - Google publishes no official API for the Transparency Center; data comes from its public pages. Ad copy is fetched within a time budget, so headline coverage varies (the README's measured runs of 26 Nov 2026 show 1 to 15 headlines per 25 ads).
-- Run time depends on how fast Google serves ad previews: the README measured 23-61 s for nike.com and 114-213 s for 5 websites on 26 Nov 2026. With `call-actor` and the default `waitSecs` (30), check the run with `get-actor-run` if it is not finished.
+- Run time depends on how fast Google serves ad previews: the README measured 23-61 s for nike.com and 114-213 s for 5 websites on 26 Nov 2026. If the run is not finished when the tool returns, poll it with `get-actor-run`.
 - Video and image ads have no text headline in Google's preview.
 - Empty results, duplicates and failed runs are free.
 

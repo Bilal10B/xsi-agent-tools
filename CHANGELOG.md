@@ -4,7 +4,10 @@
 
 ### Changed
 
-- Removed the unverified dedicated MCP URL `https://xsi--google-ads-transparency.apify.actor/mcp` from this site (`llms.txt`, `llms-full.txt`, `README.md`, `index.html`, the Google Ads Transparency tool page, its skill, its guide pages, and the comparison guide). Proof: `GET /v2/acts/xsi~google-ads-transparency` returns `actorStandby.isEnabled=false` and `standbyUrl=null`. Google Ads Transparency remains usable via the Apify API and the Apify MCP server `https://mcp.apify.com?tools=xsi/google-ads-transparency` ([Apify MCP docs](https://docs.apify.com/mcp); the Actor's `actorPermissionLevel` is `LIMITED_PERMISSIONS`, so it is not among the full-permission Actors excluded from that server).
+- Removed the unverified dedicated MCP URL `https://xsi--google-ads-transparency.apify.actor/mcp` (retirée le 01/12/2026) from this site (`llms.txt`, `llms-full.txt`, `README.md`, `index.html`, the Google Ads Transparency tool page, its skill, its guide pages, and the comparison guide). Proof: `GET /v2/acts/xsi~google-ads-transparency` returns `actorStandby.isEnabled=false` and `standbyUrl=null`. Google Ads Transparency remains usable via the Apify API and the Apify MCP server `https://mcp.apify.com?tools=xsi/google-ads-transparency` ([Apify MCP docs](https://docs.apify.com/mcp); the Actor's `actorPermissionLevel` is `LIMITED_PERMISSIONS`, so it is not among the full-permission Actors excluded from that server).
+- Price tables no longer list the `mcp-tool-call` / « MCP tool call » row. That event still exists in the live `pricingInfos` (GET 2026-12-01, Europe/Brussels, $0.003), but it can only be charged by the Actor's own Standby MCP server, which is disabled. Published prices are the run events only (`ad`, `ad-detail`, `ad-text`, `media-file`, `advertiser`, `new-ad-alert`, `monitor-check`).
+- MCP instructions for `https://mcp.apify.com?tools=xsi/google-ads-transparency` no longer mention `call-actor` on that URL: the `tools` parameter replaces the default set, so `call-actor` is not loaded. The Actor is exposed as `xsi--google-ads-transparency`, plus `get-actor-run`, `get-dataset-items`, `get-key-value-store-record` and `abort-actor-run` ([Apify MCP docs](https://docs.apify.com/mcp)).
+- Historical CHANGELOG entries that still quote the dedicated URL or « its own MCP server » keep that text as history, marked « retirée le 01/12/2026 ».
 
 Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
 
@@ -34,7 +37,7 @@ Pay per result. No xsi subscription; volume discount tiers require a paid Apify 
 ### Removed
 
 - Six Actors with 0 users over 30 days are no longer listed on this site: RSS Feed Reader, Sitemap URL Extractor, PDF to Markdown, Website Brand Kit, Domain RDAP Checker and Tech Stack Detector. Their tool pages, skills, two guides (sitemap, PDF) and archive/pricing mentions are removed. They will be made private on the Apify Store only after this change is live.
-- The public catalogue is the four showcase tools: Google Ads Transparency, Ad Signals for Clay, AI Visibility Tracker and Agent Readiness Audit. The bundled MCP URL is `https://mcp.apify.com?tools=xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit` (Google Ads Transparency keeps its own MCP server).
+- The public catalogue is the four showcase tools: Google Ads Transparency, Ad Signals for Clay, AI Visibility Tracker and Agent Readiness Audit. The bundled MCP URL is `https://mcp.apify.com?tools=xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit` (Google Ads Transparency keeps its own MCP server; retirée le 01/12/2026).
 
 Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
 
@@ -44,7 +47,7 @@ Pay per result. No xsi subscription; volume discount tiers require a paid Apify 
 ### Removed
 
 - **Google Ads Transparency (`xsi/google-ads-transparency`) is no longer part of this bundle.** It is removed from the `mcp.apify.com` remote (`?tools=` now lists `xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit`) and from the façade catalog (`/agent-tools/mcp`, 3 tools instead of 7). Nothing changes on the Actor itself.
-- Use its own MCP server instead: registry entry [`io.github.xsi-hq/google-ads-transparency`](https://github.com/xsi-hq/google-ads-transparency-mcp), remote `https://xsi--google-ads-transparency.apify.actor/mcp` (and, once deployed, the token-free listing façade `https://xsi-mcp.xsi-ai.workers.dev/gatc/mcp`). Same Apify token, same prices.
+- Use its own MCP server instead: registry entry [`io.github.xsi-hq/google-ads-transparency`](https://github.com/xsi-hq/google-ads-transparency-mcp), remote `https://xsi--google-ads-transparency.apify.actor/mcp` (retirée le 01/12/2026) (and, once deployed, the token-free listing façade `https://xsi-mcp.xsi-ai.workers.dev/gatc/mcp`). Same Apify token, same prices.
 
 ### Changed
 

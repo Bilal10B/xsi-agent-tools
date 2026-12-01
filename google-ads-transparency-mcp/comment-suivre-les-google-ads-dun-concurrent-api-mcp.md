@@ -128,7 +128,7 @@ L’Actor est utilisable depuis un agent IA via le serveur MCP d’Apify (Stream
 }
 ```
 
-Demandez à l’agent d’exécuter `xsi/google-ads-transparency` avec `call-actor`, puis de lire les lignes avec `get-dataset-items`. Voir la [documentation MCP d’Apify](https://docs.apify.com/mcp).
+Cette URL charge l’Actor comme l’outil `xsi--google-ads-transparency`. Le paramètre `tools` remplace la sélection par défaut, donc `call-actor` n’est pas chargé. Le serveur ajoute aussi `get-actor-run`, `get-dataset-items`, `get-key-value-store-record` et `abort-actor-run`. Voir la [documentation MCP d’Apify](https://docs.apify.com/mcp).
 
 On peut alors demander à un agent : « Quelles nouvelles pubs Nike a-t-il lancées aux États-Unis et en Allemagne depuis le 1er novembre ? » ou « Compare le volume de pubs adidas.com au Royaume-Uni et en France. »
 
@@ -142,7 +142,6 @@ On ne paie que les résultats. Le calcul et le proxy sont inclus. Pas de frais d
 | Pub avec détails UE (remplace le prix « pub ») | 0,0015 $ (0,001 $ en GOLD) |
 | Texte lu par OCR (option, désactivée par défaut), seulement s’il est trouvé | 0,001 $ |
 | Alerte nouvelle pub (mode monitor) | 0,005 $ |
-| Appel d’outil MCP | 0,003 $, plus les événements ci-dessus |
 
 Un run ne dépasse jamais *Max ads per query*, *Max items* ou *Max cost per run*. Les résultats vides ou en échec ne sont pas facturés.
 

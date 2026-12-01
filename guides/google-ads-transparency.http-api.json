@@ -1,6 +1,6 @@
 {
   "format": "xsi-clay-http-api-column-config/v1",
-  "importNote": "Clay does not document importing a table or an HTTP API column from a JSON file. This file is a configuration annex to copy by hand into Clay (Add enrichment \u2192 HTTP API \u2192 Configure). It is not an official Clay template format.",
+  "importNote": "Clay does not document importing a table or an HTTP API column from a JSON file. This file is a configuration annex to copy by hand into Clay (Add enrichment → HTTP API → Configure). It is not an official Clay template format.",
   "actor": {
     "storeId": "xsi/google-ads-transparency",
     "apiId": "xsi~google-ads-transparency",
@@ -143,9 +143,6 @@
       },
       "monitor-check": {
         "allTiersUsd": 0.001
-      },
-      "mcp-tool-call": {
-        "allTiersUsd": 0.003
       }
     },
     "minimalMaxTotalChargeUsd": 0.01,

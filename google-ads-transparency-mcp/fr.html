@@ -139,12 +139,12 @@ for ad in client.dataset(run[&quot;defaultDatasetId&quot;]).iterate_items():
     }
   }
 }</code></pre>
-<p>Demandez à l’agent d’exécuter <code>xsi/google-ads-transparency</code> avec <code>call-actor</code>, puis de lire les lignes avec <code>get-dataset-items</code>. Voir la <a href="https://docs.apify.com/mcp">documentation MCP d’Apify</a>.</p>
+<p>Cette URL charge l’Actor comme l’outil <code>xsi--google-ads-transparency</code>. Le paramètre <code>tools</code> remplace la sélection par défaut, donc <code>call-actor</code> n’est pas chargé. Le serveur ajoute aussi <code>get-actor-run</code>, <code>get-dataset-items</code>, <code>get-key-value-store-record</code> et <code>abort-actor-run</code>. Voir la <a href="https://docs.apify.com/mcp">documentation MCP d’Apify</a>.</p>
 <p>On peut alors demander à un agent : « Quelles nouvelles pubs Nike a-t-il lancées aux États-Unis et en Allemagne depuis le 1er novembre ? » ou « Compare le volume de pubs adidas.com au Royaume-Uni et en France. »</p>
 <h2>Tarifs (prix affichés)</h2>
 <p>On ne paie que les résultats. Le calcul et le proxy sont inclus. Pas de frais de lancement.</p>
 <p><strong>Paiement au résultat. Aucun abonnement xsi ; les paliers de remise sur volume exigent un plan Apify payant.</strong> <span lang="en">(Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.)</span></p>
-<table><thead><tr><th>Événement</th><th>Prix</th></tr></thead><tbody><tr><td>Pub (texte inclus)</td><td>0,001 $ (0,0007 $ en GOLD)</td></tr><tr><td>Pub avec détails UE (remplace le prix « pub »)</td><td>0,0015 $ (0,001 $ en GOLD)</td></tr><tr><td>Texte lu par OCR (option désactivée par défaut), seulement s’il est trouvé</td><td>0,001 $</td></tr><tr><td>Appel d’outil MCP</td><td>0,003 $, plus les événements ci-dessus</td></tr></tbody></table>
+<table><thead><tr><th>Événement</th><th>Prix</th></tr></thead><tbody><tr><td>Pub (texte inclus)</td><td>0,001 $ (0,0007 $ en GOLD)</td></tr><tr><td>Pub avec détails UE (remplace le prix « pub »)</td><td>0,0015 $ (0,001 $ en GOLD)</td></tr><tr><td>Texte lu par OCR (option désactivée par défaut), seulement s’il est trouvé</td><td>0,001 $</td></tr></tbody></table>
 <p>Un run ne dépasse jamais <em>Max ads per query</em>, <em>Max items</em> ou <em>Max cost per run</em>. Les résultats vides ou en échec ne sont pas facturés.</p>
 <h2>Avertissement</h2>
 <p>Il s’agit de données publiques du Ads Transparency Center de Google. Ce n’est pas un accès au compte pub privé de qui que ce soit. Les impressions sont des fourchettes officielles publiées par Google au titre du DSA ; elles ne sont en général disponibles qu’après environ 90 jours, ce sont des fourchettes et non des comptes exacts, et elles ne sont pas publiées hors UE. Ouvrez toujours l’URL officielle <code>transparencyUrl</code> pour vérifier une fiche.</p>

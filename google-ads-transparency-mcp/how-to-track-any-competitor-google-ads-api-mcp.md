@@ -128,7 +128,7 @@ The Actor is usable from AI agents through Apify's MCP server (Streamable HTTP):
 }
 ```
 
-Ask the agent to run `xsi/google-ads-transparency` with `call-actor`, then read the rows with `get-dataset-items`. See the [Apify MCP documentation](https://docs.apify.com/mcp).
+This URL loads the Actor as the tool `xsi--google-ads-transparency`. The `tools` parameter replaces the default selection, so `call-actor` is not loaded. The server also adds `get-actor-run`, `get-dataset-items`, `get-key-value-store-record` and `abort-actor-run`. See the [Apify MCP documentation](https://docs.apify.com/mcp).
 
 An agent can then be asked, for example: “What new ads has Nike run in the US and Germany since 1 November?” or “Compare adidas.com ad volume in the UK and France.”
 
@@ -142,7 +142,6 @@ You only pay for results. Compute and proxy are included. No start fee.
 | Ad with EU details (replaces the ad price) | $0.0015 ($0.001 on GOLD) |
 | Ad copy read by OCR (opt-in, off by default), only when text is found | $0.001 |
 | New-ad alert (monitor mode) | $0.005 |
-| MCP tool call | $0.003, plus the events above |
 
 *Prices updated on 26 Nov 2026 (v2.1). The Apify Store page is the reference.*
 
