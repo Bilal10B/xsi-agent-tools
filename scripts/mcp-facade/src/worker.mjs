@@ -1,8 +1,10 @@
 // xsi MCP façade (VGX-18c). Cloudflare-Workers-style module (export default { fetch }), no dependency.
 // - initialize, ping, notifications/*, tools/list: answered from a STATIC catalog bundled with the code. No network, no Apify call,
 //   no token needed, so an anonymous request can never wake an Apify Standby container or create a run (0 $ for xsi).
-// - tools/call: requires the caller's own Apify token (Authorization: Bearer apify_api_…); without it -> HTTP 401 locally, nothing sent upstream.
-//   With it, the call is forwarded to the existing remote (GATC Standby /mcp, or mcp.apify.com for the other Actors); the caller pays the run.
+// - /gatc/mcp: tools/list is empty and tools/call is never forwarded. Actor Standby is disabled; clients must use
+//   https://mcp.apify.com?tools=xsi/google-ads-transparency (with their own Apify token) to run the Actor.
+// - /agent-tools/mcp tools/call: requires the caller's own Apify token (Authorization: Bearer apify_api_…); without it -> HTTP 401 locally, nothing sent upstream.
+//   With it, the call is forwarded to mcp.apify.com for the bundled Actors; the caller pays the run.
 // - The token is never logged, echoed, stored or put in an error message.
 import CATALOGS from './catalogs.json' with { type: 'json' };
 
@@ -14,9 +16,10 @@ const LATEST = '2025-06-18';
 const MAX_BODY = 1_000_000;
 const PATHS = { '/gatc/mcp': 'gatc', '/agent-tools/mcp': 'agent-tools' };
 const INSTRUCTIONS = {
-    gatc: 'Public Google Ads Transparency Center data (read-only). Listing tools is free and needs no token. Calling a tool needs your Apify API token (Authorization: Bearer …). Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.',
-    'agent-tools': 'xsi Agent Tools: Google Ads signals for Clay, ChatGPT brand visibility, AI-agent readiness audits. Full Google Ads Transparency data (ad lists, ad details, new-ad monitoring) is a separate MCP server: https://xsi--google-ads-transparency.apify.actor/mcp. Listing tools is free and needs no token. Calling a tool needs your Apify API token (Authorization: Bearer …). Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.',
+    gatc: 'This façade answers initialize, tools/list and ping only. It does not expose callable Google Ads Transparency tools (Actor Standby is disabled). To run the Actor, use Apify\'s MCP server https://mcp.apify.com?tools=xsi/google-ads-transparency with Authorization: Bearer <your Apify API token> (https://console.apify.com/settings/integrations). Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.',
+    'agent-tools': 'xsi Agent Tools: Google Ads signals for Clay, ChatGPT brand visibility, AI-agent readiness audits. Full Google Ads Transparency data is a separate Actor: use https://mcp.apify.com?tools=xsi/google-ads-transparency, not this path. Listing tools is free and needs no token. Calling a tool on this path needs your Apify API token (Authorization: Bearer …). Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.',
 };
+const GATC_CALL_HELP = 'tools/call is not available on this façade (Actor Standby is disabled). To run the Actor, use https://mcp.apify.com?tools=xsi/google-ads-transparency with Authorization: Bearer <your Apify API token>. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.';
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'POST, GET, OPTIONS', 'access-control-allow-headers': 'content-type, accept, authorization, mcp-session-id, mcp-protocol-version', 'access-control-expose-headers': 'mcp-session-id, www-authenticate' };
 const json = (obj, status = 200, extra = {}) => new Response(obj === null ? null : (obj.raw ?? (Array.isArray(obj) ? `[${obj.map((o) => o.raw ?? JSON.stringify(o)).join(',')}]` : JSON.stringify(obj))), { status, headers: { ...(obj === null ? {} : { 'content-type': 'application/json' }), 'cache-control': 'no-store', ...CORS, ...extra } });
 const rpcError = (id, code, message) => ({ jsonrpc: '2.0', id: id ?? null, error: { code, message } });
@@ -55,20 +58,18 @@ async function readRpc(res) { // upstream answers JSON or SSE (text/event-stream
 
 async function forward(server, msg, token, env, ctx) {
     const route = CATALOGS[server].routes[msg.params.name];
+    if (route.upstream !== 'apify' || !route.actor) return { status: 200, body: rpcError(msg.id, -32601, 'This tool cannot be called on this façade.') };
     const headers = { 'content-type': 'application/json', accept: 'application/json, text/event-stream', authorization: `Bearer ${token}`, 'user-agent': 'xsi-mcp-facade/1.0' };
     const call = { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { ...msg.params, name: route.tool } };
-    let url; let session = null;
-    if (route.upstream === 'gatc') url = env.GATC_UPSTREAM ?? 'https://xsi--google-ads-transparency.apify.actor/mcp'; // stateless server: direct tools/call
-    else {
-        url = `${env.APIFY_MCP_UPSTREAM ?? 'https://mcp.apify.com/'}?tools=${encodeURIComponent(route.actor)}`;
-        const init = await fetch(url, { method: 'POST', headers, body: JSON.stringify({ jsonrpc: '2.0', id: 0, method: 'initialize', params: { protocolVersion: LATEST, capabilities: {}, clientInfo: { name: 'xsi-mcp-facade', version: '1.0' } } }) });
-        if (init.status === 401 || init.status === 403) return { status: 401, body: rpcError(msg.id, -32001, 'The upstream rejected this Apify token. ' + AUTH_HELP) };
-        if (!init.ok) return { status: 502, body: rpcError(msg.id, -32603, `Upstream unavailable (HTTP ${init.status}). Not billed by xsi. Try again later.`) };
-        session = init.headers.get('mcp-session-id'); await init.text();
-        if (session) headers['mcp-session-id'] = session;
-        headers['mcp-protocol-version'] = LATEST;
-        await fetch(url, { method: 'POST', headers, body: JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }) }).then((r) => r.text()).catch(() => {});
-    }
+    let session = null;
+    const url = `${env.APIFY_MCP_UPSTREAM ?? 'https://mcp.apify.com/'}?tools=${encodeURIComponent(route.actor)}`;
+    const init = await fetch(url, { method: 'POST', headers, body: JSON.stringify({ jsonrpc: '2.0', id: 0, method: 'initialize', params: { protocolVersion: LATEST, capabilities: {}, clientInfo: { name: 'xsi-mcp-facade', version: '1.0' } } }) });
+    if (init.status === 401 || init.status === 403) return { status: 401, body: rpcError(msg.id, -32001, 'The upstream rejected this Apify token. ' + AUTH_HELP) };
+    if (!init.ok) return { status: 502, body: rpcError(msg.id, -32603, `Upstream unavailable (HTTP ${init.status}). Not billed by xsi. Try again later.`) };
+    session = init.headers.get('mcp-session-id'); await init.text();
+    if (session) headers['mcp-session-id'] = session;
+    headers['mcp-protocol-version'] = LATEST;
+    await fetch(url, { method: 'POST', headers, body: JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }) }).then((r) => r.text()).catch(() => {});
     try {
         const res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(call) });
         if (res.status === 401 || res.status === 403) { await res.text(); return { status: 401, body: rpcError(msg.id, -32001, 'The upstream rejected this Apify token. ' + AUTH_HELP) }; }
@@ -85,6 +86,7 @@ async function handle(server, msg, token, env, ctx) {
     if (!msg || typeof msg !== 'object' || msg.jsonrpc !== '2.0' || typeof msg.method !== 'string') return { status: 400, body: rpcError(msg?.id, -32600, 'Invalid request: expected a JSON-RPC 2.0 object with a "method".') };
     if (msg.method.startsWith('notifications/')) return { status: 202, body: null };
     if (msg.method !== 'tools/call') return { status: 200, body: local(server, msg) };
+    if (server === 'gatc') return { status: 200, body: rpcError(msg.id, -32601, GATC_CALL_HELP) }; // never forwarded, even with a token (Standby is disabled)
     const p = msg.params;
     if (!p || typeof p !== 'object' || typeof p.name !== 'string') return { status: 200, body: rpcError(msg.id, -32602, 'Invalid params: tools/call needs params.name (string) and params.arguments (object).') };
     if (!CATALOGS[server].routes[p.name]) return { status: 200, body: rpcError(msg.id, -32602, `Unknown tool "${p.name.slice(0, 80)}". Call tools/list for the available tools.`) };
