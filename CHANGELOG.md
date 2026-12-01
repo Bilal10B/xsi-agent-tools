@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — 2026-12-01 (FX-45, pending Quality gate; do not merge to main before a PASS)
+
+### Changed
+
+- Removed the unverified dedicated MCP URL `https://xsi--google-ads-transparency.apify.actor/mcp` from this site (`llms.txt`, `llms-full.txt`, `README.md`, `index.html`, the Google Ads Transparency tool page, its skill, its guide pages, and the comparison guide). Proof: `GET /v2/acts/xsi~google-ads-transparency` returns `actorStandby.isEnabled=false` and `standbyUrl=null`. Google Ads Transparency remains usable via the Apify API and the Apify MCP server `https://mcp.apify.com?tools=xsi/google-ads-transparency` ([Apify MCP docs](https://docs.apify.com/mcp); the Actor's `actorPermissionLevel` is `LIMITED_PERMISSIONS`, so it is not among the full-permission Actors excluded from that server).
+
+Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
+
+
 ## Unreleased — 2026-12-01 (FX-39, pending Quality gate; do not merge to main before a PASS)
 
 ### Added

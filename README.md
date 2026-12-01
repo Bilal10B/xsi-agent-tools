@@ -22,7 +22,7 @@ All tools at once (Apify MCP server, Streamable HTTP):
 }
 ```
 
-One tool only: `https://mcp.apify.com?tools=xsi/<tool-name>`. Google Ads Transparency is not in this bundle: it has its own MCP server, `https://xsi--google-ads-transparency.apify.actor/mcp` (same Apify token; see [google-ads-transparency-mcp](https://github.com/xsi-hq/google-ads-transparency-mcp)). Get a token at https://console.apify.com/settings/integrations (the free plan includes monthly credit). Agents without an account can buy a capped prepaid token with x402 or a card at https://agi.apify.com.
+One tool only: `https://mcp.apify.com?tools=xsi/<tool-name>`. Google Ads Transparency is not in the three-tool bundle above; call it on its own via the Apify MCP server, `https://mcp.apify.com?tools=xsi/google-ads-transparency` (same Apify token; see [google-ads-transparency-mcp](https://github.com/xsi-hq/google-ads-transparency-mcp)). Get a token at https://console.apify.com/settings/integrations (the free plan includes monthly credit). Agents without an account can buy a capped prepaid token with x402 or a card at https://agi.apify.com.
 
 Plain HTTP:
 
