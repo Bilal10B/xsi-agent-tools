@@ -4,6 +4,22 @@
 # main has a Quality PASS for the CONTENT_SHA of the commit that contains
 # this workflow (see scripts/QUALITY-GATE.md). Until then this file lives
 # on the gate-lock branch only.
+#
+# FX-41: on pull_request, a missing verdict must not fail the workflow
+# (failed runs email the triggering user, see
+# https://docs.github.com/en/actions/concepts/workflows-and-actions/notifications-for-workflow-runs
+# and
+# https://docs.github.com/en/subscriptions-and-notifications/how-tos/managing-github-actions-notifications).
+# The job exits 0 and posts a commit status "quality-verdict" = pending
+# via the Statuses API (recommended over a hand-made check run:
+# https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks).
+# pending does not send a "workflow failed" mail. skipped/neutral MUST
+# NOT be used: they count as success for required checks
+# (https://docs.github.com/en/pull-requests/reference/status-checks
+# and
+# https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).
+# On push to main / workflow_dispatch, the gate stays fail-closed: no
+# verdict => job failure, and build/deploy do not run.
 name: Deploy site to GitHub Pages
 
 on:
@@ -18,6 +34,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  statuses: write
 
 concurrency:
   group: pages-${{ github.ref }}
@@ -37,7 +54,20 @@ jobs:
         with:
           fetch-depth: 0
       - name: Verify Quality PASS for CONTENT_SHA
-        run: python3 scripts/quality_gate.py --repo . --commit HEAD
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            # Stamp the PR head SHA (required checks are evaluated on it),
+            # not GITHUB_SHA (the merge commit on pull_request).
+            python3 scripts/quality_gate.py --repo . --commit HEAD \
+              --on-missing pending \
+              --report-status quality-verdict \
+              --target-sha "${{ github.event.pull_request.head.sha }}"
+          else
+            python3 scripts/quality_gate.py --repo . --commit HEAD
+          fi
 
   build:
     name: Build Pages artifact
