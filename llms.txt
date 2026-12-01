@@ -1,6 +1,6 @@
 # xsi Agent Tools
 
-> 7 pay-per-result data tools for AI agents on Apify: Google Ads Transparency, Google Ads signals for Clay, AI visibility (GEO), AI agent readiness, tech stack, brand kits (logo, colours), domain RDAP. Public/official sources only. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan. MCP: https://mcp.apify.com?tools=xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit,xsi/tech-stack-detector,xsi/website-brand-kit,xsi/domain-rdap-checker (Google Ads Transparency has its own MCP server: https://xsi--google-ads-transparency.apify.actor/mcp)
+> 4 pay-per-result data tools for AI agents on Apify: Google Ads Transparency, Google Ads signals for Clay, AI visibility (GEO), AI agent readiness. Public/official sources only. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan. MCP: https://mcp.apify.com?tools=xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit (Google Ads Transparency has its own MCP server: https://xsi--google-ads-transparency.apify.actor/mcp)
 
 ## Marketing, ads and AI search (GEO)
 
@@ -9,11 +9,6 @@
 - [AI Visibility Tracker: ChatGPT](https://apify.com/xsi/ai-visibility-tracker): Measures brand mentions in AI answers: sends your buyers' questions to ChatGPT through its API, then reports whether your brand is mentioned, its position, cited sources, competitors named instead and tone, plus share of voice. Price: $0.008 per prompt check (BYOK).
 - [AI Agent Readiness Audit: GPTBot, llms.txt, Schema](https://apify.com/xsi/agent-readiness-audit): Scores how well AI assistants, AI search crawlers and AI shopping agents can read a website (0–100): AI crawler rules in robots.txt, bot walls, JavaScript-only content, schema.org, llms.txt, sitemap, OpenGraph, MCP/OpenAPI discovery, with fixes sorted by impact. Price: $4 / 1,000 sites.
 
-## More tools
-
-- [Tech Stack Detector: BuiltWith & Wappalyzer Alternative](https://apify.com/xsi/tech-stack-detector): Detects the technologies a website uses (CMS, e-commerce platform, analytics, frameworks, CDN, payment and marketing tools) from 7,724 open-source fingerprints, plus DNS signals: email provider, SPF tools, verified services and DMARC. Price: $1.20 / 1,000 sites.
-- [Website Brand Kit: Logo, Colors, Fonts & Socials](https://apify.com/xsi/website-brand-kit): Extracts a company's brand assets from its website: logo, favicons, Open Graph image, theme colours, name, description, language and the company's official social profile links. Price: $1 / 1,000 sites.
-- [Domain Availability Checker: RDAP Lookup & Expiry](https://apify.com/xsi/domain-rdap-checker): Checks domain availability and registration data from official RDAP registries: available or registered, expiry date, registrar, status codes and nameservers, in bulk. Price: $0.40 / 1,000 domains.
 
 ## Optional
 
@@ -33,7 +28,4 @@
 - [ad-signals-clay skill](https://tools.xsi-ai.com/skills/ad-signals-clay/SKILL.md)
 - [agent-readiness-audit skill](https://tools.xsi-ai.com/skills/agent-readiness-audit/SKILL.md)
 - [ai-visibility-tracker skill](https://tools.xsi-ai.com/skills/ai-visibility-tracker/SKILL.md)
-- [domain-rdap-checker skill](https://tools.xsi-ai.com/skills/domain-rdap-checker/SKILL.md)
 - [google-ads-transparency skill](https://tools.xsi-ai.com/skills/google-ads-transparency/SKILL.md)
-- [tech-stack-detector skill](https://tools.xsi-ai.com/skills/tech-stack-detector/SKILL.md)
-- [website-brand-kit skill](https://tools.xsi-ai.com/skills/website-brand-kit/SKILL.md)
