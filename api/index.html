@@ -29,6 +29,8 @@
 <meta name="twitter:description" content="The full audit is the public Apify Actor xsi/agent-readiness-audit (20 checks, a 0–100 score, fixes). There is no xsi endpoint and no xsi key: you call Apify&#x27;s official endpoints directly with your own Apify API token. xsi runs no proxy and no extra server.">
 <meta name="twitter:image" content="https://tools.xsi-ai.com/assets/og/xsi-agent-tools-1200x630.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Calling the AI Agent Readiness Audit through Apify (REST and MCP)", "description": "The full audit is the public Apify Actor xsi/agent-readiness-audit (20 checks, a 0–100 score, fixes). There is no xsi endpoint and no xsi key: you call Apify's official endpoints directly with your own Apify API token. xsi runs no proxy and no extra server.", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "author": {"@id": "https://tools.xsi-ai.com/#org"}, "publisher": {"@id": "https://tools.xsi-ai.com/#org"}, "mainEntityOfPage": "https://tools.xsi-ai.com/api/", "url": "https://tools.xsi-ai.com/api/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://tools.xsi-ai.com/#org", "name": "xsi", "url": "https://tools.xsi-ai.com/", "description": "xsi is an independent publisher of pay-per-result data tools for AI agents, RAG pipelines and growth teams, available as Actors on the Apify Store. Every xsi tool uses public or official data sources, charges only for results (errors are free, no start fee) and works over MCP, the Apify API, Zapier, Make and n8n.", "founder": {"@type": "Person", "name": "Bilal Belferkous"}, "sameAs": ["https://apify.com/xsi", "https://github.com/xsi-hq/xsi-agent-tools", "https://mcpservers.org/servers/apify-com-xsi-google-ads-transparency"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "xsi Agent Tools", "url": "https://tools.xsi-ai.com/", "publisher": {"@id": "https://tools.xsi-ai.com/#org"}}</script>
 <style>
 :root{color-scheme:light dark;--bg:#fff;--card:#fff;--th:#f1f3f4;--th-ink:#3c4043;--rowh:#fbfbfc;--us:#fafaff;--ink:#14161c;--ink2:#4a4f5c;--line:#e3e5ea;--soft:#f5f6f8;--brand:#5b5bd6;--brand-d:#4343b8;--link:#3d3dc4;--hero:#05060b;--lav:#b9b8f2;--ok:#0f7b4f}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;background:var(--bg)}
@@ -282,12 +284,12 @@ main a,main p,main li,main dd,main td,main pre,main code{overflow-wrap:anywhere;
 </dl>
 
 <h2 id="openapi">How the OpenAPI schemas relate to the Actor's files</h2>
-<p>This was checked mechanically by <code>docs/gen-openapi-apify-ara.py</code>, which generates the OpenAPI from these files and prints every difference:</p>
+<p>The OpenAPI schemas were checked against the public build 1.0.7 (<code>GET https://api.apify.com/v2/actor-builds/PdbbPKUSKWvmhDfnq</code>, read-only, without running the Actor) on 01/12/2026. Differences:</p>
 <ul>
 <li><code>components.schemas.AraInput</code> is <code>input_schema.json</code>, except that the Apify UI keywords <code>schemaVersion</code>, <code>editor</code> and <code>prefill</code> are renamed <code>x-apify-schemaVersion</code>, <code>x-apify-editor</code> and <code>x-apify-prefill</code>, with the same values. OpenAPI 3.1 rejects unknown keywords. There are no other differences: <code>urls</code> has no <code>items</code> or <code>maxItems</code> constraint in the Actor's file, so it has none here either. The limit of 5,000 URLs is stated in the description text and enforced by the Actor's code.</li>
 <li><code>components.schemas.AraItem</code> is the <code>fields</code> object of <code>dataset_schema.json</code>, with one change: the description's "errorType/error" becomes "error_type/error", which is the real name of the output field. The Actor's own file will be corrected after its freeze ends (13/12/2026).</li>
 </ul>
-<p>The Actor's local <code>.actor/</code> files are identical to those of the public build 1.0.7. This was checked on 01/12/2026 with the read-only public request <code>GET https://api.apify.com/v2/actor-builds/&lt;build id&gt;</code>, without running the Actor.</p>
+<p>The same check can be repeated against that public build. A generator used internally (<code>docs/gen-openapi-apify-ara.py</code>, in a private repository) produces this document from the Actor schema files and prints every difference; it is not required to verify the page.</p>
 <p>Machine-readable version: <a href="openapi.json"><code>openapi.json</code></a> (OpenAPI 3.1; <code>redocly lint</code>: valid, no warnings).</p>
 
 <h2 id="price">Price (pay per event, from the Actor's pricing)</h2>
