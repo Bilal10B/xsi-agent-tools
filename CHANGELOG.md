@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — 2026-12-01 (FX-37, pending Quality gate; do not merge to main before a PASS)
+
+### Removed
+
+- Six Actors with 0 users over 30 days are no longer listed on this site: RSS Feed Reader, Sitemap URL Extractor, PDF to Markdown, Website Brand Kit, Domain RDAP Checker and Tech Stack Detector. Their tool pages, skills, two guides (sitemap, PDF) and archive/pricing mentions are removed. They will be made private on the Apify Store only after this change is live.
+- The public catalogue is the four showcase tools: Google Ads Transparency, Ad Signals for Clay, AI Visibility Tracker and Agent Readiness Audit. The bundled MCP URL is `https://mcp.apify.com?tools=xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit` (Google Ads Transparency keeps its own MCP server).
+
+Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
+
+
 ## 1.2.0 — unreleased (VGX-18c remote, pending Quality gate; publish after the façade Worker is live)
 
 ### Removed

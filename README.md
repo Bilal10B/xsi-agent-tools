@@ -3,7 +3,7 @@
 Pay-per-use data tools for AI agents, RAG pipelines and growth teams, published by **xsi** on the [Apify Store](https://apify.com/xsi).
 Every tool uses public or official sources only (no logins, no CAPTCHA bypass), charges only for results (errors are free), has no start fee and works through the Apify API, **MCP**, Zapier, Make, n8n and LangChain.
 
-**7 tools.** Prices below are the base (FREE plan) price per result; higher Apify plans pay less. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
+**4 tools.** Prices below are the base (FREE plan) price per result; higher Apify plans pay less. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
 
 ## Use them from any MCP client
 
@@ -13,7 +13,7 @@ All tools at once (Apify MCP server, Streamable HTTP):
 {
   "mcpServers": {
     "xsi-agent-tools": {
-      "url": "https://mcp.apify.com?tools=xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit,xsi/tech-stack-detector,xsi/website-brand-kit,xsi/domain-rdap-checker",
+      "url": "https://mcp.apify.com?tools=xsi/ad-signals-clay,xsi/ai-visibility-tracker,xsi/agent-readiness-audit",
       "headers": {
         "Authorization": "Bearer YOUR_APIFY_TOKEN"
       }
@@ -27,9 +27,9 @@ One tool only: `https://mcp.apify.com?tools=xsi/<tool-name>`. Google Ads Transpa
 Plain HTTP:
 
 ```bash
-curl -X POST 'https://api.apify.com/v2/acts/xsi~tech-stack-detector/run-sync-get-dataset-items' \
+curl -X POST 'https://api.apify.com/v2/acts/xsi~ad-signals-clay/run-sync-get-dataset-items' \
   -H 'Authorization: Bearer YOUR_APIFY_TOKEN' -H 'Content-Type: application/json' \
-  -d '{"urls": ["apify.com"]}'
+  -d '{"domains": ["hubspot.com", "notion.so", "linear.app"], "region": "anywhere"}'
 ```
 
 ## Marketing, ads and AI search (GEO)
@@ -41,13 +41,6 @@ curl -X POST 'https://api.apify.com/v2/acts/xsi~tech-stack-detector/run-sync-get
 | [AI Visibility Tracker: ChatGPT](https://apify.com/xsi/ai-visibility-tracker) | Measures brand mentions in AI answers: sends your buyers' questions to ChatGPT through its API, then reports whether your brand is mentioned, its position, cited sources, competitors named instead and tone, plus share of voice. | $0.008 per prompt check (BYOK) |
 | [AI Agent Readiness Audit: GPTBot, llms.txt, Schema](https://apify.com/xsi/agent-readiness-audit) | Scores how well AI assistants, AI search crawlers and AI shopping agents can read a website (0–100): AI crawler rules in robots.txt, bot walls, JavaScript-only content, schema.org, llms.txt, sitemap, OpenGraph, MCP/OpenAPI discovery, with fixes sorted by impact. | $4 / 1,000 sites |
 
-## More tools
-
-| Tool | What it does | Price |
-|---|---|---|
-| [Tech Stack Detector: BuiltWith & Wappalyzer Alternative](https://apify.com/xsi/tech-stack-detector) | Detects the technologies a website uses (CMS, e-commerce platform, analytics, frameworks, CDN, payment and marketing tools) from 7,724 open-source fingerprints, plus DNS signals: email provider, SPF tools, verified services and DMARC. | $1.20 / 1,000 sites |
-| [Website Brand Kit: Logo, Colors, Fonts & Socials](https://apify.com/xsi/website-brand-kit) | Extracts a company's brand assets from its website: logo, favicons, Open Graph image, theme colours, name, description, language and the company's official social profile links. | $1 / 1,000 sites |
-| [Domain Availability Checker: RDAP Lookup & Expiry](https://apify.com/xsi/domain-rdap-checker) | Checks domain availability and registration data from official RDAP registries: available or registered, expiry date, registrar, status codes and nameservers, in bulk. | $0.40 / 1,000 domains |
 
 ## Questions people ask
 
@@ -59,15 +52,9 @@ curl -X POST 'https://api.apify.com/v2/acts/xsi~tech-stack-detector/run-sync-get
 
 **How do I check if GPTBot and other AI crawlers can crawl my site?** Enter the URL. The audit reads robots.txt rules for the main AI crawlers and fetches the page as an agent and as a browser to detect bot walls. → [AI Agent Readiness Audit: GPTBot, llms.txt, Schema](https://apify.com/xsi/agent-readiness-audit)
 
-**How do I find out what technology a website uses?** Enter one or thousands of domains. Each row lists detected technologies with category, version when visible and the evidence. → [Tech Stack Detector: BuiltWith & Wappalyzer Alternative](https://apify.com/xsi/tech-stack-detector)
 
-**How do I get a company's logo from its domain?** Enter the domain; the row gives the best logo (schema.org, OG, header) and all icon variants. → [Website Brand Kit: Logo, Colors, Fonts & Socials](https://apify.com/xsi/website-brand-kit)
 
-**How do I check if a domain is available in bulk?** Paste up to 10,000 domains; each row says registered or available, using the official RDAP service of each TLD. → [Domain Availability Checker: RDAP Lookup & Expiry](https://apify.com/xsi/domain-rdap-checker)
 
-## Archive
-
-Older tools, still available on the Apify Store but no longer featured: [pdf-to-markdown](https://apify.com/xsi/pdf-to-markdown), [rss-feed-reader](https://apify.com/xsi/rss-feed-reader), [sitemap-url-extractor](https://apify.com/xsi/sitemap-url-extractor).
 
 ## Principles
 
@@ -76,7 +63,7 @@ Older tools, still available on the Apify Store but no longer featured: [pdf-to-
 - Failures, blocked pages and empty results are free; every run has a max-cost cap.
 - Prices are only ever lowered with notice, never raised without the 14-day Apify notice.
 
-Machine-readable descriptions: [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · MCP registry entry: [server.json](server.json). Updated 2026-11-30.
+Machine-readable descriptions: [llms.txt](llms.txt) · [llms-full.txt](llms-full.txt) · MCP registry entry: [server.json](server.json). Updated 2026-12-01.
 
 License of this repository: MIT. The tools themselves run on Apify under the Apify terms.
 
