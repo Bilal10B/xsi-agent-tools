@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased — 2026-12-03 (GEO Tool Index badge, pending Quality gate; do not merge to main before a PASS)
+
+### Added
+
+- Official "Listed on GEO Tool Index" badge (light and dark inline SVG from https://geotoolindex.com/badge/) on the AI Visibility Tracker page. The backlink points at https://geotoolindex.com/ until the tool profile is published (the earlier guessed slug https://geotoolindex.com/tools/xsi-ai-visibility-tracker/ still returns 404 and was removed on 2026-11-30 for that reason).
+
+Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
+
+
+
 ## Unreleased — 2026-12-01 (FX-45, pending Quality gate; do not merge to main before a PASS)
 
 ### Changed
