@@ -10,7 +10,7 @@ metadata:
   pricing-checked: "2026-11-30 11:17 Europe/Brussels"
 ---
 
-# AI Visibility Tracker: ChatGPT
+# Know If ChatGPT Cites Your Brand This Week
 
 Apify Actor `xsi/ai-visibility-tracker` by xsi. Store page: https://apify.com/xsi/ai-visibility-tracker
 

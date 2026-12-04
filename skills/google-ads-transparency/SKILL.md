@@ -10,7 +10,7 @@ metadata:
   pricing-checked: "2026-11-30 09:45 Europe/Brussels"
 ---
 
-# Google Ads Transparency Center Scraper & API + MCP
+# Google Ads Transparency Center API & Scraper
 
 Apify Actor `xsi/google-ads-transparency` by xsi. Store page: https://apify.com/xsi/google-ads-transparency
 

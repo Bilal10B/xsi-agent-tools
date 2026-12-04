@@ -10,7 +10,7 @@ metadata:
   pricing-checked: "2026-11-30 11:17 Europe/Brussels"
 ---
 
-# AI Agent Readiness Audit: GPTBot, llms.txt, Schema
+# AI Agent & AI Search Readiness Audit: llms.txt, Schema
 
 Apify Actor `xsi/agent-readiness-audit` by xsi. Store page: https://apify.com/xsi/agent-readiness-audit
 
