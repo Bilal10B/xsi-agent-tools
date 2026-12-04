@@ -1,0 +1,4 @@
+Contact: mailto:contact@xsi-ai.com
+Expires: 2027-06-30T23:59:59.000Z
+Preferred-Languages: en, fr
+Canonical: https://tools.xsi-ai.com/.well-known/security.txt
