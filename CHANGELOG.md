@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-12-04 — vitrines générées depuis catalog.yaml (QX-40, PR #31) et finitions
+## 2026-12-04 — Showcases generated from catalog.yaml (QX-40, PR #31) and finishing touches
 
 ### Changed
 
