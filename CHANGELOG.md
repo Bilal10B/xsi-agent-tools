@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — 2026-12-04 (GEO Tool Index badge link, pending Quality gate; do not merge to main before a PASS)
+
+### Changed
+
+- AI Visibility Tracker page: both anchors of the "Listed on GEO Tool Index" badge (light and dark) now link to the published tool profile https://geotoolindex.com/tools/xsi-ai-visibility-tracker/ instead of https://geotoolindex.com/. The profile returns HTTP 200 (checked 2026-12-04, Europe/Brussels). The badge visual is unchanged.
+
 ## Unreleased — 2026-12-03 (GEO Tool Index badge, pending Quality gate; do not merge to main before a PASS)
 
 ### Added
