@@ -17,7 +17,7 @@ One [Agent Skill](https://agentskills.io/specification) per public xsi Actor on 
 | [ai-visibility-tracker](ai-visibility-tracker/SKILL.md) | [AI Visibility Tracker: ChatGPT](https://apify.com/xsi/ai-visibility-tracker) | Measures brand mentions in AI answers: whether a brand is mentioned, ranked and cited when buyers' prompts are sent to ChatGPT, with share of voice against named competitors, citations, sentiment and run-to-run changes, through model APIs (the user's own keys, or the Apify OpenRouter gateway) | $0.008 per `prompt-check` (FREE plan) |
 | [google-ads-transparency](google-ads-transparency/SKILL.md) | [Google Ads Transparency Center Scraper & API + MCP](https://apify.com/xsi/google-ads-transparency) | Returns the Google ads a company runs, from the public Google Ads Transparency Center, as flat rows: headline, description, CTA, landing and YouTube URLs, first/last shown dates, days active, winning ads, new launches, optional EU DSA impressions per country, and a monitor mode for new or stopped ads | $0.001 per `ad` (FREE plan) |
 
-Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
+Pay per result: Apify tools remain billed per result by Apify; volume discount tiers require a paid Apify plan. An xsi monitoring and audit offer is in preparation via Polar; there is no payment link until the Polar checkout is live.
 
 
 Prices change: each skill states the date it was read. Website: https://tools.xsi-ai.com/skills/

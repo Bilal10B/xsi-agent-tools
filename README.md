@@ -3,7 +3,7 @@
 Pay-per-use data tools for AI agents, RAG pipelines and growth teams, published by **xsi** on the [Apify Store](https://apify.com/xsi).
 Every tool uses public or official sources only (no logins, no CAPTCHA bypass), charges only for results (errors are free), has no start fee and works through the Apify API, **MCP**, Zapier, Make, n8n and LangChain.
 
-**4 tools.** Prices below are the base (FREE plan) price per result; higher Apify plans pay less. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
+**4 tools.** Prices below are the base (FREE plan) price per result; higher Apify plans pay less. Pay per result: Apify tools remain billed per result by Apify; volume discount tiers require a paid Apify plan. An xsi monitoring and audit offer is in preparation via Polar; there is no payment link until the Polar checkout is live.
 
 ## Use them from any MCP client
 
@@ -59,7 +59,7 @@ curl -X POST 'https://api.apify.com/v2/acts/xsi~ad-signals-clay/run-sync-get-dat
 ## Principles
 
 - Public or official data only; robots.txt and site terms respected; no personal-data harvesting.
-- Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
+- Pay per result: Apify tools remain billed per result by Apify; volume discount tiers require a paid Apify plan. An xsi monitoring and audit offer is in preparation via Polar; there is no payment link until the Polar checkout is live.
 - Failures, blocked pages and empty results are free; every run has a max-cost cap.
 - Prices are only ever lowered with notice, never raised without the 14-day Apify notice.
 
