@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-04 — Showcases generated from catalog.yaml (QX-40, PR #31) and finishing touches
+
+### Changed
+
+- Actor section of `index.html`, headers of the 4 tool pages, `llms.txt`, `actors.html` and the Actor titles across the site (head, og/twitter, JSON-LD, `pricing.html`, `llms-full.txt`, `README.md`, `skills/`, Clay guides) are now generated from `catalog.yaml` by `gen_vitrines.py`. Titles equal the public Apify Store titles (GET `/v2/store?username=xsi`, 2026-12-04).
+- AI Visibility Tracker is presented as covering ChatGPT only (the only engine proven by a run).
+- The "Tools" sub-navigation (short names and order) is generated from `catalog.yaml` (`nom_court`, `ordre_nav`).
+- `sitemap.xml`: `actors.html` added; lastmod 2026-12-04 for the regenerated pages.
+
+### Removed
+
+- Pages for the private Website Screenshot API Actor: `tools/website-screenshot-api.html`, `compare/website-screenshot-api-vs-screenshotone.html`, `guides/website-screenshot-api-cheap.html`. Each is now a noindex redirect (meta refresh, canonical) to `actors.html` and is out of the sitemap.
+
 ## Unreleased — 2026-12-03 (GEO Tool Index badge, pending Quality gate; do not merge to main before a PASS)
 
 ### Added
