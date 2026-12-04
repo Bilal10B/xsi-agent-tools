@@ -63,7 +63,7 @@ Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~agent-readine
 |---|---|---|---|
 | `domain-audited` | Website audited | FREE $0.004 / BRONZE $0.0036 / SILVER $0.003 / GOLD $0.0025 / PLATINUM $0.0025 / DIAMOND $0.0025 | One website (and the page you gave) audited with all 20 checks, a 0-100 score and fixes. Charged when the site answered with any HTTP response, including a 403 bot wall (a real finding). Invalid input, duplicates, DNS failures, connection errors, timeouts and sites answering 5xx to every client are free. |
 
-On the FREE plan, 1,000 `domain-audited` events cost $4. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan. Prices can change with Apify's notice period: check the Store page or `fetch-actor-details` before a large run.
+On the FREE plan, 1,000 `domain-audited` events cost $4. Pay per result: Apify tools remain billed per result by Apify; volume discount tiers require a paid Apify plan. An xsi monitoring and audit offer is in preparation via Polar; there is no payment link until the Polar checkout is live. Prices can change with Apify's notice period: check the Store page or `fetch-actor-details` before a large run.
 
 ## Limits
 

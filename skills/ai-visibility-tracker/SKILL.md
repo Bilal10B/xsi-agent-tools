@@ -75,7 +75,7 @@ Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~ai-visibility
 |---|---|---|---|
 | `prompt-check` | Prompt check | FREE $0.008 / BRONZE $0.0072 / SILVER $0.0064 / GOLD $0.006 / PLATINUM $0.006 / DIAMOND $0.006 | One prompt answered by one AI engine (one sample) and analysed: brand and competitor mentions, rank, list position, citations, sentiment. LLM usage is billed separately by the provider to your own API key. Failed calls (rejected key, quota, timeout, provider error, empty answer) are free. |
 
-On the FREE plan, 1,000 `prompt-check` events cost $8. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan. Prices can change with Apify's notice period: check the Store page or `fetch-actor-details` before a large run.
+On the FREE plan, 1,000 `prompt-check` events cost $8. Pay per result: Apify tools remain billed per result by Apify; volume discount tiers require a paid Apify plan. An xsi monitoring and audit offer is in preparation via Polar; there is no payment link until the Polar checkout is live. Prices can change with Apify's notice period: check the Store page or `fetch-actor-details` before a large run.
 
 ## Limits
 

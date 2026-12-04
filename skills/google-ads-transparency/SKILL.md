@@ -64,7 +64,7 @@ Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~google-ads-tr
 | `new-ad-alert` | New ad alert | $0.005 on every plan | One newly detected ad in monitor mode, with EU DSA details and ad copy. The first (baseline) run sends no alerts. |
 | `monitor-check` | Monitored target checked | $0.001 on every plan | One advertiser/website checked for new ads in one country (monitor mode), including the baseline run. A check that fails is not billed. |
 
-On the FREE plan, 1,000 `ad` events cost $1. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan. Prices can change with Apify's notice period: check the Store page or `fetch-actor-details` before a large run.
+On the FREE plan, 1,000 `ad` events cost $1. Pay per result: Apify tools remain billed per result by Apify; volume discount tiers require a paid Apify plan. An xsi monitoring and audit offer is in preparation via Polar; there is no payment link until the Polar checkout is live. Prices can change with Apify's notice period: check the Store page or `fetch-actor-details` before a large run.
 
 ## Limits
 

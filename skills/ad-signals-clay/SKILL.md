@@ -65,7 +65,7 @@ Read from the public Apify API (`https://api.apify.com/v2/acts/xsi~ad-signals-cl
 |---|---|---|---|
 | `domain-checked` | Domain checked | FREE $0.003 / BRONZE $0.0027 / SILVER $0.0023 / GOLD $0.002 / PLATINUM $0.002 / DIAMOND $0.002 | One valid domain checked in the Google Ads Transparency Center, returned as one flat row, whether the company runs ads (is_running_ads: true) or not (false). Rows with a technical error (timeout, Google refusal, invalid or non-existent domain) are free. |
 
-On the FREE plan, 1,000 `domain-checked` events cost $3. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan. Prices can change with Apify's notice period: check the Store page or `fetch-actor-details` before a large run.
+On the FREE plan, 1,000 `domain-checked` events cost $3. Pay per result: Apify tools remain billed per result by Apify; volume discount tiers require a paid Apify plan. An xsi monitoring and audit offer is in preparation via Polar; there is no payment link until the Polar checkout is live. Prices can change with Apify's notice period: check the Store page or `fetch-actor-details` before a large run.
 
 ## Limits
 

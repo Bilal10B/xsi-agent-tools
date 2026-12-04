@@ -147,7 +147,7 @@
     },
     "minimalMaxTotalChargeUsd": 0.01,
     "defaultBodyCostNote": "The 60-second body leaves includeDetails, ocrImageAds and downloadMedia at their schema defaults (false). Each returned ad is billed as the primary event 'ad'. includeDomainSummary defaults to true and is described in the input schema as a free summary row. Typical run duration was not measured in this delivery (no run launched).",
-    "publicPricingFormula": "Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan."
+    "publicPricingFormula": "Pay per result: Apify tools remain billed per result by Apify; volume discount tiers require a paid Apify plan. An xsi monitoring and audit offer is in preparation via Polar; there is no payment link until the Polar checkout is live."
   },
   "limits": {
     "runSyncHttpTimeoutSeconds": 300,
