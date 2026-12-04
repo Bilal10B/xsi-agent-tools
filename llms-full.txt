@@ -2,7 +2,7 @@
 
 Updated 2026-12-01. All tools: Apify Actors by xsi. Call via MCP (`https://mcp.apify.com?tools=xsi/<name>`), the Apify API (`POST https://api.apify.com/v2/acts/xsi~<name>/run-sync-get-dataset-items`), Zapier, Make, n8n or LangChain. No start fee; errors are free. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
 
-## Google Ads Transparency Center Scraper & API + MCP
+## Google Ads Transparency Center API & Scraper
 
 - Tool name: `xsi/google-ads-transparency`
 - Store page: https://apify.com/xsi/google-ads-transparency
@@ -32,7 +32,7 @@ Alternatives (public Apify Store data, 26 Nov 2026): scrapesage/google-ads-trans
 
 Keywords: google ads transparency api, competitor google ads, google ads library, ad spy tool, ads transparency center scraper, google ads mcp, DSA ad repository
 
-## Google Ads Checker: Is This Company Running Ads?
+## Check If a Domain Is Running Google Ads (Clay)
 
 - Tool name: `xsi/ad-signals-clay`
 - Store page: https://apify.com/xsi/ad-signals-clay
@@ -59,7 +59,7 @@ Alternatives (public Apify Store data, 26 Nov 2026): Per-ad Ads Transparency scr
 
 Keywords: does a company run google ads, google ads checker, clay enrichment, technographic signals, ad intelligence for sales, lead qualification
 
-## AI Visibility Tracker: ChatGPT
+## Know If ChatGPT Cites Your Brand This Week
 
 - Tool name: `xsi/ai-visibility-tracker`
 - Store page: https://apify.com/xsi/ai-visibility-tracker
@@ -86,7 +86,7 @@ Alternatives (public Apify Store data, 26 Nov 2026): hyperbach/ai-search-answers
 
 Keywords: ai visibility tracker, brand mentions in AI answers, generative engine optimization, GEO, AEO, llm rank tracking, share of voice in AI
 
-## AI Agent Readiness Audit: GPTBot, llms.txt, Schema
+## AI Agent & AI Search Readiness Audit: llms.txt, Schema
 
 - Tool name: `xsi/agent-readiness-audit`
 - Store page: https://apify.com/xsi/agent-readiness-audit

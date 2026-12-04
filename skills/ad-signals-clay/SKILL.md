@@ -10,7 +10,7 @@ metadata:
   pricing-checked: "2026-11-30 11:17 Europe/Brussels"
 ---
 
-# Google Ads Checker: Is This Company Running Ads?
+# Check If a Domain Is Running Google Ads (Clay)
 
 Apify Actor `xsi/ad-signals-clay` by xsi. Store page: https://apify.com/xsi/ad-signals-clay
 
