@@ -1,5 +1,8 @@
 # Real lock for tools.xsi-ai.com: GitHub Pages is published only by this
 # workflow, and the deploy job cannot run unless the quality job PASSes.
+# B18: NEVER switch Pages back to build_type=legacy (even temporarily):
+# legacy runs the dynamic pages-build-deployment workflow, which publishes
+# the whole branch except .git/.github, i.e. .quality/ and scripts/.
 # Do NOT switch the repository Pages setting to "GitHub Actions" until
 # main has a Quality PASS for the CONTENT_SHA of the commit that contains
 # this workflow (see scripts/QUALITY-GATE.md). Until then this file lives
@@ -87,6 +90,21 @@ jobs:
             --exclude 'scripts/' \
             --exclude '_site/' \
             ./ _site/
+      - name: Verify published tree (fail-closed, B18)
+        # B18: the legacy pages-build-deployment run 47075899764 (03/12)
+        # published .quality/ and scripts/ (personal-account traces). The staged
+        # artifact must never contain the lock files nor the old personal account name.
+        run: |
+          set -euo pipefail
+          for d in .git .github .quality scripts; do
+            if [ -e "_site/$d" ]; then
+              echo "::error::_site/$d must not be published"; exit 1
+            fi
+          done
+          if grep -rIilE 'bilal1[0]b' _site; then
+            echo "::error::old personal account name found in the published tree (files above)"; exit 1
+          fi
+          echo "published tree OK: no lock dirs, no personal account name"
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

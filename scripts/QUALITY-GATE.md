@@ -41,14 +41,15 @@ basculer Pages avant le PASS Quality du `CONTENT_SHA` de `gate-lock`.
    `origin/main` n'a pas bougé) — seulement avec le verdict dans le commit.
 2. Basculer Pages : Settings → Pages → Source = GitHub Actions
    (`gh api -X PUT repos/xsi-hq/xsi-agent-tools/pages -f build_type=workflow`).
-3. Vérifier `https://tools.xsi-ai.com/` et `/llms.txt` (HTTP 200). En cas
-   d'échec, restaurer immédiatement le mode branche :
-
-       gh api -X PUT repos/xsi-hq/xsi-agent-tools/pages \
-         -f build_type=legacy -f source='{"branch":"main","path":"/"}'
-
-   (adapter la syntaxe `--input` si besoin : l'état « avant » est
-   `build_type=legacy`, `source.branch=main`, `source.path=/`.)
+3. Vérifier `https://tools.xsi-ai.com/` et `/llms.txt` (HTTP 200).
+   **Ne jamais repasser Pages en mode branche** (`build_type=legacy`),
+   même quelques secondes : ce mode lance le workflow dynamique
+   `pages-build-deployment`, qui publie tout le dépôt sauf `.git` et
+   `.github`, donc `.quality/` et `scripts/` (incident B18 du 03/12 :
+   run 47075899764, commit 1c00fb40). En cas d'échec, corriger par une
+   PR sur `main` (revert si besoin) avec verdict Quality PASS, puis
+   laisser ce workflow redéployer. L'artefact déployé reste servi tant
+   qu'aucun nouveau déploiement ne le remplace.
 4. Recommandé : protéger `main` (pas de force-push, statut requis
    « Quality gate »).
 
