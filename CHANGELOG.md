@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-05 — Site titles use the brand name XSI-Ai
+
+### Changed
+
+- Page titles, Open Graph / Twitter titles, JSON-LD site name, `site.webmanifest` and visible “xsi Agent Tools” labels are now generated from `catalog.yaml` (`marque.nom_site` = “XSI-Ai Agent Tools”), per mandate v3 points 9.a and 9.c.3. `CHANGELOG.md` history and `server.json` (versioned MCP manifest) are left unchanged.
+
 ## 2026-12-04 — Showcases generated from catalog.yaml (QX-40, PR #31) and finishing touches
 
 ### Changed
