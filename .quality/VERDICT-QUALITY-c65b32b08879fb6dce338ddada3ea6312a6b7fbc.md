@@ -102,7 +102,7 @@ README L3 : badges Glama pointés vers les fiches **xsi-hq** existantes (seule l
 
 - `https://glama.ai/mcp/servers/xsi-hq/google-ads-transparency-mcp` et `/badge` : HTTP 200 (`image/png` pour le badge)
 - `https://glama.ai/mcp/connectors/io.github.xsi-hq/google-ads-transparency` et `/badges/score.svg` : HTTP 200 ; le SVG se titre « Glama score badge for io.github.xsi-hq/google-ads-transparency » — pas un badge d’un autre serveur
-- L’ancien badge serveur `Bilal10B/google-ads-transparency-mcp` redirige déjà 301 vers la fiche xsi-hq (contrôlé). Le connecteur `io.github.Bilal10B/google-ads-transparency` reste en 200 sans redirection : ce n’est pas le badge du README, réserve non bloquante
+- L’ancien badge serveur `compte personnel (retiré)/google-ads-transparency-mcp` redirige déjà 301 vers la fiche xsi-hq (contrôlé). Le connecteur `io.github.compte personnel (retiré)/google-ads-transparency` reste en 200 sans redirection : ce n’est pas le badge du README, réserve non bloquante
 
 Formule §6 présente (README L15 et L189, CHANGELOG L10). Aucune nouvelle promesse contraire au PPE dans le diff (le `$5` du plan Free Apify, README L13, est préexistant, sourcé, hors de ce diff). `server.json` 2.1.14 inchangé : pas de nouvelle version registre, conformément au CHANGELOG 2.1.15 « documentation only ».
 
@@ -134,8 +134,8 @@ Auto-critique écrite présente : `BENCHMARK.md` (« Ce qu’ils font et que nou
 
 Re-mesure Quality en lecture publique (GET curl, même URL, 30/11/2026 12:50 Europe/Brussels), protocole `METHOD.md` :
 
-- xsi-agent-tools : **66/100**, Complete listing 11/15, Needs sign-in, Maintained by @Bilal10B, last check 11:30 UTC auth required — identique à la baseline
-- GATC : **70/100**, Complete listing 15/15, Needs sign-in, Maintained by @Bilal10B — score et barème identiques (last check avancé à 11:45 UTC, sans effet sur le score)
+- xsi-agent-tools : **66/100**, Complete listing 11/15, Needs sign-in, Maintained by @compte personnel (retiré), last check 11:30 UTC auth required — identique à la baseline
+- GATC : **70/100**, Complete listing 15/15, Needs sign-in, Maintained by @compte personnel (retiré) — score et barème identiques (last check avancé à 11:45 UTC, sans effet sur le score)
 - Mula : **100/100**, 1re carte de `/category/marketing` (suivie d’Attribloom) — toujours le n°1 réel. Last check 11:45 UTC, Response from Germany **139 ms** (194 ms à 12:37). Score inchangé
 
 L’« après » n’est pas mesurable : rien n’est en ligne (`evidence/after/` vide). Une hausse seulement projetée ne compte pas. Condition de clôture F : après merge + publication registre 1.1.1 + recopie mcptry, rejouer `evidence/METHOD.md` dans `evidence/after-…/`. Le score xsi-agent-tools doit monter (attendue : 66 → 70, Complete listing 11 → 15). **Si le score mesuré ne monte pas, ou si la mesure est absente ou inaccessible : ce correctif est refusé et doit être retiré (rollback).** GATC peut rester à 70 (pas de levier listing dans ce ticket). L’objectif KPI ≥ 95 et rang n°1 n’est pas atteint à 70 ; il exige la façade CTO (`CTO-SPEC.md`) puis une nouvelle mesure. Aucun des deux outils n’est déclaré DONE.
@@ -149,7 +149,7 @@ Critère E (runs live) : hors périmètre de ce ticket (aucun run, gel). Non év
 - F reste UNVERIFIED jusqu’au contrôle post-deploy ; un PASS-CONTENU n’est pas un PASS F.
 - Rang numérique des fiches xsi dans la catégorie : UNVERIFIED (hors page 1), déjà déclaré dans le dossier.
 - Captures Chrome headless de la fiche GATC et de la tête de catégorie : timeout côté Growth ; scores et ordre pris sur le HTML curl 12:37 (source de vérité, recoupée ici). Les PNG live de Mula 100/100 et de xsi-agent-tools 66/100 sont présents.
-- Connecteur Glama `io.github.Bilal10B/google-ads-transparency` : toujours 200, sans redirection vers xsi-hq. Hors README.
+- Connecteur Glama `io.github.compte personnel (retiré)/google-ads-transparency` : toujours 200, sans redirection vers xsi-hq. Hors README.
 - Rebaser `vgx18c` (xsi-agent-tools) si `origin/main` avance (ex. VGX-15b) avant la PR : un nouveau CONTENT_SHA et un nouveau verdict seront alors requis.
 - `quality_gate.py` sur `358a439` restera `ABSENT` jusqu’au commit du verdict seul dans `.quality/`.
 
@@ -158,3 +158,6 @@ Critère E (runs live) : hors périmètre de ce ticket (aucun run, gel). Non év
 ## Suite pour Growth
 
 Copier ce fichier, à l’octet près, vers `.quality/VERDICT-QUALITY-c65b32b08879fb6dce338ddada3ea6312a6b7fbc.md` dans `xsi-agent-tools`, le commiter seul sur `vgx18c` (sans retoucher le contenu ni le CONTENT_SHA), vérifier `python3 scripts/quality_gate.py --repo . --commit HEAD` exit 0, ouvrir la PR, fast-forward sans force. Même discipline de publication pour `google-ads-transparency-mcp` `4c53b1b` (pas de `quality_gate.py` dans ce dépôt). Après mise en ligne de `server.json` 1.1.1 et recopie mcptry : déposer `evidence/after/` selon `METHOD.md` et demander le verdict F. Si 66 ne monte pas : rollback.
+
+
+Annotation Quality, 05/12/2026 (Europe/Brussels). Empreinte d'origine du fichier (sha256) : `ac62b2b65958ce8968a5b59b6938f87c1532622c9947c91be1887dc783b73561`. Motif : décision Opérations 05/12, compte personnel retiré. Jugement inchangé.
