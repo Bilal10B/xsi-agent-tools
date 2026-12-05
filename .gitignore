@@ -1,0 +1,4 @@
+# Python bytecode and pytest caches (QX-42 r2 D1-r2)
+__pycache__/
+*.pyc
+.pytest_cache/
