@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.xsi-hq/xsi-agent-tools",
-  "title": "xsi Agent Tools: Clay ad signals, ChatGPT visibility, AI readiness",
+  "title": "XSI-Ai Agent Tools: Clay ad signals, ChatGPT visibility, AI readiness",
   "description": "Google Ads signals for Clay, ChatGPT brand mentions, agent-readiness audits (Apify, pay per result).",
   "version": "1.2.0",
   "websiteUrl": "https://tools.xsi-ai.com/",
