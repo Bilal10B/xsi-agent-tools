@@ -5,13 +5,13 @@
 
 FX-41 (re-verdict après merge de main), xsi-hq/xsi-agent-tools#20 @ 5cf9a3921b22a3974c56ee61d1bbe5ad5ed66031.
 - Quality, 01/12/2026 ~12:05 CET (Europe/Brussels).
-- Méthode : clone public HTTPS sans identifiants et API GitHub sans jeton. 0 gh, 0 jeton, 0 commentaire, 0 merge, jamais en tant que Bilal10B.
+- Méthode : clone public HTTPS sans identifiants et API GitHub sans jeton. 0 gh, 0 jeton, 0 commentaire, 0 merge, jamais en tant que compte personnel (retiré).
 - Preuves : `qa-3b4deeb7/`.
 - Verdict précédent : `VERDICT-QUALITY-b4d20f0c….md` (07d7bf6). Ses contrôles 3 (rejets, fork fail-closed, pas de pull_request_target) restent valables : les 5 fichiers sont inchangés.
 
 ## 1. Identités
 - Tête 5cf9a39. Parents : 07d7bf6 (ancienne tête #20) et 90b5f546 (main actuel).
-- 2 commits (07d7bf6, 5cf9a39) : auteur et committer xsi <bilal@xsi-ai.com>, logins Bxsi-ai/Bxsi-ai. **0 Bilal10B.**
+- 2 commits (07d7bf6, 5cf9a39) : auteur et committer xsi <bilal@xsi-ai.com>, logins Bxsi-ai/Bxsi-ai. **0 compte personnel (retiré).**
 - PR ouverte par Bxsi-ai, non draft, 0 review, 0 commentaire.
 - main 90b5f546 = 0f8f837 + 90b5f54 (FX-43), auteur et committer xsi.
 
@@ -73,3 +73,6 @@ FX-41 (re-verdict après merge de main), xsi-hq/xsi-agent-tools#20 @ 5cf9a3921b2
 
 ## Décision
 Contenu FX-41 @ 3b4deeb7… validé : identique au PASS b4d20f0c, merge de main propre. Protection prévue cohérente (noms exacts, app 15368 applicable aux statuts GITHUB_TOKEN, pas de deadlock). Le merge reste conditionné à P2/P3 ; P1 est un risque résiduel documenté.
+
+
+Annotation Quality, 05/12/2026 (Europe/Brussels). Empreinte d'origine du fichier (sha256) : `030ec079ee82d51150e680ff82b385093df2e2abf3cda2f6b4f46b529975b634`. Motif : décision Opérations 05/12, compte personnel retiré. Jugement inchangé.
