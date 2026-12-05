@@ -63,7 +63,7 @@ basculer Pages avant le PASS Quality du `CONTENT_SHA` de `gate-lock`.
 
 Sur `pull_request`, une absence de verdict ne doit plus faire échouer le
 workflow. Un run Actions en `failure` envoie un mail « PR run failed » à
-l'utilisateur qui l'a déclenché (souvent Bilal10B) :
+l'utilisateur qui l'a déclenché (souvent Bxsi-ai) :
 
 - https://docs.github.com/en/actions/concepts/workflows-and-actions/notifications-for-workflow-runs
 - https://docs.github.com/en/subscriptions-and-notifications/how-tos/managing-github-actions-notifications
@@ -87,7 +87,7 @@ check Actions `Quality gate`. Ce changement de protection n'est pas
 fait dans ce dépôt : le signaler avant de fusionner, sinon le job
 Actions `Quality gate` vert sans verdict affaiblirait le verrou.
 
-Alternative (réglage personnel, pas d'API) : dans le compte Bilal10B,
+Alternative (réglage personnel, pas d'API) : dans le compte Bxsi-ai,
 Notifications → Actions → « Don't notify » ou ne garder que les
 échecs. Ne pas le modifier à la place de l'utilisateur.
 
