@@ -16,8 +16,11 @@ scope: read-only. No GitHub calls at all (no gh, no fetch, no push). Local git o
 | 4c | ARA local over HTTPS (FX-39 harness, 0 Apify runs): /api/ **100** (18/18, 2 n/a); home page 100. | PASS | ara/r1-local.json, run-ara-local-https.mjs |
 | 4d | claim_guard: 0 violations in 25 files (4 existing exemptions). | PASS | claim_guard.txt |
 | 4e | Logo, favicons and brand icons: all identical to 704afbe (git blob compare). The diff contains no assets. | PASS | assets-diff.txt |
-| 5 | `fix.patch` has no author metadata (plain git diff, no From/Author/Signed-off). No "Bilal10B" in review/R-1-API-MENU/ or in the patch. The only "Bilal10B" in wt-r1 is in `glama.json` and the old `.quality/VERDICT-QUALITY-c65b32b0….md`. Both are unchanged versus 704afbe, so they predate 11:04 and are out of scope for R-1. Worktree git identity is `xsi bot`; HEAD is 704afbe with no new commit. | PASS | this file |
+| 5 | `fix.patch` has no author metadata (plain git diff, no From/Author/Signed-off). No "compte personnel (retiré)" in review/R-1-API-MENU/ or in the patch. The only "compte personnel (retiré)" in wt-r1 is in `glama.json` and the old `.quality/VERDICT-QUALITY-c65b32b0….md`. Both are unchanged versus 704afbe, so they predate 11:04 and are out of scope for R-1. Worktree git identity is `xsi bot`; HEAD is 704afbe with no new commit. | PASS | this file |
 
 ## Notes
 - Pre-deploy only. Re-check at the PR SHA: the content_sha must stay 14c8c010…. After deploy, re-check live /api/ for 0 console errors.
-- Pre-existing, non-blocking, out of R-1 scope: `glama.json` still lists maintainer "Bilal10B".
+- Pre-existing, non-blocking, out of R-1 scope: `glama.json` still lists maintainer "compte personnel (retiré)".
+
+
+Annotation Quality, 05/12/2026 (Europe/Brussels). Empreinte d'origine du fichier (sha256) : `f3ac8742bfd3fbdff48aa27043fe02a53e2f0d50ff11ece6e719eb58e9ca9f3e`. Motif : décision Opérations 05/12, compte personnel retiré. Jugement inchangé.
