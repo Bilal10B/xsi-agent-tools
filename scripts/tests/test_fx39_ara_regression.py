@@ -116,7 +116,18 @@ class Fx39AraRegression(unittest.TestCase):
                 hrefs.append(desc["href"])
         self.assertIn("https://tools.xsi-ai.com/api/openapi.json", hrefs)
         server = json.loads((REPO / "server.json").read_text(encoding="utf-8"))
-        self.assertEqual(mcp, server)
+        # QX-42 r2 / décision Opérations : server.json est le manifeste MCP versionné (1.2.0)
+        # et n'est pas modifié dans ce cycle. .well-known/mcp.json est généré depuis
+        # catalog.yaml (marque.nom_site). Les deux fichiers restent identiques sauf title,
+        # jusqu'à la prochaine version MCP publiée.
+        mcp_rest, server_rest = dict(mcp), dict(server)
+        mcp_title, server_title = mcp_rest.pop("title", None), server_rest.pop("title", None)
+        self.assertEqual(mcp_rest, server_rest)
+        self.assertTrue(str(mcp_title).startswith("XSI-Ai Agent Tools"), mcp_title)
+        self.assertEqual(
+            server_title,
+            "xsi Agent Tools: Clay ad signals, ChatGPT visibility, AI readiness",
+        )
 
     def test_llms_txt_lists_api_page(self) -> None:
         text = (REPO / "llms.txt").read_text(encoding="utf-8")
