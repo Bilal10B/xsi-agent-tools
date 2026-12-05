@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-05 — QX-43: About label (H1, nav, breadcrumb) from catalog.yaml
+
+### Changed
+
+- The about page `<h1>`, visible breadcrumb, JSON-LD `BreadcrumbList` `ListItem.name`, and the “About xsi” footer/nav links on every page are now generated from `catalog.yaml` (`marque.libelle_a_propos` = “About XSI-Ai”).
+- Out of scope and unchanged: `Organization.name`, “xsi tools” in body copy, address-form titles (“Connect xsi/…”, `apify.com/xsi`), and `server.json`.
+
 ## 2026-12-05 — QX-42 r2: hidden files, skills title, title suffix
 
 ### Changed
