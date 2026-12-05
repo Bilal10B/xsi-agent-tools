@@ -1,4 +1,4 @@
-# xsi Agent Tools: full descriptions
+# XSI-Ai Agent Tools: full descriptions
 
 Updated 2026-12-01. All tools: Apify Actors by xsi. Call via MCP (`https://mcp.apify.com?tools=xsi/<name>`), the Apify API (`POST https://api.apify.com/v2/acts/xsi~<name>/run-sync-get-dataset-items`), Zapier, Make, n8n or LangChain. No start fee; errors are free. Pay per result. No xsi subscription; volume discount tiers require a paid Apify plan.
 

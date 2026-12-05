@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-05 — QX-42 r2: hidden files, skills title, title suffix
+
+### Changed
+
+- The generator and its tests now include hidden files (`glob(..., include_hidden=True)`). The public title in `.well-known/mcp.json` is generated from `catalog.yaml` (`marque.nom_site`).
+- `skills/index.html` `<title>`, `og:title` and `twitter:title` are generated from `marque.titre_skills` (no “xsi tools”, no “| xsi”).
+- The title suffix “ | xsi” in `<title>`, Open Graph, Twitter and page JSON-LD name/headline is generated as `marque.suffixe_titre` (“ | XSI-Ai”). “About xsi:” in those title tags becomes `marque.titre_a_propos` (“About XSI-Ai:”). Address-form titles such as “Connect xsi/ad-signals-clay …” are unchanged.
+
+### Notes
+
+- `server.json` is **not** modified in this commit. It is the versioned MCP manifest (`version` 1.2.0). It will be aligned with `.well-known/mcp.json` at the next published MCP version. Until then the two files may differ on `title` only. Tests exclude `server.json` for that reason.
+
+## 2026-12-05 — Site titles use the brand name XSI-Ai
+
+### Changed
+
+- Page titles, Open Graph / Twitter titles, JSON-LD site name, `site.webmanifest` and visible “xsi Agent Tools” labels are now generated from `catalog.yaml` (`marque.nom_site` = “XSI-Ai Agent Tools”), per mandate v3 points 9.a and 9.c.3. `CHANGELOG.md` history and `server.json` (versioned MCP manifest) are left unchanged.
+
 ## 2026-12-04 — Showcases generated from catalog.yaml (QX-40, PR #31) and finishing touches
 
 ### Changed
